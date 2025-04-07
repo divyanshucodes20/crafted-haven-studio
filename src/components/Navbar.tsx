@@ -24,7 +24,7 @@ const Navbar = () => {
       <div className="container mx-auto flex justify-between items-center">
         <div className="flex items-center">
           <a href="#" className="text-2xl md:text-3xl font-serif font-bold text-terracotta">
-            Crafted Haven
+            @WhySo_Crafty
           </a>
         </div>
 

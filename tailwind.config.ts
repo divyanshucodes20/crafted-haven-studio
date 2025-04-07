@@ -68,9 +68,9 @@ export default {
           ring: 'hsl(var(--sidebar-ring))'
         },
         // Custom craft shop colors
-        terracotta: "#E07A5F",
+        terracotta: "#321414",
         sage: "#84A59D",
-        cream: "#F7EDE2",
+        cream: "#BFB9FA",
         coral: "#F28482",
         navy: "#3D405B",
       },
