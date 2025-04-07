@@ -1,0 +1,60 @@
+
+import React from "react";
+import { Button } from "@/components/ui/button";
+import { ArrowRight } from "lucide-react";
+
+const Hero = () => {
+  return (
+    <section className="relative overflow-hidden bg-gradient-to-b from-cream to-sage/10 pt-16 pb-24">
+      <div className="absolute inset-0 bg-texture opacity-30"></div>
+      <div className="container mx-auto px-6 relative z-10">
+        <div className="flex flex-col md:flex-row items-center gap-12 md:gap-8">
+          <div className="md:w-1/2 space-y-6 animate-fade-in">
+            <h1 className="text-4xl md:text-6xl font-serif font-semibold leading-tight">
+              <span className="text-gradient">Handcrafted</span> Artistry for Your Home
+            </h1>
+            <p className="text-lg md:text-xl text-navy/80 max-w-lg">
+              Discover unique, handmade creations that bring warmth and character to your space. Each piece tells a story of craftsmanship and passion.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 pt-4">
+              <Button className="bg-terracotta hover:bg-terracotta/90 text-white text-lg px-8 py-6 btn-hover shadow-md">
+                Shop Collection
+              </Button>
+              <Button variant="outline" className="border-sage text-navy hover:bg-sage/10 text-lg px-8 py-6 btn-hover">
+                Our Story <ArrowRight size={16} className="ml-2" />
+              </Button>
+            </div>
+          </div>
+          <div className="md:w-1/2 flex justify-center md:justify-end animate-slide-up">
+            <div className="relative w-full max-w-lg aspect-square">
+              <div className="absolute -top-4 -left-4 w-full h-full bg-gradient-to-br from-terracotta to-coral rounded-full opacity-20"></div>
+              <div className="absolute inset-0 rounded-full overflow-hidden border-4 border-cream shadow-xl">
+                <img 
+                  src="https://images.unsplash.com/photo-1611486212557-88be5ff6f941?auto=format&fit=crop&q=80&w=1000"
+                  alt="Beautiful handcrafted pottery" 
+                  className="w-full h-full object-cover"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+        
+        <div className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
+          {[
+            { number: "1000+", text: "Unique Products" },
+            { number: "100%", text: "Handcrafted" },
+            { number: "500+", text: "Happy Customers" },
+            { number: "10+", text: "Years of Experience" }
+          ].map((stat, index) => (
+            <div key={index} className="p-4 rounded-lg bg-white/50 backdrop-blur-sm shadow-sm border border-sage/20 card-hover">
+              <h3 className="text-2xl md:text-3xl font-serif font-bold text-terracotta">{stat.number}</h3>
+              <p className="text-navy/70">{stat.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+export default Hero;
