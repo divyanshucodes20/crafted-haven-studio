@@ -17,12 +17,16 @@ const Hero = () => {
               Discover unique, handmade creations that bring warmth and character to your space. Each piece tells a story of craftsmanship and passion.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 pt-4">
+              <a href="/products">
               <Button className="bg-terracotta hover:bg-terracotta/90 text-white text-lg px-8 py-6 btn-hover shadow-md">
                 Shop Collection
               </Button>
+              </a>
+              <a href="/about">
               <Button variant="outline" className="border-sage text-navy hover:bg-sage/10 text-lg px-8 py-6 btn-hover">
                 Our Story <ArrowRight size={16} className="ml-2" />
               </Button>
+              </a>
             </div>
           </div>
           <div className="md:w-1/2 flex justify-center md:justify-end animate-slide-up">

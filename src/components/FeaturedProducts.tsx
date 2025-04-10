@@ -1,69 +1,32 @@
-
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
+import { useCategoriesQuery, useLatestProductsQuery, useSearchProductsQuery } from "@/redux/api/productAPI";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
 import { Heart, ShoppingBag } from "lucide-react";
-
-const categories = ["All", "Pottery", "Textiles", "Jewelry", "Home Decor"];
-
-const products = [
-  {
-    id: 1,
-    name: "Hand-Thrown Ceramic Vase",
-    price: 85,
-    image: "https://images.unsplash.com/photo-1578749556568-bc2c40e68b61?auto=format&fit=crop&q=80&w=1000",
-    category: "Pottery",
-    bestseller: true
-  },
-  {
-    id: 2,
-    name: "Hand-Woven Wall Hanging",
-    price: 120,
-    image: "https://images.unsplash.com/photo-1601612628452-9e99ced43524?auto=format&fit=crop&q=80&w=1000",
-    category: "Textiles",
-    bestseller: false
-  },
-  {
-    id: 3,
-    name: "Handmade Silver Earrings",
-    price: 64,
-    image: "https://images.unsplash.com/photo-1599643477877-530eb83abc8e?auto=format&fit=crop&q=80&w=1000",
-    category: "Jewelry",
-    bestseller: true
-  },
-  {
-    id: 4,
-    name: "Wooden Serving Bowl",
-    price: 95,
-    image: "https://images.unsplash.com/photo-1607434472257-d9f8e57a643d?auto=format&fit=crop&q=80&w=1000",
-    category: "Home Decor",
-    bestseller: false
-  },
-  {
-    id: 5,
-    name: "Hand-Painted Silk Scarf",
-    price: 78,
-    image: "https://images.unsplash.com/photo-1606293926075-69a00fe53987?auto=format&fit=crop&q=80&w=1000",
-    category: "Textiles",
-    bestseller: false
-  },
-  {
-    id: 6,
-    name: "Ceramic Dinner Plates Set",
-    price: 140,
-    image: "https://images.unsplash.com/photo-1531829039722-d3fb3e705a4b?auto=format&fit=crop&q=80&w=1000",
-    category: "Pottery",
-    bestseller: true
-  },
-];
 
 const FeaturedProducts = () => {
   const [activeCategory, setActiveCategory] = useState("All");
+  const navigate = useNavigate();
+
+  const { data: categoryData, isLoading: loadingCategories } = useCategoriesQuery("");
+  const { data: latestData, isLoading: loadingLatest } = useLatestProductsQuery("");
+  const { data: categoryFilteredData, isLoading: loadingFiltered } = useSearchProductsQuery(
+    {
+      search: "",
+      page: 1,
+      category: activeCategory !== "All" ? activeCategory : undefined,
+      price: undefined,
+      sort: undefined,
+    },
+    { skip: activeCategory === "All" }
+  );
   
-  const filteredProducts = activeCategory === "All" 
-    ? products 
-    : products.filter(product => product.category === activeCategory);
+
+  const loading = loadingCategories || (activeCategory === "All" ? loadingLatest : loadingFiltered);
+  const products = activeCategory === "All" ? latestData?.products || [] : categoryFilteredData?.products || [];
+
+  const categories = ["All", ...(categoryData?.categories || [])];
 
   return (
     <section id="products" className="section bg-cream relative">
@@ -74,7 +37,7 @@ const FeaturedProducts = () => {
             Each item is lovingly crafted by hand, ensuring that no two pieces are exactly alike.
             Discover something truly special for your home or as a meaningful gift.
           </p>
-          
+
           <div className="flex flex-wrap justify-center gap-2 mt-8">
             {categories.map((category) => (
               <Button
@@ -92,44 +55,53 @@ const FeaturedProducts = () => {
             ))}
           </div>
         </div>
-        
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
-          {filteredProducts.map((product) => (
-            <Card key={product.id} className="border-sage/20 overflow-hidden card-hover">
-              <div className="relative h-64 overflow-hidden">
-                <img 
-                  src={product.image}
-                  alt={product.name}
-                  className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
-                />
-                {product.bestseller && (
-                  <Badge className="absolute top-3 left-3 bg-coral text-white">
-                    Bestseller
-                  </Badge>
-                )}
-                <button className="absolute top-3 right-3 w-9 h-9 flex items-center justify-center rounded-full bg-white/80 backdrop-blur-sm hover:bg-white transition-colors">
-                  <Heart size={18} className="text-navy hover:text-coral transition-colors" />
-                </button>
-              </div>
-              <CardContent className="p-5">
-                <div className="flex justify-between items-start">
-                  <div>
-                    <h3 className="font-serif font-medium text-lg mb-1">{product.name}</h3>
-                    <p className="text-sm text-navy/60">{product.category}</p>
-                  </div>
-                  <span className="font-serif font-semibold text-terracotta">${product.price}</span>
+
+        {loading ? (
+          <div className="text-center text-navy">Loading products...</div>
+        ) : (
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {products.map((product) => (
+              <Card key={product._id} className="border-sage/20 overflow-hidden card-hover">
+                <div className="relative h-64 overflow-hidden">
+                  <img 
+                    src={product.photos[0]?.url || "/placeholder.jpg"}
+                    alt={product.name}
+                    className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+                  />
+                  <button className="absolute top-3 right-3 w-9 h-9 flex items-center justify-center rounded-full bg-white/80 backdrop-blur-sm hover:bg-white transition-colors">
+                    <Heart size={18} className="text-navy hover:text-coral transition-colors" />
+                  </button>
                 </div>
-                <Button className="w-full mt-4 gap-2 bg-sage hover:bg-sage/90 text-white">
-                  <ShoppingBag size={16} />
-                  Add to Cart
-                </Button>
-              </CardContent>
-            </Card>
-          ))}
-        </div>
-        
+                <CardContent className="p-5">
+                  <div className="flex justify-between items-start">
+                    <div>
+                      <h3 className="font-serif font-medium text-lg mb-1">{product.name}</h3>
+                      <p className="text-sm text-navy/60">{product.category}</p>
+                    </div>
+                    <span className="font-serif font-semibold text-terracotta">${product.price}</span>
+                  </div>
+                  <Button className="w-full mt-4 gap-2 bg-sage hover:bg-sage/90 text-white">
+                    <ShoppingBag size={16} />
+                    Add to Cart
+                  </Button>
+                  <Button
+                    variant="outline"
+                    className="w-full mt-2 border-terracotta text-terracotta hover:bg-terracotta/5"
+                    onClick={() => navigate(`/products/${product._id}`)}
+                  >
+                    View Details
+                  </Button>
+                </CardContent>
+              </Card>
+            ))}
+          </div>
+        )}
+
         <div className="text-center mt-12">
-          <Button className="px-8 py-6 font-medium bg-white border border-terracotta text-terracotta hover:bg-terracotta/5">
+          <Button
+            onClick={() => navigate("/products")}
+            className="px-8 py-6 font-medium bg-white border border-terracotta text-terracotta hover:bg-terracotta/5"
+          >
             View All Products
           </Button>
         </div>
