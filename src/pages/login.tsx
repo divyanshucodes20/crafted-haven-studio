@@ -1,0 +1,243 @@
+import { useState } from "react";
+import { useForm } from "react-hook-form";
+import { z } from "zod";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { Button } from "@/components/ui/button";
+import {
+  Form,
+  FormControl,
+  FormField,
+  FormItem,
+  FormLabel,
+  FormMessage,
+} from "@/components/ui/form";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { useToast } from "@/components/ui/use-toast";
+import { useDispatch } from "react-redux";
+import { useNavigate } from "react-router-dom";
+import { userExist } from "@/redux/reducer/userReducer";
+import { FetchBaseQueryError } from "@reduxjs/toolkit/query";
+import { MessageResponse } from "@/types/api-types";
+import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
+import { auth } from "../../firebase";
+import { useLoginMutation } from "@/redux/api/userAPI";
+
+// Zod validation schema for Signup (DOB & Gender)
+const signupSchema = z.object({
+  gender: z.string().min(1, "Gender is required"),
+  dob: z.string().min(1, "Date of Birth is required"),
+});
+
+// Type inference for Signup form
+type SignupValues = z.infer<typeof signupSchema>;
+
+const Login = () => {
+  const [tab, setTab] = useState<"login" | "signup">("login");
+  const { toast } = useToast();
+  const dispatch = useDispatch();
+  const navigate = useNavigate();
+
+  // State for gender and dob, initially set to null
+  const [gender, setGender] = useState<string | null>(null);
+  const [dob, setDob] = useState<string | null>(null);
+
+  const [login, { isLoading }] = useLoginMutation();
+
+  // Signup form (gender and dob)
+  const signupForm = useForm<SignupValues>({
+    resolver: zodResolver(signupSchema),
+    defaultValues: {
+      gender: gender ?? "",
+      dob: dob ?? "",
+    },
+  });
+
+  // Update gender and dob state when the user selects values
+  const handleGenderChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setGender(e.target.value);
+  };
+
+  const handleDobChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setDob(e.target.value);
+  };
+
+  const handleGoogleLogin = async () => {
+    try {
+      const provider = new GoogleAuthProvider();
+      const { user } = await signInWithPopup(auth, provider);
+
+      const res = await login({
+        name: user.displayName!,
+        email: user.email!,
+        photo: user.photoURL!,
+        gender: gender ?? "",  // Use the selected gender
+        role: "user",
+        dob: dob ?? "",  // Use the selected dob
+        _id: user.uid,
+      });
+
+      if ("data" in res) {
+        if (res.data) {
+          dispatch(
+            userExist({
+              name: user.displayName!,
+              email: user.email!,
+              photo: user.photoURL!,
+              gender: gender ?? "",  // Use the selected gender
+              role: "user",
+              dob: dob ?? "",  // Use the selected dob
+              _id: user.uid,
+            })
+          );
+          toast({
+            title: "Login Successful",
+            description: "Welcome back!",
+          });
+          navigate("/");
+        }
+      } else {
+        const error = res.error as FetchBaseQueryError;
+        const message =
+          (error.data as MessageResponse).message || "Google login failed";
+        toast({
+          title: "Google Sign-In Failed",
+          description: message,
+          variant: "destructive",
+        });
+      }
+    } catch (error) {
+      toast({
+        title: "Google Sign-In Error",
+        description: "Authentication failed. Please try again.",
+        variant: "destructive",
+      });
+    }
+  };
+
+  return (
+
+      <main className="flex-grow container mx-auto px-6 py-12 flex flex-col items-center justify-center">
+        <div className="text-center mb-8">
+          <h1 className="font-serif text-4xl font-semibold mb-2 text-terracotta">
+            Welcome
+          </h1>
+          <p className="text-navy/70 max-w-md mx-auto">
+            Sign in to your account or create a new one to keep track of your orders and receive exclusive offers.
+          </p>
+        </div>
+
+        <div className="w-full max-w-md">
+          <Tabs
+            defaultValue="login"
+            value={tab}
+            onValueChange={(v) => setTab(v as "login" | "signup")}
+            className="w-full"
+          >
+            <TabsList className="grid grid-cols-2 mb-8">
+              <TabsTrigger value="login">Sign In</TabsTrigger>
+              <TabsTrigger value="signup">Create Account</TabsTrigger>
+            </TabsList>
+
+            {/* Login Tab */}
+            <TabsContent value="login">
+              <Card className="border-sage/20">
+                <CardHeader>
+                  <CardTitle className="font-serif">Sign In</CardTitle>
+                  <CardDescription>
+                    Enter your credentials to access your account
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <Button
+                    variant="outline"
+                    className="w-full border-sage/30"
+                    onClick={handleGoogleLogin}
+                  >
+                    <svg
+                      className="mr-2 h-4 w-4"
+                      xmlns="http://www.w3.org/2000/svg"
+                      viewBox="0 0 488 512"
+                    >
+                      <path d="M488 261.8C488 403.3 ..." />
+                    </svg>
+                    Google
+                  </Button>
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            {/* Signup Tab */}
+            <TabsContent value="signup">
+              <Card className="border-sage/20">
+                <CardHeader>
+                  <CardTitle className="font-serif">Create Account</CardTitle>
+                  <CardDescription>
+                    Enter your details to create an account
+                  </CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <Form {...signupForm}>
+                    <form
+                      onSubmit={signupForm.handleSubmit(handleGoogleLogin)}
+                      className="space-y-6"
+                    >
+                      <FormField
+                        control={signupForm.control}
+                        name="gender"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Gender</FormLabel>
+                            <FormControl>
+                              <Input
+                                placeholder="Enter Gender"
+                                value={gender ?? ""}
+                                onChange={handleGenderChange}
+                              />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <FormField
+                        control={signupForm.control}
+                        name="dob"
+                        render={({ field }) => (
+                          <FormItem>
+                            <FormLabel>Date of Birth</FormLabel>
+                            <FormControl>
+                              <Input
+                                type="date"
+                                value={dob ?? ""}
+                                onChange={handleDobChange}
+                              />
+                            </FormControl>
+                            <FormMessage />
+                          </FormItem>
+                        )}
+                      />
+                      <Button
+                        type="submit"
+                        className="w-full bg-terracotta hover:bg-terracotta/90 gap-2"
+                      >
+                        Create Account
+                      </Button>
+                    </form>
+                  </Form>
+                </CardContent>
+              </Card>
+            </TabsContent>
+          </Tabs>
+        </div>
+      </main>
+  );
+};
+
+export default Login;
