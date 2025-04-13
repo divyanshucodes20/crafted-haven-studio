@@ -163,3 +163,25 @@ export type PaymentDetailsRequest={
   userId:string;
   paymentId:string;
 }
+export interface NewUserReviewRequest {
+  userName: string;
+  reviewDescription: string;
+  userEmail: string;
+  userPicture: string;
+  uploaded?: boolean;
+}
+
+export interface UserReviewResponse {
+  success: boolean;
+  review: NewUserReviewRequest & { _id: string };
+}
+
+export interface AllUserReviewsResponse {
+  success: boolean;
+  reviews: (NewUserReviewRequest & { _id: string })[];
+}
+export interface GetReviewRequest{
+  userId: string;
+  reviewId: string;
+}
+
