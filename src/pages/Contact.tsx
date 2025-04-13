@@ -23,7 +23,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
-import { Mail, MapPin, Phone } from "lucide-react";
+import { InstagramIcon, Mail, MapPin, Phone } from "lucide-react";
 import { server } from "@/redux/store";
 
 // Form schema
@@ -105,31 +105,22 @@ const Contact = () => {
                 <div>
                   <h3 className="font-medium">Email</h3>
                   <p className="text-navy/70">hello@whyso-crafty.com</p>
-                  <p className="text-navy/70">support@whyso-crafty.com</p>
                 </div>
               </div>
-
               <div className="flex items-start">
                 <div className="bg-terracotta/10 p-3 rounded-full mr-4">
-                  <Phone className="text-terracotta" size={20} />
+                  <InstagramIcon className="text-terracotta" size={20} />
                 </div>
                 <div>
-                  <h3 className="font-medium">Phone</h3>
-                  <p className="text-navy/70">+1 (555) 123-4567</p>
-                  <p className="text-navy/70">+1 (555) 987-6543</p>
-                </div>
-              </div>
-
-              <div className="flex items-start">
-                <div className="bg-terracotta/10 p-3 rounded-full mr-4">
-                  <MapPin className="text-terracotta" size={20} />
-                </div>
-                <div>
-                  <h3 className="font-medium">Location</h3>
                   <p className="text-navy/70">
-                    123 Craft Street, Artisan District
-                    <br />
-                    Creativetown, CA 98765
+                    <a
+                      href="https://www.instagram.com/whyso_crafty"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="hover:text-terracotta transition-colors"
+                    >
+                      @whyso_crafty
+                    </a>
                   </p>
                 </div>
               </div>
@@ -143,16 +134,12 @@ const Contact = () => {
             <CardContent>
               <div className="space-y-2">
                 <div className="flex justify-between">
-                  <span className="font-medium">Monday - Friday</span>
+                  <span className="font-medium">Monday - Saturday</span>
                   <span>9:00 AM - 6:00 PM</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="font-medium">Saturday</span>
-                  <span>10:00 AM - 4:00 PM</span>
-                </div>
-                <div className="flex justify-between">
                   <span className="font-medium">Sunday</span>
-                  <span>Closed</span>
+                  <span>10:00 AM - 4:00 PM</span>
                 </div>
               </div>
             </CardContent>
