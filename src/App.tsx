@@ -24,6 +24,7 @@ const Orders = lazy(() => import("./pages/Orders"));
 const OrderDetails = lazy(() => import("./pages/OrderDetails"));
 const Checkout = lazy(() => import("./pages/Checkout"));
 const Contact = lazy(() => import("./pages/Contact"));
+const WriteReview = lazy(() => import("./pages/WriteReview"));
 
 const App = () => {
   const { user, loading } = useSelector((state: RootState) => state.userReducer);
@@ -59,6 +60,7 @@ const App = () => {
           <Route path="/products/:id" element={<ProductDetails />} />
           <Route path="/cart" element={<Cart />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/write-review" element={<WriteReview />} />
 
           {/* Only accessible if NOT logged in */}
           <Route

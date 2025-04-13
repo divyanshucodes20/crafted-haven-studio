@@ -1,3 +1,4 @@
+
 import { configureStore } from "@reduxjs/toolkit";
 import { productAPI } from "./api/productAPI";
 import { userAPI } from "./api/userAPI";
@@ -5,6 +6,7 @@ import { userReducer } from "./reducer/userReducer";
 import { cartReducer } from "./reducer/cartReducer";
 import { orderApi } from "./api/orderAPI";
 import { dashboardApi } from "./api/dashboardAPI";
+import { userReviewApi } from "./api/userReviewAPI";
 
 export const server = import.meta.env.VITE_SERVER;
 
@@ -14,6 +16,7 @@ export const store = configureStore({
     [productAPI.reducerPath]: productAPI.reducer,
     [orderApi.reducerPath]: orderApi.reducer,
     [dashboardApi.reducerPath]: dashboardApi.reducer,
+    [userReviewApi.reducerPath]: userReviewApi.reducer,
     [userReducer.name]: userReducer.reducer,
     [cartReducer.name]: cartReducer.reducer,
   },
@@ -22,7 +25,8 @@ export const store = configureStore({
       userAPI.middleware,
       productAPI.middleware,
       orderApi.middleware,
-      dashboardApi.middleware
+      dashboardApi.middleware,
+      userReviewApi.middleware
     ),
 });
 
