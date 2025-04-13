@@ -1,3 +1,4 @@
+
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import {
   AllOrdersResponse,
@@ -70,4 +71,5 @@ export const {
   useAllOrdersQuery,
   useOrderDetailsQuery,
   useConfirmPaymentMutation,
+  useGetNonPaymentOrdersQuery,
 } = orderApi;

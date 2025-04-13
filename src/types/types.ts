@@ -65,6 +65,9 @@ export type Order = {
     _id: string;
   };
   _id: string;
+  paymentStatus?: "Pending" | "Completed";
+  paymentScreenShot?: string;
+  paymentRefId?: string;
 };
 
 type CountAndChange = {

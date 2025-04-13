@@ -1,3 +1,4 @@
+
 import React, { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
@@ -8,8 +9,8 @@ import {
   removeCartItem,
   saveShippingInfo,
   saveCoupon,
-  addToCart,
 } from "@/redux/reducer/cartReducer";
+import { addToCart } from "@/redux/reducer/cartReducer";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -25,7 +26,6 @@ import { Separator } from "@/components/ui/separator";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
 import { toast } from "sonner";
-import { useNewOrderMutation } from "@/redux/api/orderAPI";
 
 const Cart = () => {
   const dispatch = useDispatch();
@@ -44,8 +44,6 @@ const Cart = () => {
   const [state, setState] = useState(shippingInfo.state || "");
   const [country, setCountry] = useState(shippingInfo.country || "");
   const [pinCode, setPinCode] = useState(shippingInfo.pinCode || "");
-  
-  const [newOrder, { isLoading }] = useNewOrderMutation();
 
   useEffect(() => {
     dispatch(calculatePrice());
@@ -120,7 +118,7 @@ const Cart = () => {
     toast.success("Shipping information saved!");
   };
 
-  const checkoutHandler = async () => {
+  const checkoutHandler = () => {
     if (!user) {
       toast.error("Please login to checkout");
       navigate("/login");
@@ -138,30 +136,8 @@ const Cart = () => {
       return;
     }
 
-    try {
-      const orderData = {
-        shippingInfo,
-        orderItems: cartItems,
-        subtotal,
-        tax: 0, // Assuming no tax for simplicity
-        shippingCharges,
-        discount,
-        total,
-        user: user._id,
-        paymentStatus: "Pending" as "Pending",
-        // default status
-        paymentScreenShot: "", // would be added in real implementation
-        paymentRefId: Math.random().toString(36).substring(2, 15), // dummy reference ID
-      };
-
-      const response = await newOrder(orderData);
-      if ('data' in response) {
-        toast.success("Order placed successfully!");
-        navigate("/orders");
-      }
-    } catch (error) {
-      toast.error("Failed to place order. Please try again.");
-    }
+    // Navigate to checkout page
+    navigate("/checkout");
   };
 
   if (cartItems.length === 0) {
@@ -357,9 +333,8 @@ const Cart = () => {
               <Button 
                 onClick={checkoutHandler} 
                 className="w-full bg-terracotta hover:bg-terracotta/90"
-                disabled={isLoading}
               >
-                {isLoading ? "Processing..." : "Proceed to Checkout"}
+                Proceed to Checkout
               </Button>
             </CardFooter>
           </Card>

@@ -21,6 +21,7 @@ import {
   Truck,
   Clock,
   CheckCircle,
+  AlertCircle,
 } from "lucide-react";
 
 const statusIcons = {
@@ -126,9 +127,28 @@ const Orders = () => {
                     Placed by {order.user.name}
                   </CardDescription>
                 </div>
-                <div className="flex items-center gap-2 bg-white px-3 py-1 rounded-full text-sm">
-                  {statusIcons[order.status] || <Package />}
-                  <span className="font-medium">{order.status}</span>
+                <div className="flex flex-col gap-2">
+                  <div className="flex items-center gap-2 bg-white px-3 py-1 rounded-full text-sm">
+                    {statusIcons[order.status as keyof typeof statusIcons] || <Package />}
+                    <span className="font-medium">{order.status}</span>
+                  </div>
+                  
+                  {order.paymentStatus && (
+                    <div className={`flex items-center gap-2 px-3 py-1 rounded-full text-sm ${
+                      order.paymentStatus === "Completed" 
+                        ? "bg-green-100 text-green-700" 
+                        : "bg-amber-100 text-amber-700"
+                    }`}>
+                      {order.paymentStatus === "Completed" ? (
+                        <CheckCircle className="h-4 w-4" />
+                      ) : (
+                        <AlertCircle className="h-4 w-4" />
+                      )}
+                      <span className="font-medium">
+                        Payment: {order.paymentStatus === "Completed" ? "Verified" : "Pending Verification"}
+                      </span>
+                    </div>
+                  )}
                 </div>
               </div>
             </CardHeader>
@@ -138,8 +158,8 @@ const Orders = () => {
                 <div>
                   <h3 className="font-medium mb-3">Items</h3>
                   <div className="space-y-4">
-                    {order.orderItems.map((item) => (
-                      <div key={item._id} className="flex items-start gap-4">
+                    {order.orderItems.map((item, index) => (
+                      <div key={index} className="flex items-start gap-4">
                         <div className="w-16 h-16 rounded-md overflow-hidden flex-shrink-0">
                           <img
                             src={item.photo || "/placeholder.jpg"}
