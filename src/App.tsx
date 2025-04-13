@@ -10,6 +10,7 @@ import { userExist, userNotExist } from "./redux/reducer/userReducer";
 import { RootState } from "./redux/store";
 import { auth } from "../firebase";
 import { Loader } from "lucide-react";
+import { Toaster } from "sonner";
 
 // Lazy-loaded pages
 const Home = lazy(() => import("./pages/home"));
@@ -36,6 +37,7 @@ const App = () => {
   ) : (
     <Router>
       <Navbar user={user} />
+      <Toaster richColors/>
       <Suspense fallback={<Loader />}>
         <Routes>
           <Route path="/" element={<Home />} />

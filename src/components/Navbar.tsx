@@ -7,7 +7,7 @@ import { Link } from "react-router-dom";
 import { signOut } from "firebase/auth";
 import { User as AppUser } from "@/types/types";
 import { auth } from "../../firebase";
-import { useToast } from "@/hooks/use-toast";
+import {toast} from "sonner"
 
 interface NavbarProps {
   user: AppUser | null;
@@ -17,23 +17,14 @@ const Navbar: React.FC<NavbarProps> = ({ user }) => {
   const cartItems = useSelector((state: RootState) => state.cartReducer.cartItems);
   const cartCount = cartItems.reduce((acc, item) => acc + item.quantity, 0);
   const [dropdownOpen, setDropdownOpen] = useState(false);
-  const toast = useToast();
 
   const logoutHandler = async () => {
     try {
       await signOut(auth);
-      toast.toast({
-        title: "Logout Successful",
-        description: "You have been logged out.",
-        variant: "default",
-      })
+      toast.success("Logged out successfully!");
       setDropdownOpen(false);
     } catch (error) {
-      toast.toast({
-        title: "Logout Failed",
-        description: "An error occurred while logging out.",
-        variant: "destructive",
-      })
+      toast.error("Failed to log out. Please try again.");
     }
   };
 

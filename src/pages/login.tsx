@@ -20,7 +20,7 @@ import {
 } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { useToast } from "@/components/ui/use-toast";
+import {toast} from "sonner"
 import { useDispatch } from "react-redux";
 import { useNavigate } from "react-router-dom";
 import { userExist } from "@/redux/reducer/userReducer";
@@ -41,7 +41,6 @@ type SignupValues = z.infer<typeof signupSchema>;
 
 const Login = () => {
   const [tab, setTab] = useState<"login" | "signup">("login");
-  const { toast } = useToast();
   const dispatch = useDispatch();
   const navigate = useNavigate();
 
@@ -97,28 +96,17 @@ const Login = () => {
               _id: user.uid,
             })
           );
-          toast({
-            title: "Login Successful",
-            description: "Welcome back!",
-          });
+          toast.success(res.data.message)
           navigate("/");
         }
       } else {
         const error = res.error as FetchBaseQueryError;
         const message =
           (error.data as MessageResponse).message || "Google login failed";
-        toast({
-          title: "Google Sign-In Failed",
-          description: message,
-          variant: "destructive",
-        });
+        toast.error(message);
       }
     } catch (error) {
-      toast({
-        title: "Google Sign-In Error",
-        description: "Authentication failed. Please try again.",
-        variant: "destructive",
-      });
+      toast.error("Google login failed. Please try again.");
     }
   };
 
@@ -190,22 +178,46 @@ const Login = () => {
                       className="space-y-6"
                     >
                       <FormField
-                        control={signupForm.control}
-                        name="gender"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel>Gender</FormLabel>
-                            <FormControl>
-                              <Input
-                                placeholder="Enter Gender"
-                                value={gender ?? ""}
-                                onChange={handleGenderChange}
-                              />
-                            </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
+  control={signupForm.control}
+  name="gender"
+  render={({ field }) => (
+    <FormItem>
+      <FormLabel>Gender</FormLabel>
+      <FormControl>
+        <div className="flex gap-4">
+          <label className="flex items-center gap-2">
+            <input
+              type="radio"
+              value="male"
+              checked={gender === "male"}
+              onChange={handleGenderChange}
+            />
+            Male
+          </label>
+          <label className="flex items-center gap-2">
+            <input
+              type="radio"
+              value="female"
+              checked={gender === "female"}
+              onChange={handleGenderChange}
+            />
+            Female
+          </label>
+          <label className="flex items-center gap-2">
+            <input
+              type="radio"
+              value="other"
+              checked={gender === "other"}
+              onChange={handleGenderChange}
+            />
+            Other
+          </label>
+        </div>
+      </FormControl>
+      <FormMessage />
+    </FormItem>
+  )}
+/>
                       <FormField
                         control={signupForm.control}
                         name="dob"
@@ -224,11 +236,20 @@ const Login = () => {
                         )}
                       />
                       <Button
-                        type="submit"
-                        className="w-full bg-terracotta hover:bg-terracotta/90 gap-2"
-                      >
-                        Create Account
-                      </Button>
+  variant="outline"
+  className="w-full border-sage/30"
+  onClick={handleGoogleLogin}
+>
+  <svg
+    className="mr-2 h-4 w-4"
+    xmlns="http://www.w3.org/2000/svg"
+    viewBox="0 0 488 512"
+  >
+    <path d="M488 261.8C488 403.3 ..." />
+  </svg>
+  Sign up with Google
+</Button>
+
                     </form>
                   </Form>
                 </CardContent>
