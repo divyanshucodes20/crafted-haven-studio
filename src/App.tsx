@@ -1,3 +1,4 @@
+
 import { onAuthStateChanged } from "firebase/auth";
 import { Suspense, lazy, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
@@ -16,6 +17,11 @@ import { Toaster } from "sonner";
 const Home = lazy(() => import("./pages/home"));
 const Login = lazy(() => import("./pages/login"));
 const NotFound = lazy(() => import("./pages/NotFound"));
+const Shop = lazy(() => import("./pages/Shop"));
+const ProductDetails = lazy(() => import("./pages/ProductDetails"));
+const Cart = lazy(() => import("./pages/Cart"));
+const Orders = lazy(() => import("./pages/Orders"));
+const Contact = lazy(() => import("./pages/Contact"));
 
 const App = () => {
   const { user, loading } = useSelector((state: RootState) => state.userReducer);
@@ -33,14 +39,24 @@ const App = () => {
   }, []);
 
   return loading ? (
-    <Loader />
+    <div className="flex items-center justify-center min-h-screen">
+      <Loader className="animate-spin" size={32} />
+    </div>
   ) : (
     <Router>
       <Navbar user={user} />
       <Toaster richColors/>
-      <Suspense fallback={<Loader />}>
+      <Suspense fallback={
+        <div className="flex items-center justify-center min-h-[60vh]">
+          <Loader className="animate-spin" size={32} />
+        </div>
+      }>
         <Routes>
           <Route path="/" element={<Home />} />
+          <Route path="/products" element={<Shop />} />
+          <Route path="/products/:id" element={<ProductDetails />} />
+          <Route path="/cart" element={<Cart />} />
+          <Route path="/contact" element={<Contact />} />
 
           {/* Only accessible if NOT logged in */}
           <Route
@@ -53,6 +69,14 @@ const App = () => {
           />
 
           {/* Accessible only if logged in */}
+          <Route
+            path="/orders"
+            element={
+              <ProtectedRoute isAuthenticated={!!user}>
+                <Orders />
+              </ProtectedRoute>
+            }
+          />
 
           <Route path="*" element={<NotFound />} />
         </Routes>

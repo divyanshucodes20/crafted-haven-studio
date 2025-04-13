@@ -1,13 +1,18 @@
+
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
+import { useDispatch } from "react-redux";
 import { useCategoriesQuery, useLatestProductsQuery, useSearchProductsQuery } from "@/redux/api/productAPI";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Heart, ShoppingBag } from "lucide-react";
+import { addToCart, calculatePrice } from "@/redux/reducer/cartReducer";
+import { toast } from "sonner";
 
 const FeaturedProducts = () => {
   const [activeCategory, setActiveCategory] = useState("All");
   const navigate = useNavigate();
+  const dispatch = useDispatch();
 
   const { data: categoryData, isLoading: loadingCategories } = useCategoriesQuery("");
   const { data: latestData, isLoading: loadingLatest } = useLatestProductsQuery("");
@@ -15,9 +20,9 @@ const FeaturedProducts = () => {
     {
       search: "",
       page: 1,
-      category: activeCategory !== "All" ? activeCategory : undefined,
-      price: undefined,
-      sort: undefined,
+      category: activeCategory !== "All" ? activeCategory : "",
+      price: 1000, // max price
+      sort: "",
     },
     { skip: activeCategory === "All" }
   );
@@ -27,6 +32,21 @@ const FeaturedProducts = () => {
   const products = activeCategory === "All" ? latestData?.products || [] : categoryFilteredData?.products || [];
 
   const categories = ["All", ...(categoryData?.categories || [])];
+
+  const addToCartHandler = (product) => {
+    dispatch(
+      addToCart({
+        productId: product._id,
+        name: product.name,
+        price: product.price,
+        quantity: 1,
+        stock: product.stock,
+        photo: product.photos[0]?.url || "/placeholder.jpg",
+      })
+    );
+    dispatch(calculatePrice());
+    toast.success(`${product.name} added to cart!`);
+  };
 
   return (
     <section id="products" className="section bg-cream relative">
@@ -80,7 +100,10 @@ const FeaturedProducts = () => {
                     </div>
                     <span className="font-serif font-semibold text-terracotta">${product.price}</span>
                   </div>
-                  <Button className="w-full mt-4 gap-2 bg-sage hover:bg-sage/90 text-white">
+                  <Button 
+                    className="w-full mt-4 gap-2 bg-sage hover:bg-sage/90 text-white"
+                    onClick={() => addToCartHandler(product)}
+                  >
                     <ShoppingBag size={16} />
                     Add to Cart
                   </Button>
