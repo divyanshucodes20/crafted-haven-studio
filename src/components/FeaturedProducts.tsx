@@ -40,7 +40,6 @@ const FeaturedProducts = () => {
         name: product.name,
         price: product.price,
         quantity: 1,
-        stock: product.stock,
         photo: product.photos[0]?.url || "/placeholder.jpg",
       })
     );

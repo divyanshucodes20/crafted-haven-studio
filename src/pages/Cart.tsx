@@ -8,6 +8,7 @@ import {
   removeCartItem,
   saveShippingInfo,
   saveCoupon,
+  addToCart,
 } from "@/redux/reducer/cartReducer";
 import { Button } from "@/components/ui/button";
 import {
@@ -51,7 +52,6 @@ const Cart = () => {
   }, [cartItems, dispatch]);
 
   const incrementHandler = (cartItem) => {
-    if (cartItem.quantity < cartItem.stock) {
       dispatch(
         addToCart({
           ...cartItem,
@@ -59,9 +59,6 @@ const Cart = () => {
         })
       );
       toast.success("Item quantity increased");
-    } else {
-      toast.error("You can't add more than the available stock");
-    }
   };
 
   const decrementHandler = (cartItem) => {
@@ -151,7 +148,8 @@ const Cart = () => {
         discount,
         total,
         user: user._id,
-        paymentStatus: "Pending", // default status
+        paymentStatus: "Pending" as "Pending",
+        // default status
         paymentScreenShot: "", // would be added in real implementation
         paymentRefId: Math.random().toString(36).substring(2, 15), // dummy reference ID
       };
@@ -222,7 +220,6 @@ const Cart = () => {
                         variant="ghost"
                         size="icon"
                         onClick={() => incrementHandler(item)}
-                        disabled={item.quantity >= item.stock}
                         className="h-8 w-8"
                       >
                         <Plus size={16} />

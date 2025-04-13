@@ -72,12 +72,8 @@ const ProductDetails = () => {
   const isInCart = cartItems.some((item) => item.productId === product._id);
 
   const incrementQuantity = () => {
-    if (quantity < product.stock) {
       setQuantity(quantity + 1);
-    } else {
-      toast.error(`Only ${product.stock} items available in stock`);
     }
-  };
 
   const decrementQuantity = () => {
     if (quantity > 1) {
@@ -86,18 +82,12 @@ const ProductDetails = () => {
   };
 
   const addToCartHandler = () => {
-    if (product.stock === 0) {
-      toast.error("Product is out of stock");
-      return;
-    }
-
     dispatch(
       addToCart({
         productId: product._id,
         name: product.name,
         price: product.price,
         quantity,
-        stock: product.stock,
         photo: product.photos[0].url,
       })
     );
@@ -215,23 +205,6 @@ const ProductDetails = () => {
 
           <Separator />
 
-          {/* Stock Status */}
-          <div>
-            <p className="text-sm font-medium mb-1">Availability:</p>
-            <div className="flex items-center">
-              <span
-                className={`inline-block w-3 h-3 rounded-full mr-2 ${
-                  product.stock > 0 ? "bg-green-500" : "bg-red-500"
-                }`}
-              ></span>
-              <span>
-                {product.stock > 0
-                  ? `In Stock (${product.stock} available)`
-                  : "Out of Stock"}
-              </span>
-            </div>
-          </div>
-
           {/* Quantity Selector */}
           <div className="space-y-2">
             <p className="text-sm font-medium">Quantity:</p>
@@ -250,7 +223,6 @@ const ProductDetails = () => {
                 variant="ghost"
                 size="icon"
                 onClick={incrementQuantity}
-                disabled={quantity >= product.stock}
                 className="h-10 w-10"
               >
                 <Plus size={16} />
@@ -262,7 +234,6 @@ const ProductDetails = () => {
           <div className="flex gap-3">
             <Button
               onClick={addToCartHandler}
-              disabled={product.stock === 0}
               className="bg-terracotta hover:bg-terracotta/90 flex items-center gap-2 flex-1"
             >
               <ShoppingBag size={16} />

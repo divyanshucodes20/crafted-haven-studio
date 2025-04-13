@@ -11,7 +11,6 @@ export type User = {
 export type Product = {
   name: string;
   price: number;
-  stock: number;
   category: string;
   ratings: number;
   numOfReviews: number;
@@ -49,9 +48,8 @@ export type CartItem = {
   name: string;
   price: number;
   quantity: number;
-  stock: number;
 };
-export type OrderItem = Omit<CartItem, "stock"> & { _id: string };
+export type OrderItem = Omit<CartItem, '_id'>;
 
 export type Order = {
   orderItems: OrderItem[];
@@ -122,10 +120,6 @@ type UsersAgeGroup = {
 export type Pie = {
   orderFullfillment: OrderFullfillment;
   productCategories: Record<string, number>[];
-  stockAvailablity: {
-    inStock: number;
-    outOfStock: number;
-  };
   revenueDistribution: RevenueDistribution;
   usersAgeGroup: UsersAgeGroup;
   adminCustomer: {
@@ -156,44 +150,6 @@ export type Notifications = {
   productName: string;
   productId: string;
   email: string;
-}
-export type Query={
-  userId:string;
-  productDetails:{
-    name:string;
-    category:string;
-    description:string;
-    price:number;
-    stock:number;
-    photos: {
-      url: string;
-      public_id: string;
-    }[];
-  },
-  queryStatus: "pending" | "approved" | "success";
-  pickupDetails: {
-    pickupAddress: string;
-    pickupCity: string;
-    pickupPostalCode: string;
-  };
-  _id: string;
-}
-export type ReusableProduct={
-  userId:string;
-  productDetails:{
-    name:string;
-    category:string;
-    description:string;
-    price:number;
-    stock:number;
-    photos: {
-      url: string;
-      public_id: string;
-    }[];
-  },
-  commission:number;
-  totalPrice:number;
-  _id: string;
 }
 
 export type UserPayment={

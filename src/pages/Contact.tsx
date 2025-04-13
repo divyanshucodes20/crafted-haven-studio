@@ -24,6 +24,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "sonner";
 import { Mail, MapPin, Phone } from "lucide-react";
+import { server } from "@/redux/store";
 
 // Form schema
 const contactFormSchema = z.object({
@@ -50,32 +51,28 @@ const Contact = () => {
 
   const onSubmit = async (data: ContactFormValues) => {
     setIsSubmitting(true);
-    
-    // Simulating API call
-    setTimeout(() => {
-      toast.success("Message sent successfully! We'll get back to you soon.");
-      form.reset();
+    try {
+      const response = await fetch(`${server}/api/v1/contact`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(data),
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        toast.success("Message sent successfully We Will Get Back To You Soon!");
+        form.reset();
+      } else {
+        toast.error("Failed to send message. Please try again later.");
+      }
+    } catch (error) {
+      toast.error("An error occurred. Please try again.");
+    } finally {
       setIsSubmitting(false);
-    }, 1500);
-    
-    // In a real application, you would send this data to your backend:
-    // try {
-    //   const response = await fetch('/api/contact', {
-    //     method: 'POST',
-    //     headers: { 'Content-Type': 'application/json' },
-    //     body: JSON.stringify(data),
-    //   });
-    //   if (response.ok) {
-    //     toast.success("Message sent successfully! We'll get back to you soon.");
-    //     form.reset();
-    //   } else {
-    //     toast.error("Failed to send message. Please try again later.");
-    //   }
-    // } catch (error) {
-    //   toast.error("An error occurred. Please try again.");
-    // } finally {
-    //   setIsSubmitting(false);
-    // }
+    }
   };
 
   return (
