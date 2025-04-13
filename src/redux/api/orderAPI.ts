@@ -60,6 +60,18 @@ export const orderApi = createApi({
       query: (id) => `pending?id=${id}`,
       providesTags: ["orders"],
     }),
+    getMyPendingOrders: builder.query<AllOrdersResponse, string>({
+      query: (id) => `my/pending?user=${id}`,
+      providesTags: ["orders"],
+    }),
+    getMyCompletedOrders: builder.query<AllOrdersResponse, string>({
+      query: (id) => `my/completed?user=${id}`,
+      providesTags: ["orders"],
+    }),
+    getAdminCompletedOrders: builder.query<AllOrdersResponse, string>({
+      query: (id) => `completed?id=${id}`,
+      providesTags: ["orders"],
+    }),
   }),
 });
 
@@ -72,4 +84,7 @@ export const {
   useOrderDetailsQuery,
   useConfirmPaymentMutation,
   useGetNonPaymentOrdersQuery,
+  useGetMyPendingOrdersQuery,
+  useGetMyCompletedOrdersQuery,
+  useGetAdminCompletedOrdersQuery,
 } = orderApi;
