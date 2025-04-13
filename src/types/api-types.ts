@@ -7,8 +7,6 @@ import {
   Order,
   Pie,
   Product,
-  Query,
-  ReusableProduct,
   Review,
   ShippingInfo,
   Stats,
@@ -130,17 +128,7 @@ export type DeleteProductRequest = {
 };
 
 export type NewOrderRequest = {
-  shippingInfo: ShippingInfo;
-  orderItems: CartItem[];
-  subtotal: number;
-  tax: number;
-  shippingCharges: number;
-  discount: number;
-  total: number;
-  user: string;
-  paymentStatus: "Pending" | "Completed";
-  paymentScreenShot: string;
-  paymentRefId: string;
+formData: FormData;
 };
 
 export type UpdateOrderRequest = {
@@ -161,66 +149,6 @@ export type AllDiscountResponse = {
 export type SingleDiscountResponse = {
   success: boolean;
   coupon: CouponType;
-};
-export type AllQeriesResponse = {
-  success: boolean;
-  queries: Query[];
-}
-export type QueryResponse = {
-  success: boolean;
-  query: Query;
-}
-export type UpdateQueryStatusRequest = {
-  id:string;
-  userId:string;
-}
-export type NewQueryRequest = {
-  userId:string;
-  formData:FormData;
-}
-export type deleteQueryRequest = {
-  id:string;
-  userId:string;
-} 
-export type UpdateUserQueryRequest={
-userId:string;
-id:string;
-formData:FormData;
-}
-export type AllReusableProductResponse={
-success:boolean;
-products:ReusableProduct[];
-}
-export type ReusableCategoriesResponse = {
-  success: boolean;
-  categories: string[];
-};
-export type ReusableProductResponse = {
-  success: boolean;
-  product: ReusableProduct;
-};
-export type SearchReusableProductsResponse = AllReusableProductResponse & {
-  totalPage: number;
-};
-export type SearchReusableProductsRequest = {
-  price: number;
-  page: number;
-  category: string;
-  search: string;
-  sort: string;
-};
-export type NewReusableProductRequest = {
-  id: string;
-  formData: FormData;
-};
-export type UpdateReusableProductRequest = {
-  userId: string;
-  id: string;
-  formData: FormData;
-};
-export type DeleteReusableProductRequest = {
-  userId: string;
-  id: string;
 };
 
 export type AllUserPendingPaymentsResponse = {

@@ -182,47 +182,6 @@ const Orders = () => {
                     ))}
                   </div>
                 </div>
-
-                <Separator />
-
-                {/* Shipping Information */}
-                <div>
-                  <h3 className="font-medium mb-3">Shipping Address</h3>
-                  <p className="text-navy/70">
-                    {order.shippingInfo.address}, {order.shippingInfo.city},{" "}
-                    {order.shippingInfo.state}, {order.shippingInfo.country},{" "}
-                    {order.shippingInfo.pinCode}
-                  </p>
-                </div>
-
-                <Separator />
-
-                {/* Order Summary */}
-                <div>
-                  <h3 className="font-medium mb-3">Order Summary</h3>
-                  <div className="space-y-2">
-                    <div className="flex justify-between">
-                      <span className="text-navy/70">Subtotal</span>
-                      <span>${order.subtotal.toFixed(2)}</span>
-                    </div>
-                    <div className="flex justify-between">
-                      <span className="text-navy/70">Shipping</span>
-                      <span>${order.shippingCharges.toFixed(2)}</span>
-                    </div>
-                    {order.discount > 0 && (
-                      <div className="flex justify-between">
-                        <span className="text-green-600">Discount</span>
-                        <span className="text-green-600">
-                          -${order.discount.toFixed(2)}
-                        </span>
-                      </div>
-                    )}
-                    <div className="flex justify-between font-medium pt-2 border-t">
-                      <span>Total</span>
-                      <span>${order.total.toFixed(2)}</span>
-                    </div>
-                  </div>
-                </div>
               </div>
             </CardContent>
             <CardFooter className="bg-gray-50 flex justify-end">

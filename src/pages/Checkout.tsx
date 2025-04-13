@@ -1,6 +1,7 @@
 
 import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
+import { useFileHandler } from "6pp";
 import { useNavigate } from "react-router-dom";
 import { RootState } from "@/redux/store";
 import { resetCart } from "@/redux/reducer/cartReducer";
@@ -14,6 +15,8 @@ import { toast } from "sonner";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CreditCard, Upload, AlertCircle } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { FetchBaseQueryError } from "@reduxjs/toolkit/query";
+import { MessageResponse } from "@/types/api-types";
 
 const AdminPaymentDetails = () => {
   return (
@@ -48,8 +51,6 @@ const Checkout = () => {
   const dispatch = useDispatch();
   const [activeTab, setActiveTab] = useState<string>("payment");
   const [paymentRefId, setPaymentRefId] = useState<string>("");
-  const [paymentScreenShot, setPaymentScreenShot] = useState<string>("");
-  const [isUploading, setIsUploading] = useState<boolean>(false);
   
   const { cartItems, subtotal, shippingCharges, discount, total, shippingInfo } = useSelector(
     (state: RootState) => state.cartReducer
@@ -67,57 +68,41 @@ const Checkout = () => {
     navigate("/cart");
     return null;
   }
-
-  // Mock file upload (in a real app this would upload to a server)
-  const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-    
-    setIsUploading(true);
-    
-    // Mock upload with timeout
-    setTimeout(() => {
-      // In a real app, this would be the URL from your server/storage
-      setPaymentScreenShot(`screenshot_${Date.now()}.jpg`);
-      setIsUploading(false);
-      toast.success("Payment screenshot uploaded");
-    }, 1000);
-  };
+  const photos=useFileHandler("single",50,1);
   
   const handleConfirmOrder = async () => {
     if (!paymentRefId) {
       toast.error("Please enter payment reference ID");
       return;
     }
-    
-    if (!paymentScreenShot) {
-      toast.error("Please upload payment screenshot");
+    if (!photos.file) {
+      toast.error("Please add payment screenshot");
       return;
     }
-    
     try {
-      const orderData = {
-        shippingInfo,
-        orderItems: cartItems,
-        subtotal,
-        tax: 0, // Assuming no tax for simplicity
-        shippingCharges,
-        discount,
-        total,
-        user: user._id,
-        paymentStatus: "Pending" as "Pending",
-        paymentScreenShot,
-        paymentRefId,
-      };
+      const formData = new FormData();
+formData.append("paymentRefId", paymentRefId);
+formData.append("shippingInfo", JSON.stringify(shippingInfo));
+formData.append("orderItems", JSON.stringify(cartItems));
+formData.append("subtotal", String(subtotal));
+formData.append("shippingCharges", String(shippingCharges));
+formData.append("discount", String(discount));
+formData.append("total", String(total));
+formData.append("paymentStatus", "Pending");
+formData.append("photo", photos.file);
+formData.append("user", user._id);
 
-      const response = await newOrder(orderData);
+
+      const response = await newOrder({formData});
       
       if ('data' in response) {
         toast.success("Order placed successfully! Payment verification is pending.");
         dispatch(resetCart());
         navigate("/orders");
       } else {
-        toast.error("Failed to place order. Please try again.");
+        const error = response.error as FetchBaseQueryError;
+    const messageResponse = error.data as MessageResponse;
+    toast.error(messageResponse.message);
       }
     } catch (error) {
       toast.error("Something went wrong. Please try again.");
@@ -198,13 +183,8 @@ const Checkout = () => {
                           id="screenshot" 
                           type="file" 
                           accept="image/*"
-                          onChange={handleFileUpload}
-                          disabled={isUploading}
+                          onChange={photos.changeHandler}
                         />
-                        {isUploading && <p className="text-sm text-gray-500 mt-1">Uploading...</p>}
-                        {paymentScreenShot && (
-                          <p className="text-sm text-green-600 mt-1">✓ Screenshot uploaded</p>
-                        )}
                       </div>
                     </div>
                   </div>
@@ -220,7 +200,7 @@ const Checkout = () => {
                   <Button 
                     onClick={handleConfirmOrder} 
                     className="w-full sm:w-auto bg-terracotta hover:bg-terracotta/90"
-                    disabled={isLoading || !paymentRefId || !paymentScreenShot}
+                    disabled={isLoading || !paymentRefId || !photos.file}
                   >
                     {isLoading ? "Processing..." : "Place Order"}
                   </Button>

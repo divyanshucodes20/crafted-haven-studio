@@ -16,10 +16,10 @@ export const orderApi = createApi({
   tagTypes: ["orders"],
   endpoints: (builder) => ({
     newOrder: builder.mutation<MessageResponse, NewOrderRequest>({
-      query: (order) => ({
+      query: ({formData}) => ({
         url: "new",
         method: "POST",
-        body: order,
+        body: formData,
       }),
       invalidatesTags: ["orders"],
     }),
@@ -38,7 +38,7 @@ export const orderApi = createApi({
       invalidatesTags: ["orders"],
     }),
     myOrders: builder.query<AllOrdersResponse, string>({
-      query: (id) => `my?id=${id}`,
+      query: (id) => `my?user=${id}`,
       providesTags: ["orders"],
     }),
     allOrders: builder.query<AllOrdersResponse, string>({
