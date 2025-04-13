@@ -23,8 +23,8 @@ export const userReviewApi = createApi({
       invalidatesTags: ["userReviews"],
     }),
 
-    getUploadedReviews: builder.query<AllUserReviewsResponse, string>({
-      query: (id) => `uploaded?id=${id}`,
+    getUploadedReviews: builder.query<AllUserReviewsResponse, void>({
+      query: () => `uploaded`,
       providesTags: ["userReviews"],
     }),
 

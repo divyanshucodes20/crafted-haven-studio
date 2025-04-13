@@ -10,12 +10,9 @@ const Testimonials = () => {
   const navigate = useNavigate();
   const [currentIndex, setCurrentIndex] = useState(0);
   const slideRef = useRef<HTMLDivElement>(null);
-  const { data } = useGetUploadedReviewsQuery("admin", { 
-    // Using "admin" as a placeholder since we don't need user-specific reviews
-    refetchOnMountOrArgChange: true 
-  });
+  const { data } = useGetUploadedReviewsQuery();
   
-  const testimonials = data?.reviews || [
+  const testimonials = data?.reviews?.length ? data.reviews : [
     {
       _id: "1",
       userName: "Sarah Johnson",
