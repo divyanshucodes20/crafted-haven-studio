@@ -43,7 +43,7 @@ const Testimonials = () => {
     }
   ];
 
-  // Auto-scroll effect
+  // Auto-scroll effect - RE-ENABLED
   useEffect(() => {
     const interval = setInterval(() => {
       nextSlide();
@@ -119,7 +119,7 @@ const Testimonials = () => {
           <div className="overflow-hidden">
             <div 
               ref={slideRef}
-              className="flex transition-transform duration-500 ease-in-out"
+              className="flex transition-transform duration-1000 ease-in-out"
               style={{ width: `${testimonials.length * 100}%` }}
             >
               {testimonials.map((testimonial) => (
@@ -128,8 +128,8 @@ const Testimonials = () => {
                   className="w-full md:w-1/2 px-4"
                   style={{ flex: `0 0 ${window.innerWidth < 768 ? '100%' : '50%'}` }}
                 >
-                  <Card className="border-sage/20 card-hover bg-white h-full">
-                    <CardContent className="p-6">
+                  <Card className="border-sage/20 card-hover bg-white aspect-square h-auto">
+                    <CardContent className="p-6 flex flex-col h-full">
                       <div className="flex justify-between items-start mb-4">
                         <div className="flex items-center gap-4">
                           <div className="w-14 h-14 rounded-full overflow-hidden border-2 border-terracotta/20">
@@ -154,7 +154,7 @@ const Testimonials = () => {
                           ))}
                         </div>
                       </div>
-                      <p className="text-navy/80 italic">{testimonial.reviewDescription}</p>
+                      <p className="text-navy/80 italic flex-grow overflow-y-auto">{testimonial.reviewDescription}</p>
                     </CardContent>
                   </Card>
                 </div>

@@ -1,5 +1,6 @@
+
 import React, { useState } from "react";
-import { ShoppingCart, Store, Phone } from "lucide-react";
+import { ShoppingCart, Store, Phone, Search, Home } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
@@ -7,7 +8,7 @@ import { Link } from "react-router-dom";
 import { signOut } from "firebase/auth";
 import { User as AppUser } from "@/types/types";
 import { auth } from "../../firebase";
-import {toast} from "sonner"
+import { toast } from "sonner";
 
 interface NavbarProps {
   user: AppUser | null;
@@ -17,6 +18,7 @@ const Navbar: React.FC<NavbarProps> = ({ user }) => {
   const cartItems = useSelector((state: RootState) => state.cartReducer.cartItems);
   const cartCount = cartItems.reduce((acc, item) => acc + item.quantity, 0);
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
 
   const logoutHandler = async () => {
     try {
@@ -31,19 +33,24 @@ const Navbar: React.FC<NavbarProps> = ({ user }) => {
   return (
     <nav className="sticky top-0 z-50 bg-cream/90 backdrop-blur-md px-6 py-4 border-b border-terracotta/10">
       <div className="container mx-auto">
-        {/* MOBILE HEADER */}
-        <div className="flex items-center justify-between md:hidden mb-4">
-          <Link to="/" className="text-2xl font-serif font-bold text-terracotta">
+        {/* MOBILE HEADER - Updated to logo+home+search+cart+login layout */}
+        <div className="flex items-center justify-between md:hidden">
+          <Link to="/" className="text-2xl font-serif font-bold text-terracotta flex-shrink-0">
             @WhySo_Crafty
           </Link>
 
-          <div className="flex items-center space-x-4 relative">
-            <Link to="/products" className="text-navy hover:text-terracotta">
-              <Store size={22} />
+          <div className="flex items-center space-x-4">
+            <Link to="/" className="text-navy hover:text-terracotta">
+              <Home size={22} />
             </Link>
-            <Link to="/contact" className="text-navy hover:text-terracotta">
-              <Phone size={22} />
-            </Link>
+            
+            <button 
+              onClick={() => setSearchOpen(!searchOpen)} 
+              className="text-navy hover:text-terracotta"
+            >
+              <Search size={22} />
+            </button>
+            
             <Link to="/cart" className="relative text-navy hover:text-terracotta">
               <ShoppingCart size={22} />
               {cartCount > 0 && (
@@ -82,11 +89,30 @@ const Navbar: React.FC<NavbarProps> = ({ user }) => {
               </div>
             ) : (
               <Link to="/login">
-                <Button className="text-xs px-3 py-1">Login</Button>
+                <Button variant="default" className="text-xs px-3 py-1 bg-terracotta hover:bg-terracotta/90">Login</Button>
               </Link>
             )}
           </div>
         </div>
+
+        {/* Search bar for mobile - Shows when search icon is clicked */}
+        {searchOpen && (
+          <div className="mt-3 md:hidden">
+            <div className="relative">
+              <input 
+                type="text"
+                placeholder="Search products..."
+                className="w-full p-2 pr-8 rounded-md border border-terracotta/30 focus:outline-none focus:ring-2 focus:ring-terracotta"
+              />
+              <button 
+                className="absolute right-2 top-1/2 transform -translate-y-1/2 text-navy/60"
+                onClick={() => setSearchOpen(false)}
+              >
+                <Search size={18} />
+              </button>
+            </div>
+          </div>
+        )}
 
         {/* DESKTOP HEADER */}
         <div className="hidden md:flex justify-between items-center">
@@ -137,7 +163,7 @@ const Navbar: React.FC<NavbarProps> = ({ user }) => {
               </div>
             ) : (
               <Link to="/login">
-                <Button className="text-sm px-4 py-2">Login</Button>
+                <Button variant="default" className="text-sm px-4 py-2 bg-terracotta hover:bg-terracotta/90">Login</Button>
               </Link>
             )}
           </div>
