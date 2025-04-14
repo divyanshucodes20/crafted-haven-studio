@@ -7,7 +7,7 @@ import Testimonials from "@/components/Testimonials";
 
 const Home = () => {
   return (
-    <main className="bg-cream min-h-screen">
+    <main className="bg-cream min-h-screen overflow-x-hidden">
       <Hero />
       <FeaturedProducts />
       <ArtisanStory />

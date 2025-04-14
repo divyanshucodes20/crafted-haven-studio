@@ -48,17 +48,17 @@ const Testimonials = () => {
   ];
 
   return (
-    <section id="testimonials" className="section py-10 bg-coral/5 relative">
+    <section id="testimonials" className="section py-8 bg-coral/5 relative overflow-hidden">
       <div className="absolute inset-0 bg-texture opacity-30"></div>
       <div className="container mx-auto px-4 relative">
-        <div className="text-center mb-8">
+        <div className="text-center mb-6">
           <h2 className="text-3xl md:text-4xl font-serif font-semibold mb-2">Customer Love</h2>
           <p className="text-navy/70 max-w-2xl mx-auto">
             Discover what our customers have to say about their handcrafted treasures.
           </p>
         </div>
         
-        {/* Using shadcn Carousel instead of custom implementation */}
+        {/* Updated Carousel with better sizing and visible arrows on mobile */}
         <Carousel
           opts={{
             align: "start",
@@ -69,8 +69,8 @@ const Testimonials = () => {
         >
           <CarouselContent className="-ml-2 md:-ml-4">
             {testimonials.map((testimonial) => (
-              <CarouselItem key={testimonial._id} className="pl-2 md:pl-4 basis-full sm:basis-1/2 md:basis-1/3">
-                <div className="bg-white rounded-lg shadow p-4 h-64 flex flex-col">
+              <CarouselItem key={testimonial._id} className="pl-2 md:pl-4 basis-2/3 sm:basis-1/2 md:basis-1/3">
+                <div className="bg-white rounded-lg shadow p-4 aspect-square flex flex-col">
                   <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center gap-3">
                       <div className="w-10 h-10 rounded-full overflow-hidden border-2 border-terracotta/20">
@@ -95,6 +95,15 @@ const Testimonials = () => {
               </CarouselItem>
             ))}
           </CarouselContent>
+          
+          {/* Arrows now visible on all screen sizes */}
+          <div className="mt-4 flex justify-center md:hidden">
+            <div className="flex space-x-4">
+              <CarouselPrevious className="relative static left-0 translate-y-0" />
+              <CarouselNext className="relative static right-0 translate-y-0" />
+            </div>
+          </div>
+          
           <div className="hidden md:block">
             <CarouselPrevious className="left-1" />
             <CarouselNext className="right-1" />

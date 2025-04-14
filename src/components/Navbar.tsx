@@ -31,28 +31,30 @@ const Navbar: React.FC<NavbarProps> = ({ user }) => {
   };
 
   return (
-    <nav className="sticky top-0 z-50 bg-cream/90 backdrop-blur-md px-6 py-4 border-b border-terracotta/10">
+    <nav className="sticky top-0 z-50 bg-cream/90 backdrop-blur-md px-4 py-3 border-b border-terracotta/10">
       <div className="container mx-auto">
-        {/* MOBILE HEADER - Updated to logo+home+search+cart+login layout */}
+        {/* MOBILE HEADER - Updated layout for better spacing */}
         <div className="flex items-center justify-between md:hidden">
-          <Link to="/" className="text-2xl font-serif font-bold text-terracotta flex-shrink-0">
-            @WhySo_Crafty
-          </Link>
+          <div className="flex items-center">
+            <Link to="/" className="text-xl font-serif font-bold text-terracotta flex-shrink-0">
+              @WhySo_Crafty
+            </Link>
+          </div>
 
-          <div className="flex items-center space-x-4">
+          <div className="flex items-center space-x-3">
             <Link to="/" className="text-navy hover:text-terracotta">
-              <Home size={22} />
+              <Home size={20} />
             </Link>
             
             <button 
               onClick={() => setSearchOpen(!searchOpen)} 
               className="text-navy hover:text-terracotta"
             >
-              <Search size={22} />
+              <Search size={20} />
             </button>
             
             <Link to="/cart" className="relative text-navy hover:text-terracotta">
-              <ShoppingCart size={22} />
+              <ShoppingCart size={20} />
               {cartCount > 0 && (
                 <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">
                   {cartCount}
@@ -66,7 +68,7 @@ const Navbar: React.FC<NavbarProps> = ({ user }) => {
                   <img
                     src={user.photo}
                     alt="User"
-                    className="w-8 h-8 rounded-full object-cover border border-navy"
+                    className="w-7 h-7 rounded-full object-cover border border-navy"
                   />
                 </button>
                 {dropdownOpen && (
@@ -89,7 +91,7 @@ const Navbar: React.FC<NavbarProps> = ({ user }) => {
               </div>
             ) : (
               <Link to="/login">
-                <Button variant="default" className="text-xs px-3 py-1 bg-terracotta hover:bg-terracotta/90">Login</Button>
+                <Button variant="default" className="text-xs px-3 py-1 h-8 bg-terracotta hover:bg-terracotta/90">Login</Button>
               </Link>
             )}
           </div>
