@@ -16,7 +16,7 @@ const Hero = () => {
             <p className="text-lg md:text-xl text-navy/80 max-w-lg">
               Discover unique, handmade creations that bring warmth and character to your space. Each piece tells a story of craftsmanship and passion.
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 pt-4">
+            <div className="flex flex-col sm:flex-row gap-4 pt-4 md:justify-center items-center lg:justify-start">
               <a href="/products">
               <Button className="bg-terracotta hover:bg-terracotta/90 text-white text-lg px-8 py-6 btn-hover shadow-md">
                 Shop Collection

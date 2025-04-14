@@ -44,6 +44,13 @@ const Testimonials = () => {
       userEmail: "james@example.com",
       reviewDescription: "I purchased several items as gifts, and everyone loved them. The packaging was beautiful and environmentally friendly, which I really appreciated.",
       userPicture: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=200"
+    },
+    {
+      _id:"5",
+      userName: "Olivia Martinez",
+      userEmail: "james@example.com",
+      reviewDescription: "I purchased several items as gifts, and everyone loved them. The packaging was beautiful and environmentally friendly, which I really appreciated.",
+      userPicture: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&q=80&w=200"
     }
   ];
 

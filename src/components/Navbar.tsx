@@ -1,6 +1,6 @@
 
 import React, { useState } from "react";
-import { ShoppingCart, Home } from "lucide-react";
+import { ShoppingCart, Home, Search } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
@@ -38,9 +38,12 @@ const Navbar: React.FC<NavbarProps> = ({ user }) => {
             @WhySo_Crafty
           </Link>
 
-          <div className="flex items-center space-x-3">
+          <div className="flex items-center space-x-3 gap-1">
             <Link to="/" className="text-navy hover:text-terracotta">
               <Home size={20} />
+            </Link>
+            <Link to="/products" className="text-navy hover:text-terracotta">
+              <Search size={20} />
             </Link>
             
             <Link to="/cart" className="relative text-navy hover:text-terracotta">

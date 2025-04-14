@@ -59,9 +59,12 @@ const ArtisanStory = () => {
               ))}
             </div>
             
-            <Button className="mt-8 bg-terracotta hover:bg-terracotta/90 text-white btn-hover">
-              Read My Full Story
-            </Button>
+            <div className="mt-8 flex justify-center lg:justify-start">
+  <Button className="bg-terracotta hover:bg-terracotta/90 text-white btn-hover">
+    Read My Full Story
+  </Button>
+</div>
+
           </div>
           
           <div className="lg:w-1/2 order-1 lg:order-2 relative">
