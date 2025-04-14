@@ -1,6 +1,6 @@
 
 import React, { useState } from "react";
-import { ShoppingCart, Store, Phone, Search, Home } from "lucide-react";
+import { ShoppingCart, Home } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
@@ -18,7 +18,6 @@ const Navbar: React.FC<NavbarProps> = ({ user }) => {
   const cartItems = useSelector((state: RootState) => state.cartReducer.cartItems);
   const cartCount = cartItems.reduce((acc, item) => acc + item.quantity, 0);
   const [dropdownOpen, setDropdownOpen] = useState(false);
-  const [searchOpen, setSearchOpen] = useState(false);
 
   const logoutHandler = async () => {
     try {
@@ -33,25 +32,16 @@ const Navbar: React.FC<NavbarProps> = ({ user }) => {
   return (
     <nav className="sticky top-0 z-50 bg-cream/90 backdrop-blur-md px-4 py-3 border-b border-terracotta/10">
       <div className="container mx-auto">
-        {/* MOBILE HEADER - Updated layout for better spacing */}
+        {/* MOBILE HEADER - Updated layout with logo on left and no search */}
         <div className="flex items-center justify-between md:hidden">
-          <div className="flex items-center">
-            <Link to="/" className="text-xl font-serif font-bold text-terracotta flex-shrink-0">
-              @WhySo_Crafty
-            </Link>
-          </div>
+          <Link to="/" className="text-xl font-serif font-bold text-terracotta flex-shrink-0">
+            @WhySo_Crafty
+          </Link>
 
           <div className="flex items-center space-x-3">
             <Link to="/" className="text-navy hover:text-terracotta">
               <Home size={20} />
             </Link>
-            
-            <button 
-              onClick={() => setSearchOpen(!searchOpen)} 
-              className="text-navy hover:text-terracotta"
-            >
-              <Search size={20} />
-            </button>
             
             <Link to="/cart" className="relative text-navy hover:text-terracotta">
               <ShoppingCart size={20} />
@@ -96,25 +86,6 @@ const Navbar: React.FC<NavbarProps> = ({ user }) => {
             )}
           </div>
         </div>
-
-        {/* Search bar for mobile - Shows when search icon is clicked */}
-        {searchOpen && (
-          <div className="mt-3 md:hidden">
-            <div className="relative">
-              <input 
-                type="text"
-                placeholder="Search products..."
-                className="w-full p-2 pr-8 rounded-md border border-terracotta/30 focus:outline-none focus:ring-2 focus:ring-terracotta"
-              />
-              <button 
-                className="absolute right-2 top-1/2 transform -translate-y-1/2 text-navy/60"
-                onClick={() => setSearchOpen(false)}
-              >
-                <Search size={18} />
-              </button>
-            </div>
-          </div>
-        )}
 
         {/* DESKTOP HEADER */}
         <div className="hidden md:flex justify-between items-center">

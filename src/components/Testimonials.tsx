@@ -1,5 +1,5 @@
 
-import React, { useEffect, useState } from "react";
+import React, { useEffect } from "react";
 import { Star, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
@@ -48,9 +48,8 @@ const Testimonials = () => {
   ];
 
   return (
-    <section id="testimonials" className="section py-8 bg-coral/5 relative overflow-hidden">
-      <div className="absolute inset-0 bg-texture opacity-30"></div>
-      <div className="container mx-auto px-4 relative">
+    <section id="testimonials" className="py-8 bg-coral/5 overflow-hidden">
+      <div className="container mx-auto px-4">
         <div className="text-center mb-6">
           <h2 className="text-3xl md:text-4xl font-serif font-semibold mb-2">Customer Love</h2>
           <p className="text-navy/70 max-w-2xl mx-auto">
@@ -58,57 +57,59 @@ const Testimonials = () => {
           </p>
         </div>
         
-        {/* Updated Carousel with better sizing and visible arrows on mobile */}
-        <Carousel
-          opts={{
-            align: "start",
-            loop: true,
-            dragFree: true
-          }}
-          className="w-full"
-        >
-          <CarouselContent className="-ml-2 md:-ml-4">
-            {testimonials.map((testimonial) => (
-              <CarouselItem key={testimonial._id} className="pl-2 md:pl-4 basis-2/3 sm:basis-1/2 md:basis-1/3">
-                <div className="bg-white rounded-lg shadow p-4 aspect-square flex flex-col">
-                  <div className="flex items-center justify-between mb-3">
-                    <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-full overflow-hidden border-2 border-terracotta/20">
-                        <img 
-                          src={testimonial.userPicture || "/placeholder.jpg"} 
-                          alt={testimonial.userName} 
-                          className="w-full h-full object-cover"
-                        />
+        {/* Updated Carousel with fixed sizing and proper scrolling */}
+        <div className="px-1 md:px-4 max-w-full">
+          <Carousel
+            opts={{
+              align: "start",
+              loop: true,
+              dragFree: true
+            }}
+            className="w-full"
+          >
+            <CarouselContent>
+              {testimonials.map((testimonial) => (
+                <CarouselItem key={testimonial._id} className="basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4 p-2">
+                  <div className="bg-white rounded-lg shadow p-4 h-64 flex flex-col">
+                    <div className="flex items-center justify-between mb-3">
+                      <div className="flex items-center gap-3">
+                        <div className="w-10 h-10 rounded-full overflow-hidden border-2 border-terracotta/20">
+                          <img 
+                            src={testimonial.userPicture || "/placeholder.jpg"} 
+                            alt={testimonial.userName} 
+                            className="w-full h-full object-cover"
+                          />
+                        </div>
+                        <h3 className="font-medium text-sm">{testimonial.userName}</h3>
                       </div>
-                      <h3 className="font-medium text-sm">{testimonial.userName}</h3>
+                      <div className="flex">
+                        {[...Array(5)].map((_, i) => (
+                          <Star key={i} size={14} fill="#E07A5F" className="text-terracotta" />
+                        ))}
+                      </div>
                     </div>
-                    <div className="flex">
-                      {[...Array(5)].map((_, i) => (
-                        <Star key={i} size={14} fill="#E07A5F" className="text-terracotta" />
-                      ))}
-                    </div>
+                    <p className="text-navy/80 text-sm italic flex-grow overflow-y-auto">
+                      {testimonial.reviewDescription}
+                    </p>
                   </div>
-                  <p className="text-navy/80 text-sm italic flex-grow overflow-y-auto">
-                    {testimonial.reviewDescription}
-                  </p>
-                </div>
-              </CarouselItem>
-            ))}
-          </CarouselContent>
-          
-          {/* Arrows now visible on all screen sizes */}
-          <div className="mt-4 flex justify-center md:hidden">
-            <div className="flex space-x-4">
-              <CarouselPrevious className="relative static left-0 translate-y-0" />
-              <CarouselNext className="relative static right-0 translate-y-0" />
+                </CarouselItem>
+              ))}
+            </CarouselContent>
+            
+            {/* Navigation arrows for both mobile and desktop */}
+            <div className="flex justify-center mt-4 md:hidden">
+              <div className="flex space-x-4">
+                <CarouselPrevious className="position-unset h-8 w-8 rounded-full" />
+                <CarouselNext className="position-unset h-8 w-8 rounded-full" />
+              </div>
             </div>
-          </div>
-          
-          <div className="hidden md:block">
-            <CarouselPrevious className="left-1" />
-            <CarouselNext className="right-1" />
-          </div>
-        </Carousel>
+            
+            <div className="hidden md:block">
+              <CarouselPrevious className="h-8 w-8 rounded-full" />
+              <CarouselNext className="h-8 w-8 rounded-full" />
+            </div>
+          </Carousel>
+        </div>
         
         <div className="mt-8 bg-gradient-to-r from-terracotta to-coral p-6 md:p-10 rounded-lg text-center text-white">
           <h3 className="text-xl md:text-2xl font-serif mb-3">Share Your Experience</h3>
