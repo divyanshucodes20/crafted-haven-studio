@@ -1,15 +1,19 @@
 
-import React, { useEffect, useRef, useState } from "react";
+import React, { useEffect, useState } from "react";
 import { Star, ChevronLeft, ChevronRight } from "lucide-react";
-import { Card, CardContent } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { useNavigate } from "react-router-dom";
 import { useGetUploadedReviewsQuery } from "@/redux/api/userReviewAPI";
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselNext,
+  CarouselPrevious
+} from "@/components/ui/carousel";
 
 const Testimonials = () => {
   const navigate = useNavigate();
-  const [currentIndex, setCurrentIndex] = useState(0);
-  const slideRef = useRef<HTMLDivElement>(null);
   const { data } = useGetUploadedReviewsQuery();
   
   const testimonials = data?.reviews?.length ? data.reviews : [
@@ -43,147 +47,68 @@ const Testimonials = () => {
     }
   ];
 
-  // Auto-scroll effect - RE-ENABLED
-  useEffect(() => {
-    const interval = setInterval(() => {
-      nextSlide();
-    }, 5000); // Change slide every 5 seconds
-    
-    return () => clearInterval(interval);
-  }, [currentIndex, testimonials.length]);
-
-  // Slide transition effect
-  useEffect(() => {
-    if (slideRef.current) {
-      const mobileView = window.innerWidth < 768;
-      const slideWidth = mobileView ? 100 : 50; // 100% for mobile, 50% for desktop (2 cards)
-      slideRef.current.style.transform = `translateX(-${currentIndex * slideWidth}%)`;
-    }
-  }, [currentIndex]);
-  
-  const nextSlide = () => {
-    const isMobile = window.innerWidth < 768;
-    const visibleItems = isMobile ? 1 : 2;
-    const maxIndex = Math.max(0, testimonials.length - visibleItems);
-    setCurrentIndex((prevIndex) => 
-      prevIndex >= maxIndex ? 0 : prevIndex + 1
-    );
-  };
-  
-  const prevSlide = () => {
-    const isMobile = window.innerWidth < 768;
-    const visibleItems = isMobile ? 1 : 2;
-    const maxIndex = Math.max(0, testimonials.length - visibleItems);
-    setCurrentIndex((prevIndex) => 
-      prevIndex <= 0 ? maxIndex : prevIndex - 1
-    );
-  };
-
   return (
-    <section id="testimonials" className="section bg-coral/5 relative py-16">
+    <section id="testimonials" className="section py-10 bg-coral/5 relative">
       <div className="absolute inset-0 bg-texture opacity-30"></div>
-      <div className="container mx-auto px-6 relative">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-serif font-semibold mb-4">Customer Love</h2>
+      <div className="container mx-auto px-4 relative">
+        <div className="text-center mb-8">
+          <h2 className="text-3xl md:text-4xl font-serif font-semibold mb-2">Customer Love</h2>
           <p className="text-navy/70 max-w-2xl mx-auto">
             Discover what our customers have to say about their handcrafted treasures.
-            Each review reflects our commitment to quality and artistry.
           </p>
         </div>
         
-        <div className="relative">
-          {/* Carousel Navigation */}
-          <div className="absolute top-1/2 -left-4 md:-left-10 z-10 transform -translate-y-1/2">
-            <Button 
-              variant="outline" 
-              size="icon" 
-              className="rounded-full bg-white shadow-md hover:bg-terracotta hover:text-white"
-              onClick={prevSlide}
-            >
-              <ChevronLeft size={20} />
-            </Button>
-          </div>
-          
-          <div className="absolute top-1/2 -right-4 md:-right-10 z-10 transform -translate-y-1/2">
-            <Button 
-              variant="outline" 
-              size="icon" 
-              className="rounded-full bg-white shadow-md hover:bg-terracotta hover:text-white"
-              onClick={nextSlide}
-            >
-              <ChevronRight size={20} />
-            </Button>
-          </div>
-          
-          {/* Carousel Wrapper */}
-          <div className="overflow-hidden">
-            <div 
-              ref={slideRef}
-              className="flex transition-transform duration-1000 ease-in-out"
-              style={{ width: `${testimonials.length * 100}%` }}
-            >
-              {testimonials.map((testimonial) => (
-                <div 
-                  key={testimonial._id} 
-                  className="w-full md:w-1/2 px-4"
-                  style={{ flex: `0 0 ${window.innerWidth < 768 ? '100%' : '50%'}` }}
-                >
-                  <Card className="border-sage/20 card-hover bg-white aspect-square h-auto">
-                    <CardContent className="p-6 flex flex-col h-full">
-                      <div className="flex justify-between items-start mb-4">
-                        <div className="flex items-center gap-4">
-                          <div className="w-14 h-14 rounded-full overflow-hidden border-2 border-terracotta/20">
-                            <img 
-                              src={testimonial.userPicture || "/placeholder.jpg"}
-                              alt={testimonial.userName}
-                              className="w-full h-full object-cover"
-                            />
-                          </div>
-                          <div>
-                            <h3 className="font-serif font-medium text-lg">{testimonial.userName}</h3>
-                          </div>
-                        </div>
-                        <div className="flex">
-                          {[...Array(5)].map((_, i) => (
-                            <Star 
-                              key={i} 
-                              size={16} 
-                              fill="#E07A5F" 
-                              className="text-terracotta"
-                            />
-                          ))}
-                        </div>
+        {/* Using shadcn Carousel instead of custom implementation */}
+        <Carousel
+          opts={{
+            align: "start",
+            loop: true,
+            dragFree: true
+          }}
+          className="w-full"
+        >
+          <CarouselContent className="-ml-2 md:-ml-4">
+            {testimonials.map((testimonial) => (
+              <CarouselItem key={testimonial._id} className="pl-2 md:pl-4 basis-full sm:basis-1/2 md:basis-1/3">
+                <div className="bg-white rounded-lg shadow p-4 h-64 flex flex-col">
+                  <div className="flex items-center justify-between mb-3">
+                    <div className="flex items-center gap-3">
+                      <div className="w-10 h-10 rounded-full overflow-hidden border-2 border-terracotta/20">
+                        <img 
+                          src={testimonial.userPicture || "/placeholder.jpg"} 
+                          alt={testimonial.userName} 
+                          className="w-full h-full object-cover"
+                        />
                       </div>
-                      <p className="text-navy/80 italic flex-grow overflow-y-auto">{testimonial.reviewDescription}</p>
-                    </CardContent>
-                  </Card>
+                      <h3 className="font-medium text-sm">{testimonial.userName}</h3>
+                    </div>
+                    <div className="flex">
+                      {[...Array(5)].map((_, i) => (
+                        <Star key={i} size={14} fill="#E07A5F" className="text-terracotta" />
+                      ))}
+                    </div>
+                  </div>
+                  <p className="text-navy/80 text-sm italic flex-grow overflow-y-auto">
+                    {testimonial.reviewDescription}
+                  </p>
                 </div>
-              ))}
-            </div>
-          </div>
-          
-          {/* Dot Indicators */}
-          <div className="flex justify-center mt-6 gap-2">
-            {Array.from({ length: testimonials.length - (window.innerWidth < 768 ? 0 : 1) }).map((_, i) => (
-              <button 
-                key={i}
-                className={`h-2 rounded-full transition-all ${
-                  i === currentIndex ? "w-6 bg-terracotta" : "w-2 bg-terracotta/30"
-                }`}
-                onClick={() => setCurrentIndex(i)}
-              />
+              </CarouselItem>
             ))}
+          </CarouselContent>
+          <div className="hidden md:block">
+            <CarouselPrevious className="left-1" />
+            <CarouselNext className="right-1" />
           </div>
-        </div>
+        </Carousel>
         
-        <div className="mt-12 bg-gradient-to-r from-terracotta to-coral p-8 md:p-12 rounded-lg text-center text-white">
-          <h3 className="text-2xl md:text-3xl font-serif mb-4">Share Your Experience</h3>
-          <p className="mb-6 text-white/80 max-w-2xl mx-auto">
+        <div className="mt-8 bg-gradient-to-r from-terracotta to-coral p-6 md:p-10 rounded-lg text-center text-white">
+          <h3 className="text-xl md:text-2xl font-serif mb-3">Share Your Experience</h3>
+          <p className="mb-5 text-white/90 max-w-2xl mx-auto text-sm">
             We love hearing from our customers! If you've enjoyed your handcrafted piece, 
-            please consider leaving a review to help others discover our artisanal creations.
+            please consider leaving a review.
           </p>
           <Button 
-            className="bg-white text-terracotta py-3 px-8 rounded-full font-medium hover:bg-cream transition-colors btn-hover"
+            className="bg-white text-terracotta py-2 px-6 rounded-full font-medium hover:bg-cream transition-colors"
             onClick={() => navigate("/write-review")}
           >
             Write a Review

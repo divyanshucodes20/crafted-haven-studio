@@ -1,3 +1,4 @@
+
 import * as React from "react"
 import useEmblaCarousel, {
   type UseEmblaCarouselType,
@@ -60,11 +61,25 @@ const Carousel = React.forwardRef<
       {
         ...opts,
         axis: orientation === "horizontal" ? "x" : "y",
+        dragFree: true,
+        loop: true,
+        watchDrag: true
       },
       plugins
     )
     const [canScrollPrev, setCanScrollPrev] = React.useState(false)
     const [canScrollNext, setCanScrollNext] = React.useState(false)
+
+    // Auto-scroll testimonials
+    React.useEffect(() => {
+      if (!api || !opts?.loop) return
+
+      const autoPlay = setInterval(() => {
+        api.scrollNext()
+      }, 3000) // Slow scrolling speed - every 3 seconds
+
+      return () => clearInterval(autoPlay)
+    }, [api, opts?.loop])
 
     const onSelect = React.useCallback((api: CarouselApi) => {
       if (!api) {
