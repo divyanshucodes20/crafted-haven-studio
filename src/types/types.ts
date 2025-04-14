@@ -83,6 +83,7 @@ type LatestTransaction = {
   discount: number;
   quantity: number;
   status: string;
+  paymentStatus: boolean;
 };
 
 export type Stats = {
