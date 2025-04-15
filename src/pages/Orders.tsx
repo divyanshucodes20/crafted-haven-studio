@@ -9,7 +9,6 @@ import {
 } from "@/redux/api/orderAPI";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Card,
@@ -34,6 +33,8 @@ const statusIcons = {
   "Shipped": <Truck className="text-blue-500" />,
   "Delivered": <CheckCircle className="text-green-500" />,
 };
+
+const ORDERS_PER_PAGE = 7;
 
 const OrderCard = ({ order }: { order: any }) => (
   <Card key={order._id} className="overflow-hidden">
@@ -125,6 +126,7 @@ const Orders = () => {
   const navigate = useNavigate();
   const { user } = useSelector((state: RootState) => state.userReducer);
   const [activeTab, setActiveTab] = useState("all");
+  const [currentPage, setCurrentPage] = useState(1);
   
   // Using different queries based on the active tab
   const { data: allOrdersData, isLoading: allOrdersLoading } = useMyOrdersQuery(user?._id || "", {
@@ -151,6 +153,11 @@ const Orders = () => {
     : activeTab === "pending" 
       ? pendingOrdersLoading 
       : completedOrdersLoading;
+
+  const handleTabChange = (tab: string) => {
+    setActiveTab(tab);
+    setCurrentPage(1); // Reset to first page when changing tabs
+  };
 
   if (!user) {
     return (
@@ -183,6 +190,12 @@ const Orders = () => {
 
   const orders = data?.orders || [];
   
+  // Paginate the orders
+  const indexOfLastOrder = currentPage * ORDERS_PER_PAGE;
+  const indexOfFirstOrder = indexOfLastOrder - ORDERS_PER_PAGE;
+  const currentOrders = orders.slice(indexOfFirstOrder, indexOfLastOrder);
+  const totalPages = Math.ceil(orders.length / ORDERS_PER_PAGE);
+  
   if (orders.length === 0) {
     return (
       <div className="container mx-auto px-6 py-12 flex flex-col items-center justify-center">
@@ -207,6 +220,20 @@ const Orders = () => {
     );
   }
 
+  // Generate page numbers for pagination
+  const pageNumbers = [];
+  for (let i = 1; i <= totalPages; i++) {
+    if (
+      i === 1 ||
+      i === totalPages ||
+      (i >= currentPage - 1 && i <= currentPage + 1)
+    ) {
+      pageNumbers.push(i);
+    } else if (i === currentPage - 2 || i === currentPage + 2) {
+      pageNumbers.push("ellipsis");
+    }
+  }
+
   return (
     <div className="container mx-auto px-6 py-12">
       <h1 className="font-serif text-3xl md:text-4xl font-semibold mb-6 text-center">My Orders</h1>
@@ -215,40 +242,92 @@ const Orders = () => {
         defaultValue="all" 
         className="mb-8" 
         value={activeTab} 
-        onValueChange={setActiveTab}
+        onValueChange={handleTabChange}
       >
         <div className="flex justify-center">
           <TabsList className="grid grid-cols-3 w-full max-w-md">
             <TabsTrigger value="all">All Orders</TabsTrigger>
-            <TabsTrigger value="pending">Pending</TabsTrigger>
-            <TabsTrigger value="completed">Completed</TabsTrigger>
+            <TabsTrigger value="pending">Payment Pending</TabsTrigger>
+            <TabsTrigger value="completed">Delivered</TabsTrigger>
           </TabsList>
         </div>
         
         <TabsContent value="all" className="mt-6">
           <div className="grid grid-cols-1 gap-6">
-            {orders.map((order) => (
+            {currentOrders.map((order) => (
               <OrderCard key={order._id} order={order} />
             ))}
           </div>
+          {renderPagination(pageNumbers, currentPage, setCurrentPage, totalPages)}
         </TabsContent>
         
         <TabsContent value="pending" className="mt-6">
           <div className="grid grid-cols-1 gap-6">
-            {orders.map((order) => (
+            {currentOrders.map((order) => (
               <OrderCard key={order._id} order={order} />
             ))}
           </div>
+          {renderPagination(pageNumbers, currentPage, setCurrentPage, totalPages)}
         </TabsContent>
         
         <TabsContent value="completed" className="mt-6">
           <div className="grid grid-cols-1 gap-6">
-            {orders.map((order) => (
+            {currentOrders.map((order) => (
               <OrderCard key={order._id} order={order} />
             ))}
           </div>
+          {renderPagination(pageNumbers, currentPage, setCurrentPage, totalPages)}
         </TabsContent>
       </Tabs>
+    </div>
+  );
+};
+
+const renderPagination = (
+  pageNumbers: (number | string)[],
+  currentPage: number,
+  setCurrentPage: (page: number) => void,
+  totalPages: number
+) => {
+  if (totalPages <= 1) return null;
+
+  return (
+    <div className="flex justify-center mt-6">
+      <nav className="flex items-center space-x-2">
+        <Button 
+          variant="outline" 
+          size="sm"
+          onClick={() => currentPage > 1 && setCurrentPage(currentPage - 1)}
+          disabled={currentPage === 1}
+        >
+          Previous
+        </Button>
+        
+        {pageNumbers.map((pageNumber, index) => (
+          <React.Fragment key={index}>
+            {pageNumber === "ellipsis" ? (
+              <span className="px-2">...</span>
+            ) : (
+              <Button
+                variant={currentPage === pageNumber ? "default" : "outline"}
+                size="sm"
+                onClick={() => setCurrentPage(pageNumber as number)}
+              >
+                {pageNumber}
+              </Button>
+            )}
+          </React.Fragment>
+        ))}
+        
+        <Button 
+          variant="outline" 
+          size="sm"
+          onClick={() => currentPage < totalPages && setCurrentPage(currentPage + 1)}
+          disabled={currentPage === totalPages}
+        >
+          Next
+        </Button>
+      </nav>
     </div>
   );
 };

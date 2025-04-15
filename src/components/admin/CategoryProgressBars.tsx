@@ -1,48 +1,34 @@
 
 import React from "react";
 import { Progress } from "@/components/ui/progress";
+import { CategoryCount } from "@/types/types";
 
-interface CategoryProgressBarsProps {
-  categories: Record<string, any>[];
+type Props = {
+  categories: CategoryCount[];
   totalProducts: number;
-}
+};
 
-const CategoryProgressBars: React.FC<CategoryProgressBarsProps> = ({ 
-  categories, 
-  totalProducts 
-}) => {
-  // Generate random but consistent colors for each category
-  const getColorForCategory = (categoryName: string) => {
-    // Simple hash function to generate a color based on category name
-    let hash = 0;
-    for (let i = 0; i < categoryName.length; i++) {
-      hash = categoryName.charCodeAt(i) + ((hash << 5) - hash);
-    }
-    const hue = hash % 360;
-    return `hsl(${hue}, 70%, 60%)`;
-  };
+const CategoryProgressBars = ({ categories, totalProducts }: Props) => {
+  // Convert the array of objects to a single object with category names as keys
+  const categoryData: Record<string, number> = {};
+  categories.forEach((category) => {
+    // Each category object has a single key-value pair
+    const key = Object.keys(category)[0];
+    categoryData[key] = category[key];
+  });
 
   return (
     <div className="space-y-4">
-      {categories.map((category) => {
-        const categoryName = Object.keys(category)[0];
-        const count = category[categoryName];
-        const percentage = (count / totalProducts) * 100;
-        const color = getColorForCategory(categoryName);
-        
+      {Object.entries(categoryData).map(([category, count], index) => {
+        const percentage = Math.round((count / totalProducts) * 100);
+
         return (
-          <div key={categoryName} className="space-y-1">
+          <div key={index} className="space-y-2">
             <div className="flex justify-between text-sm">
-              <span className="font-medium capitalize">{categoryName}</span>
-              <span className="text-muted-foreground">{count} products ({percentage.toFixed(1)}%)</span>
+              <span className="font-medium">{category}</span>
+              <span>{count} products ({percentage}%)</span>
             </div>
-            <Progress 
-              value={percentage}
-              className="h-2"
-              style={{ 
-                '--progress-background': color 
-              } as React.CSSProperties}
-            />
+            <Progress value={percentage} className="h-2" />
           </div>
         );
       })}

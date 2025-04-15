@@ -1,3 +1,4 @@
+
 export type User = {
   name: string;
   email: string;
@@ -70,6 +71,10 @@ export type Order = {
   paymentRefId: string;
 };
 
+export type CategoryCount = {
+  [key: string]: number;
+};
+
 type CountAndChange = {
   revenue: number;
   product: number;
@@ -87,7 +92,7 @@ type LatestTransaction = {
 };
 
 export type Stats = {
-  categoryCount: Record<string, number>[];
+  categoryCount: CategoryCount[];
   changePercent: CountAndChange;
   count: CountAndChange;
   chart: {
@@ -97,7 +102,7 @@ export type Stats = {
   userRatio: {
     male: number;
     female: number;
-    other:number;
+    other: number;
   };
   latestTransaction: LatestTransaction[];
 };

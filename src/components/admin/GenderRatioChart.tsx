@@ -1,23 +1,19 @@
 
 import React from "react";
-import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip } from "recharts";
+import { PieChart, Pie, Cell, ResponsiveContainer, Legend } from "recharts";
 
-interface GenderRatioChartProps {
+type Props = {
   maleCount: number;
   femaleCount: number;
-  otherCount?: number; // Added other gender count
-}
+  otherCount: number;
+};
 
-const GenderRatioChart: React.FC<GenderRatioChartProps> = ({ maleCount, femaleCount, otherCount = 0 }) => {
+const GenderRatioChart = ({ maleCount, femaleCount, otherCount }: Props) => {
   const data = [
     { name: "Male", value: maleCount },
     { name: "Female", value: femaleCount },
+    { name: "Other", value: otherCount }
   ];
-  
-  // Add other gender if exists
-  if (otherCount > 0) {
-    data.push({ name: "Other", value: otherCount });
-  }
 
   const COLORS = ["#0088FE", "#FF8042", "#00C49F"];
 
@@ -29,7 +25,7 @@ const GenderRatioChart: React.FC<GenderRatioChartProps> = ({ maleCount, femaleCo
           cx="50%"
           cy="50%"
           innerRadius={60}
-          outerRadius={90}
+          outerRadius={80}
           fill="#8884d8"
           paddingAngle={5}
           dataKey="value"
@@ -39,7 +35,6 @@ const GenderRatioChart: React.FC<GenderRatioChartProps> = ({ maleCount, femaleCo
             <Cell key={`cell-${index}`} fill={COLORS[index % COLORS.length]} />
           ))}
         </Pie>
-        <Tooltip formatter={(value) => [`${value} users`, ""]} />
         <Legend />
       </PieChart>
     </ResponsiveContainer>
