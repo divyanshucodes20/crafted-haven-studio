@@ -97,6 +97,7 @@ export type Stats = {
   userRatio: {
     male: number;
     female: number;
+    other:number;
   };
   latestTransaction: LatestTransaction[];
 };
