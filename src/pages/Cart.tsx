@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
-import { RootState } from "@/redux/store";
+import { RootState, server } from "@/redux/store";
 import {
   calculatePrice,
   discountApplied,
@@ -26,6 +26,8 @@ import { Separator } from "@/components/ui/separator";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
 import { toast } from "sonner";
+import axios from "axios";
+import { VscError } from "react-icons/vsc";
 
 const Cart = () => {
   const dispatch = useDispatch();
@@ -37,6 +39,7 @@ const Cart = () => {
   
   const [couponCode, setCouponCode] = useState<string>("");
   const [isShippingOpen, setIsShippingOpen] = useState<boolean>(false);
+  const [isValidCouponCode, setIsValidCouponCode] = useState(false);
   
   // Shipping info state with default values
   const [address, setAddress] = useState(shippingInfo.address || "");
@@ -47,7 +50,33 @@ const Cart = () => {
 
   useEffect(() => {
     dispatch(calculatePrice());
-  }, [cartItems, dispatch]);
+  }, [cartItems]);
+  useEffect(() => {
+    const { token: cancelToken, cancel } = axios.CancelToken.source();
+
+    const timeOutID = setTimeout(() => {
+      if (!couponCode) return;
+
+      axios
+        .get(`${server}/api/v1/payment/discount?coupon=${couponCode}`, { cancelToken })
+        .then((res) => {
+          dispatch(discountApplied(res.data.discount));
+          dispatch(saveCoupon(couponCode));
+          setIsValidCouponCode(true);
+          dispatch(calculatePrice());
+        })
+        .catch(() => {
+          dispatch(discountApplied(0));
+          setIsValidCouponCode(false);
+          dispatch(calculatePrice());
+        });
+    }, 800);
+
+    return () => {
+      clearTimeout(timeOutID);
+      cancel();
+    };
+  }, [couponCode]);
 
   const incrementHandler = (cartItem) => {
       dispatch(
@@ -56,7 +85,6 @@ const Cart = () => {
           quantity: cartItem.quantity + 1,
         })
       );
-      toast.success("Item quantity increased");
   };
 
   const decrementHandler = (cartItem) => {
@@ -67,33 +95,12 @@ const Cart = () => {
           quantity: cartItem.quantity - 1,
         })
       );
-      toast.success("Item quantity decreased");
     }
   };
 
   const removeHandler = (productId: string) => {
     dispatch(removeCartItem(productId));
     toast.success("Item removed from cart");
-  };
-
-  const applyCouponHandler = () => {
-    if (!couponCode) {
-      toast.error("Please enter a coupon code");
-      return;
-    }
-
-    // This is a simplified coupon implementation
-    if (couponCode === "FIRST10") {
-      dispatch(discountApplied(subtotal * 0.1)); // 10% discount
-      dispatch(saveCoupon(couponCode));
-      toast.success("Coupon applied successfully!");
-    } else if (couponCode === "FLAT20") {
-      dispatch(discountApplied(20)); // Flat $20 discount
-      dispatch(saveCoupon(couponCode));
-      toast.success("Coupon applied successfully!");
-    } else {
-      toast.error("Invalid coupon code");
-    }
   };
 
   const saveShippingInfoHandler = () => {
@@ -177,7 +184,7 @@ const Cart = () => {
                     />
                     <div>
                       <h3 className="font-medium">{item.name}</h3>
-                      <p className="text-sm text-navy/60">${item.price}</p>
+                      <p className="text-sm text-navy/60">₹{item.price}</p>
                     </div>
                   </div>
                   <div className="flex items-center space-x-4">
@@ -227,37 +234,45 @@ const Cart = () => {
               <div className="space-y-3">
                 <div className="flex justify-between">
                   <span className="text-navy/70">Subtotal</span>
-                  <span>${subtotal.toFixed(2)}</span>
+                  <span>₹{subtotal.toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-navy/70">Shipping</span>
-                  <span>${shippingCharges.toFixed(2)}</span>
+                  <span>₹{shippingCharges.toFixed(2)}</span>
                 </div>
                 {discount > 0 && (
                   <div className="flex justify-between">
                     <span className="text-green-600">Discount</span>
-                    <span className="text-green-600">-${discount.toFixed(2)}</span>
+                    <span className="text-green-600">-₹{discount.toFixed(2)}</span>
                   </div>
                 )}
                 <Separator className="my-2" />
                 <div className="flex justify-between font-medium text-lg">
                   <span>Total</span>
-                  <span>${total.toFixed(2)}</span>
+                  <span>₹{total.toFixed(2)}</span>
                 </div>
 
                 {/* Coupon Code */}
                 <div className="mt-4">
                   <Label htmlFor="coupon">Coupon Code</Label>
                   <div className="flex mt-1">
-                    <Input
-                      id="coupon"
-                      value={couponCode}
-                      onChange={(e) => setCouponCode(e.target.value)}
-                      className="rounded-r-none"
-                    />
-                    <Button onClick={applyCouponHandler} className="rounded-l-none">
-                      Apply
-                    </Button>
+                  <input
+          type="text"
+          placeholder="Coupon Code"
+          value={couponCode}
+          onChange={(e) => setCouponCode(e.target.value)}
+        />
+        {couponCode && (
+          isValidCouponCode ? (
+            <span style={{ color: "green" }}>
+              ₹{discount} off using "{couponCode}"
+            </span>
+          ) : (
+            <span style={{ color: "red" }}>
+              Invalid Coupon <VscError />
+            </span>
+          )
+        )}
                   </div>
                 </div>
 

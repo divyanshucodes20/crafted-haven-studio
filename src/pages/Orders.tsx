@@ -90,12 +90,12 @@ const OrderCard = ({ order }: { order: any }) => (
                 <div className="flex-grow">
                   <h4 className="font-medium">{item.name}</h4>
                   <p className="text-sm text-navy/60">
-                    ${item.price} × {item.quantity}
+                  ₹{item.price} × {item.quantity}
                   </p>
                 </div>
                 <div className="text-right">
                   <p className="font-medium">
-                    ${(item.price * item.quantity).toFixed(2)}
+                  ₹{(item.price * item.quantity).toFixed(2)}
                   </p>
                 </div>
               </div>

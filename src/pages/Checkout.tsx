@@ -222,7 +222,7 @@ formData.append("user", user._id);
                 {cartItems.map((item) => (
                   <div key={item.productId} className="flex justify-between text-sm">
                     <span>{item.name} × {item.quantity}</span>
-                    <span>${(item.price * item.quantity).toFixed(2)}</span>
+                    <span>₹{(item.price * item.quantity).toFixed(2)}</span>
                   </div>
                 ))}
               </div>
@@ -233,22 +233,22 @@ formData.append("user", user._id);
               <div className="space-y-3">
                 <div className="flex justify-between">
                   <span className="text-navy/70">Subtotal</span>
-                  <span>${subtotal.toFixed(2)}</span>
+                  <span>₹{subtotal.toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between">
                   <span className="text-navy/70">Shipping</span>
-                  <span>${shippingCharges.toFixed(2)}</span>
+                  <span>₹{shippingCharges.toFixed(2)}</span>
                 </div>
                 {discount > 0 && (
                   <div className="flex justify-between">
                     <span className="text-green-600">Discount</span>
-                    <span className="text-green-600">-${discount.toFixed(2)}</span>
+                    <span className="text-green-600">-₹{discount.toFixed(2)}</span>
                   </div>
                 )}
                 <Separator className="my-2" />
                 <div className="flex justify-between font-medium text-lg">
                   <span>Total</span>
-                  <span>${total.toFixed(2)}</span>
+                  <span>₹{total.toFixed(2)}</span>
                 </div>
               </div>
               

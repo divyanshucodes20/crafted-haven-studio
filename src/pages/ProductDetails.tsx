@@ -199,7 +199,7 @@ const ProductDetails = () => {
             </div>
 
             <p className="text-2xl font-serif font-semibold text-terracotta mt-4">
-              ${product.price}
+            ₹{product.price}
             </p>
           </div>
 

@@ -117,7 +117,7 @@ const Shop = () => {
           <div>
             <div className="flex justify-between items-center mb-3">
               <h3 className="font-serif font-medium text-lg">Price</h3>
-              <span className="text-sm text-navy/70">Up to ${price}</span>
+              <span className="text-sm text-navy/70">Up to ₹{price}</span>
             </div>
             <Slider
               defaultValue={[1000]}
@@ -192,7 +192,7 @@ const Shop = () => {
                           <h3 className="font-serif font-medium text-lg mb-1">{product.name}</h3>
                           <p className="text-sm text-navy/60">{product.category}</p>
                         </div>
-                        <span className="font-serif font-semibold text-terracotta">${product.price}</span>
+                        <span className="font-serif font-semibold text-terracotta">₹{product.price}</span>
                       </div>
                       <Button
                         className="w-full mt-4 gap-2 bg-sage hover:bg-sage/90 text-white"
