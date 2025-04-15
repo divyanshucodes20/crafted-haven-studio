@@ -2,6 +2,7 @@ import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import axios from "axios";
 import {
   AllUsersResponse,
+  CustomError,
   DeleteUserRequest,
   MessageResponse,
   UserResponse,
@@ -9,7 +10,7 @@ import {
 import { User } from "../../types/types";
 
 export const userAPI = createApi({
-  reducerPath: "userApi",
+  reducerPath: "userAPI",
   baseQuery: fetchBaseQuery({
     baseUrl: `${import.meta.env.VITE_SERVER}/api/v1/user/`,
   }),
@@ -36,6 +37,28 @@ export const userAPI = createApi({
       query: (id) => `all?id=${id}`,
       providesTags: ["users"],
     }),
+    
+    sendOneCustomerEmail: builder.mutation<
+      MessageResponse,
+      { email: string; subject: string; message: string; userName: string }
+    >({
+      query: (body) => ({
+        url: "../contact/send/one",
+        method: "POST",
+        body,
+      }),
+    }),
+    
+    sendBulkEmail: builder.mutation<
+      MessageResponse,
+      { emails: string[]; subject: string; message: string }
+    >({
+      query: (body) => ({
+        url: "../contact/send/bulk",
+        method: "POST",
+        body,
+      }),
+    }),
   }),
 });
 
@@ -51,5 +74,10 @@ export const getUser = async (id: string) => {
   }
 };
 
-export const { useLoginMutation, useAllUsersQuery, useDeleteUserMutation } =
-  userAPI;
+export const {
+  useLoginMutation,
+  useAllUsersQuery,
+  useDeleteUserMutation,
+  useSendOneCustomerEmailMutation,
+  useSendBulkEmailMutation,
+} = userAPI;

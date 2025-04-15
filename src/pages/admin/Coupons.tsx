@@ -37,6 +37,22 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
+import { 
+  Pagination, 
+  PaginationContent, 
+  PaginationItem, 
+  PaginationLink, 
+  PaginationNext, 
+  PaginationPrevious 
+} from "@/components/ui/pagination";
+import { 
+  useNewCouponMutation, 
+  useGetAllCouponsQuery, 
+  useUpdateCouponMutation, 
+  useDeleteCouponMutation 
+} from "@/redux/api/couponAPI";
+
+const ITEMS_PER_PAGE = 7;
 
 const formSchema = z.object({
   code: z.string().min(3, "Code must be at least 3 characters"),
@@ -45,18 +61,16 @@ const formSchema = z.object({
 
 const Coupons = () => {
   const { user } = useSelector((state: RootState) => state.userReducer);
-  // This would normally come from an API, but we'll mock it for now
-  const [coupons, setCoupons] = useState([
-    { _id: "1", code: "SUMMER10", amount: 10 },
-    { _id: "2", code: "WELCOME20", amount: 20 },
-    { _id: "3", code: "FLASH30", amount: 30 },
-  ]);
+  const { data, isLoading: isLoadingCoupons } = useGetAllCouponsQuery();
+  const [newCoupon, { isLoading: isCreating }] = useNewCouponMutation();
+  const [updateCoupon, { isLoading: isUpdating }] = useUpdateCouponMutation();
+  const [deleteCoupon, { isLoading: isDeleting }] = useDeleteCouponMutation();
   
   const [isAddDialogOpen, setIsAddDialogOpen] = useState(false);
   const [isEditDialogOpen, setIsEditDialogOpen] = useState(false);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [selectedCoupon, setSelectedCoupon] = useState<any>(null);
-  const [isLoading, setIsLoading] = useState(false);
+  const [currentPage, setCurrentPage] = useState(1);
   
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -74,57 +88,49 @@ const Coupons = () => {
     },
   });
   
-  const onAddSubmit = (values: z.infer<typeof formSchema>) => {
-    setIsLoading(true);
-    
-    // Mock API call
-    setTimeout(() => {
-      const newCoupon = {
-        _id: Date.now().toString(),
+  const onAddSubmit = async (values: z.infer<typeof formSchema>) => {
+    try {
+      await newCoupon({
         code: values.code.toUpperCase(),
-        amount: values.amount,
-      };
+        amount: values.amount
+      }).unwrap();
       
-      setCoupons([...coupons, newCoupon]);
-      setIsLoading(false);
       setIsAddDialogOpen(false);
       form.reset();
       
       toast.success("Coupon added successfully");
-    }, 500);
+    } catch (error) {
+      toast.error("Failed to add coupon");
+    }
   };
   
-  const onEditSubmit = (values: z.infer<typeof formSchema>) => {
-    setIsLoading(true);
-    
-    // Mock API call
-    setTimeout(() => {
-      const updatedCoupons = coupons.map(coupon => 
-        coupon._id === selectedCoupon._id 
-          ? { ...coupon, code: values.code.toUpperCase(), amount: values.amount } 
-          : coupon
-      );
+  const onEditSubmit = async (values: z.infer<typeof formSchema>) => {
+    try {
+      await updateCoupon({
+        id: selectedCoupon._id,
+        body: {
+          code: values.code.toUpperCase(),
+          amount: values.amount
+        }
+      }).unwrap();
       
-      setCoupons(updatedCoupons);
-      setIsLoading(false);
       setIsEditDialogOpen(false);
       
       toast.success("Coupon updated successfully");
-    }, 500);
+    } catch (error) {
+      toast.error("Failed to update coupon");
+    }
   };
   
-  const handleDelete = () => {
-    setIsLoading(true);
-    
-    // Mock API call
-    setTimeout(() => {
-      const updatedCoupons = coupons.filter(coupon => coupon._id !== selectedCoupon._id);
-      setCoupons(updatedCoupons);
-      setIsLoading(false);
+  const handleDelete = async () => {
+    try {
+      await deleteCoupon(selectedCoupon._id).unwrap();
       setIsDeleteDialogOpen(false);
       
       toast.success("Coupon deleted successfully");
-    }, 500);
+    } catch (error) {
+      toast.error("Failed to delete coupon");
+    }
   };
   
   const handleEditClick = (coupon: any) => {
@@ -138,6 +144,20 @@ const Coupons = () => {
     setSelectedCoupon(coupon);
     setIsDeleteDialogOpen(true);
   };
+
+  // Calculate pagination
+  const coupons = data?.coupons || [];
+  const totalPages = Math.ceil(coupons.length / ITEMS_PER_PAGE);
+  const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
+  const paginatedCoupons = coupons.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+
+  if (isLoadingCoupons) {
+    return (
+      <div className="flex items-center justify-center h-96">
+        <Loader className="h-8 w-8 animate-spin text-terracotta" />
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-4">
@@ -158,40 +178,80 @@ const Coupons = () => {
                 <TableRow>
                   <TableHead>Coupon ID</TableHead>
                   <TableHead>Code</TableHead>
-                  <TableHead>Amount (%)</TableHead>
+                  <TableHead>Amount</TableHead>
                   <TableHead className="w-28">Actions</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {coupons.map((coupon) => (
-                  <TableRow key={coupon._id}>
-                    <TableCell>{coupon._id}</TableCell>
-                    <TableCell className="font-medium">{coupon.code}</TableCell>
-                    <TableCell>{coupon.amount}%</TableCell>
-                    <TableCell>
-                      <div className="flex space-x-2">
-                        <Button 
-                          variant="outline" 
-                          size="sm"
-                          onClick={() => handleEditClick(coupon)}
-                        >
-                          <Pencil className="h-4 w-4" />
-                        </Button>
-                        <Button 
-                          variant="outline" 
-                          size="sm" 
-                          className="text-red-500 hover:bg-red-50"
-                          onClick={() => handleDeleteClick(coupon)}
-                        >
-                          <Trash className="h-4 w-4" />
-                        </Button>
-                      </div>
+                {paginatedCoupons.length === 0 ? (
+                  <TableRow>
+                    <TableCell colSpan={4} className="text-center py-8 text-gray-500">
+                      No coupons found
                     </TableCell>
                   </TableRow>
-                ))}
+                ) : (
+                  paginatedCoupons.map((coupon) => (
+                    <TableRow key={coupon._id}>
+                      <TableCell className="font-mono text-xs">{coupon._id}</TableCell>
+                      <TableCell className="font-medium">{coupon.code}</TableCell>
+                      <TableCell>{coupon.amount}</TableCell>
+                      <TableCell>
+                        <div className="flex space-x-2">
+                          <Button 
+                            variant="outline" 
+                            size="sm"
+                            onClick={() => handleEditClick(coupon)}
+                          >
+                            <Pencil className="h-4 w-4" />
+                          </Button>
+                          <Button 
+                            variant="outline" 
+                            size="sm" 
+                            className="text-red-500 hover:bg-red-50"
+                            onClick={() => handleDeleteClick(coupon)}
+                          >
+                            <Trash className="h-4 w-4" />
+                          </Button>
+                        </div>
+                      </TableCell>
+                    </TableRow>
+                  ))
+                )}
               </TableBody>
             </Table>
           </div>
+
+          {/* Pagination */}
+          {totalPages > 1 && (
+            <Pagination className="mt-4">
+              <PaginationContent>
+                <PaginationItem>
+                  <PaginationPrevious
+                    onClick={() => currentPage > 1 && setCurrentPage(currentPage - 1)}
+                    className={currentPage === 1 ? "pointer-events-none opacity-50" : "cursor-pointer"}
+                  />
+                </PaginationItem>
+                
+                {[...Array(totalPages)].map((_, i) => (
+                  <PaginationItem key={i}>
+                    <PaginationLink
+                      onClick={() => setCurrentPage(i + 1)} 
+                      isActive={currentPage === i + 1}
+                    >
+                      {i + 1}
+                    </PaginationLink>
+                  </PaginationItem>
+                ))}
+                
+                <PaginationItem>
+                  <PaginationNext
+                    onClick={() => currentPage < totalPages && setCurrentPage(currentPage + 1)}
+                    className={currentPage === totalPages ? "pointer-events-none opacity-50" : "cursor-pointer"}
+                  />
+                </PaginationItem>
+              </PaginationContent>
+            </Pagination>
+          )}
         </CardContent>
       </Card>
       
@@ -222,7 +282,7 @@ const Coupons = () => {
                 name="amount"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Discount Amount (%)</FormLabel>
+                    <FormLabel>Discount Amount</FormLabel>
                     <FormControl>
                       <Input type="number" {...field} />
                     </FormControl>
@@ -235,8 +295,8 @@ const Coupons = () => {
                 <Button type="button" variant="outline" onClick={() => setIsAddDialogOpen(false)}>
                   Cancel
                 </Button>
-                <Button type="submit" disabled={isLoading}>
-                  {isLoading && <Loader className="mr-2 h-4 w-4 animate-spin" />}
+                <Button type="submit" disabled={isCreating}>
+                  {isCreating && <Loader className="mr-2 h-4 w-4 animate-spin" />}
                   Add Coupon
                 </Button>
               </DialogFooter>
@@ -272,7 +332,7 @@ const Coupons = () => {
                 name="amount"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel>Discount Amount (%)</FormLabel>
+                    <FormLabel>Discount Amount</FormLabel>
                     <FormControl>
                       <Input type="number" {...field} />
                     </FormControl>
@@ -285,8 +345,8 @@ const Coupons = () => {
                 <Button type="button" variant="outline" onClick={() => setIsEditDialogOpen(false)}>
                   Cancel
                 </Button>
-                <Button type="submit" disabled={isLoading}>
-                  {isLoading && <Loader className="mr-2 h-4 w-4 animate-spin" />}
+                <Button type="submit" disabled={isUpdating}>
+                  {isUpdating && <Loader className="mr-2 h-4 w-4 animate-spin" />}
                   Update Coupon
                 </Button>
               </DialogFooter>
@@ -309,9 +369,9 @@ const Coupons = () => {
             <AlertDialogAction
               onClick={handleDelete}
               className="bg-red-500 hover:bg-red-600"
-              disabled={isLoading}
+              disabled={isDeleting}
             >
-              {isLoading ? <Loader className="mr-2 h-4 w-4 animate-spin" /> : null}
+              {isDeleting ? <Loader className="mr-2 h-4 w-4 animate-spin" /> : null}
               Delete
             </AlertDialogAction>
           </AlertDialogFooter>
