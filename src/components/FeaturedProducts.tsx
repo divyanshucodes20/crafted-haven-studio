@@ -1,5 +1,5 @@
 
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect,useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { useCategoriesQuery, useLatestProductsQuery, useSearchProductsQuery } from "@/redux/api/productAPI";
@@ -31,7 +31,7 @@ const FeaturedProducts = () => {
       search: "",
       page: 1,
       category: activeCategory !== "All" ? activeCategory : "",
-      price: 1000, // max price
+      price: 100000, // max price
       sort: "",
     },
     { skip: activeCategory === "All" }
@@ -47,13 +47,22 @@ const FeaturedProducts = () => {
   const maxCategories = isMobile ? 4 : 6;
   const allCategories = ["All", ...(categoryData?.categories || [])];
   const categories = allCategories.slice(0, maxCategories);
+  const carouselRef = useRef(null);
 
   // Auto-scroll for mobile carousel
   useEffect(() => {
     if (isMobile && products.length > 1) {
       const interval = setInterval(() => {
-        setCurrentProductIndex((prev) => (prev + 1) % products.length);
-      }, 3500);
+        setCurrentProductIndex((prev) => {
+          const newIndex = (prev + 1) % products.length;
+          if (carouselRef.current) {
+            const items = carouselRef.current.querySelectorAll('[data-carousel-item]');
+            items[newIndex]?.scrollIntoView({ behavior: "smooth", inline: "center" });
+          }
+          return newIndex;
+        });
+      }, 2000);
+  
       return () => clearInterval(interval);
     }
   }, [isMobile, products.length]);
@@ -108,9 +117,9 @@ const FeaturedProducts = () => {
             {isMobile ? (
               <div className="md:hidden">
                 <Carousel>
-                  <CarouselContent>
+                  <CarouselContent ref={carouselRef}>
                     {products.map((product) => (
-                      <CarouselItem key={product._id}>
+                      <CarouselItem key={product._id}data-carousel-item>
                         <Card className="border-sage/20 overflow-hidden card-hover">
                           <div className="relative h-64 overflow-hidden">
                             <img 
