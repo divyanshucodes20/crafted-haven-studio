@@ -77,13 +77,6 @@ const ArtisanStory = () => {
                 className="relative z-10 w-full h-auto rounded-lg shadow-lg border-4 border-white"
               />
             </div>
-            
-            <div className="absolute -bottom-4 -right-4 md:bottom-8 md:right-8 bg-white p-4 rounded-lg shadow-lg max-w-xs">
-              <p className="text-sm italic text-navy/70">
-                "I believe that surrounding yourself with handmade objects brings a special kind of joy and connection to your space."
-              </p>
-              <p className="text-right mt-2 font-serif font-medium text-terracotta">— Emily</p>
-            </div>
           </div>
         </div>
       </div>

@@ -105,7 +105,7 @@ const Testimonials = () => {
             
             {/* Navigation arrows for both mobile and desktop */}
             <div className="flex justify-center mt-4 md:hidden">
-              <div className="flex space-x-4">
+              <div className="flex space-x-12">
                 <CarouselPrevious className="position-unset h-8 w-8 rounded-full" />
                 <CarouselNext className="position-unset h-8 w-8 rounded-full" />
               </div>
