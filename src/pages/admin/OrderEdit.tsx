@@ -121,9 +121,9 @@ const OrderEdit = () => {
                 <div className="flex-1">
                   <p className="font-medium">{item.name}</p>
                   <div className="text-sm text-gray-500 mt-1">
-                    <p>Price: ${item.price}</p>
+                    <p>Price: ₹{item.price}</p>
                     <p>Quantity: {item.quantity}</p>
-                    <p className="font-medium mt-1">Subtotal: ${(item.price * item.quantity).toFixed(2)}</p>
+                    <p className="font-medium mt-1">Subtotal: ₹{(item.price * item.quantity).toFixed(2)}</p>
                   </div>
                 </div>
               </div>
@@ -179,23 +179,23 @@ const OrderEdit = () => {
               <div className="space-y-1">
                 <div className="flex justify-between">
                   <span>Subtotal:</span>
-                  <span>${order.subtotal.toFixed(2)}</span>
+                  <span>₹{(order.subtotal ?? 0).toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Shipping:</span>
-                  <span>${order.shippingCharges.toFixed(2)}</span>
+                  <span>₹{(order.shippingCharges ?? 0).toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Tax:</span>
-                  <span>${order.tax.toFixed(2)}</span>
+                  <span>₹{(order.tax ?? 0).toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between">
                   <span>Discount:</span>
-                  <span>-${order.discount.toFixed(2)}</span>
+                  <span>-₹{(order.discount ?? 0).toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between font-bold pt-2 border-t mt-2">
                   <span>Total:</span>
-                  <span>${order.total.toFixed(2)}</span>
+                  <span>₹{(order.total ?? 0).toFixed(2)}</span>
                 </div>
               </div>
             </CardContent>

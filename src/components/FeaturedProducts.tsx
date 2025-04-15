@@ -31,7 +31,7 @@ const FeaturedProducts = () => {
       search: "",
       page: 1,
       category: activeCategory !== "All" ? activeCategory : "",
-      price: 100000, // max price
+      price: 100, // max price
       sort: "",
     },
     { skip: activeCategory === "All" }

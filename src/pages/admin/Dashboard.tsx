@@ -1,4 +1,3 @@
-
 import React from "react";
 import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
@@ -28,7 +27,6 @@ import {
 import StatsCard from "@/components/admin/StatsCard";
 import RecentOrdersTable from "@/components/admin/RecentOrdersTable";
 import GenderRatioChart from "@/components/admin/GenderRatioChart";
-import CategoryProgressBars from "@/components/admin/CategoryProgressBars";
 
 const Dashboard = () => {
   const { user } = useSelector((state: RootState) => state.userReducer);
@@ -51,7 +49,7 @@ const Dashboard = () => {
   }
 
   const { stats } = data;
-  const { count, chart } = stats;
+  const { chart } = stats;
 
   // Monthly order data for chart
   const orderData = chart.order.map((value, index) => ({
@@ -62,9 +60,6 @@ const Dashboard = () => {
     orders: value,
   }));
 
-  // Calculate total products for percentage calculation
-  const totalProducts = Object.values(stats.categoryCount).reduce((sum, item: any) => sum + item.count, 0);
-
   return (
     <div className="space-y-8">
       <div>
@@ -74,48 +69,34 @@ const Dashboard = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
           <StatsCard 
             title="Total Revenue"
-            value={`$${count.revenue.toLocaleString()}`}
+            value={`₹${stats.count.revenue.toLocaleString()}`}
             icon={DollarSign}
             changePercent={stats.changePercent.revenue}
             color="green" 
           />
           <StatsCard 
             title="Total Products"
-            value={count.product}
+            value={stats.count.product}
             icon={Package}
             changePercent={stats.changePercent.product}
             color="blue" 
           />
           <StatsCard 
             title="Total Users"
-            value={count.user}
+            value={stats.count.user}
             icon={Users}
             changePercent={stats.changePercent.user}
             color="orange" 
           />
           <StatsCard 
             title="Total Orders"
-            value={count.order}
+            value={stats.count.order}
             icon={ShoppingBag}
             changePercent={stats.changePercent.order}
             color="purple" 
           />
         </div>
       </div>
-
-      {/* Category Progress Bars */}
-      <Card>
-        <CardHeader>
-          <CardTitle>Product Categories</CardTitle>
-        </CardHeader>
-        <CardContent>
-          <CategoryProgressBars 
-            categories={stats.categoryCount} 
-            totalProducts={totalProducts}
-          />
-        </CardContent>
-      </Card>
-
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Orders Chart */}
         <Card className="col-span-full lg:col-span-2">

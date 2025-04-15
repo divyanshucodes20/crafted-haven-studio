@@ -211,8 +211,8 @@ const OrdersTable = ({
                 {order._id.substring(0, 8)}...
               </TableCell>
               <TableCell>{order.user.name}</TableCell>
-              <TableCell>${order.total.toFixed(2)}</TableCell>
-              <TableCell>${order.discount.toFixed(2)}</TableCell>
+              <TableCell>₹{order.total.toFixed(2)}</TableCell>
+              <TableCell>₹{order.discount.toFixed(2)}</TableCell>
               <TableCell>{calculateTotalQuantity(order)}</TableCell>
               <TableCell>
                 <Badge

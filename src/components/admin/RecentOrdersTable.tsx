@@ -36,10 +36,10 @@ const RecentOrdersTable: React.FC<RecentOrdersTableProps> = ({ transactions }) =
                   #{transaction._id.substring(0, 8)}...
                 </td>
                 <td className="px-4 py-3">
-                  ${transaction.amount.toFixed(2)}
+                ₹{transaction.amount.toFixed(2)}
                   {transaction.discount > 0 && (
                     <span className="text-xs text-green-600 ml-1">
-                      (-${transaction.discount.toFixed(2)})
+                      (-₹{transaction.discount.toFixed(2)})
                     </span>
                   )}
                 </td>

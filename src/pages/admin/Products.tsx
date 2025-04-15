@@ -110,7 +110,7 @@ const Products = () => {
                       />
                     </TableCell>
                     <TableCell className="font-medium">{product.name}</TableCell>
-                    <TableCell>${product.price}</TableCell>
+                    <TableCell>₹{product.price}</TableCell>
                     <TableCell className="capitalize">{product.category}</TableCell>
                     <TableCell>{product.numOfReviews}</TableCell>
                     <TableCell>
