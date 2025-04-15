@@ -104,7 +104,7 @@ const Contact = () => {
                 </div>
                 <div>
                   <h3 className="font-medium">Email</h3>
-                  <p className="text-navy/70">hello@whyso-crafty.com</p>
+                  <p className="text-navy/70">whysocrafty99@gmail.com</p>
                 </div>
               </div>
               <div className="flex items-start">

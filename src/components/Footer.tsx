@@ -3,8 +3,12 @@ import React from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Instagram, Facebook, Mail, MapPin, Phone, Twitter } from "lucide-react";
+import { toast } from "sonner";
 
 const Footer = () => {
+  const handleSubscribe = () => {
+   toast.success("Subscribed successfully");
+  };
   return (
     <footer id="contact" className="bg-navy text-white pt-16 pb-8">
       <div className="container mx-auto px-6">
@@ -15,13 +19,13 @@ const Footer = () => {
               Handmade with love and intention. Each piece tells a story and brings warmth to your space.
             </p>
             <div className="flex space-x-4">
-              <a href="#" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-terracotta transition-colors">
+              <a href="https://www.instagram.com/whyso_crafty" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-terracotta transition-colors">
                 <Instagram size={18} />
               </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-terracotta transition-colors">
+              <a href="https://www.instagram.com/whyso_crafty" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-terracotta transition-colors">
                 <Facebook size={18} />
               </a>
-              <a href="#" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-terracotta transition-colors">
+              <a href="https://www.instagram.com/whyso_crafty" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-terracotta transition-colors">
                 <Twitter size={18} />
               </a>
             </div>
@@ -32,7 +36,7 @@ const Footer = () => {
             <ul className="space-y-3">
               {["Shop All", "About Us", "FAQs", "Shipping & Returns", "Privacy Policy", "Terms of Service"].map((link) => (
                 <li key={link}>
-                  <a href="#" className="text-white/70 hover:text-terracotta transition-colors">
+                  <a href="/products" className="text-white/70 hover:text-terracotta transition-colors">
                     {link}
                   </a>
                 </li>
@@ -45,15 +49,11 @@ const Footer = () => {
             <ul className="space-y-3">
               <li className="flex items-start gap-3 text-white/70">
                 <MapPin size={18} className="mt-1 flex-shrink-0" />
-                <span>123 Artisan Way, Craftsville, CA 90210</span>
-              </li>
-              <li className="flex items-center gap-3 text-white/70">
-                <Phone size={18} className="flex-shrink-0" />
-                <span>(555) 123-4567</span>
+                <span>India</span>
               </li>
               <li className="flex items-center gap-3 text-white/70">
                 <Mail size={18} className="flex-shrink-0" />
-                <span>hello@craftedhaven.com</span>
+                <span>whysocrafty99@gmail.com</span>
               </li>
             </ul>
           </div>
@@ -69,7 +69,7 @@ const Footer = () => {
                 placeholder="Your email address" 
                 className="bg-white/10 border-white/20 text-white placeholder:text-white/50"
               />
-              <Button className="bg-terracotta hover:bg-terracotta/90 text-white whitespace-nowrap">
+              <Button className="bg-terracotta hover:bg-terracotta/90 text-white whitespace-nowrap" onClick={handleSubscribe}>
                 Subscribe
               </Button>
             </div>
