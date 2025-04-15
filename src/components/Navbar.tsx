@@ -1,172 +1,219 @@
 
 import React, { useState } from "react";
-import { ShoppingCart, Home, Search, LayoutDashboard } from "lucide-react";
+import { Link, useNavigate } from "react-router-dom";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
+import { signOut as firebaseSignOut } from "firebase/auth";
+import { auth } from "../../firebase";
+import { User } from "@/types/types";
+import { ShoppingCart, Menu, X, ChevronDown, Shield } from "lucide-react";
 import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
-import { Link } from "react-router-dom";
-import { signOut } from "firebase/auth";
-import { User as AppUser } from "@/types/types";
-import { auth } from "../../firebase";
-import { toast } from "sonner";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 
-interface NavbarProps {
-  user: AppUser | null;
-}
+type Props = {
+  user: User | null;
+};
 
-const Navbar: React.FC<NavbarProps> = ({ user }) => {
-  const cartItems = useSelector((state: RootState) => state.cartReducer.cartItems);
-  const cartCount = cartItems.reduce((acc, item) => acc + item.quantity, 0);
-  const [dropdownOpen, setDropdownOpen] = useState(false);
+const navItems = [
+  { name: "Home", path: "/" },
+  { name: "Products", path: "/products" },
+  { name: "Contact", path: "/contact" },
+  { name: "Write Review", path: "/write-review" },
+];
 
-  const logoutHandler = async () => {
-    try {
-      await signOut(auth);
-      toast.success("Logged out successfully!");
-      setDropdownOpen(false);
-    } catch (error) {
-      toast.error("Failed to log out. Please try again.");
-    }
+const Navbar = ({ user }: Props) => {
+  const navigate = useNavigate();
+  const [isOpen, setIsOpen] = useState(false);
+  const { cartItems } = useSelector((state: RootState) => state.cartReducer);
+
+  const signOutHandler = () => {
+    firebaseSignOut(auth);
   };
 
+  const closeMenu = () => setIsOpen(false);
+
   return (
-    <nav className="sticky top-0 z-50 bg-cream/90 backdrop-blur-md px-4 py-3 border-b border-terracotta/10">
-      <div className="container mx-auto">
-        {/* MOBILE HEADER - Updated layout with logo on left and no search */}
-        <div className="flex items-center justify-between md:hidden">
-          <Link to="/" className="text-xl font-serif font-bold text-terracotta flex-shrink-0">
-            @WhySo_Crafty
+    <header className="sticky top-0 z-40 border-b bg-white">
+      <div className="container mx-auto flex items-center justify-between p-4">
+        {/* Logo */}
+        <Link to="/" className="flex items-center">
+          <span className="font-bold text-xl md:text-2xl text-terracotta">
+            Earthenware
+          </span>
+        </Link>
+
+        {/* Desktop Navigation */}
+        <nav className="hidden md:flex items-center space-x-6">
+          {navItems.map((item) => (
+            <Link
+              key={item.path}
+              to={item.path}
+              className="text-gray-600 hover:text-terracotta transition-colors"
+            >
+              {item.name}
+            </Link>
+          ))}
+        </nav>
+
+        {/* Mobile Menu Toggle */}
+        <button
+          onClick={() => setIsOpen(!isOpen)}
+          className="md:hidden text-gray-600"
+          aria-label="Toggle Menu"
+        >
+          {isOpen ? <X size={24} /> : <Menu size={24} />}
+        </button>
+
+        {/* Right Actions */}
+        <div className="hidden md:flex items-center space-x-4">
+          {/* Cart */}
+          <Link to="/cart" className="relative">
+            <ShoppingCart
+              className="text-gray-600 hover:text-terracotta transition-colors"
+              size={20}
+            />
+            {cartItems.length > 0 && (
+              <span className="absolute -top-2 -right-2 bg-terracotta text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
+                {cartItems.length}
+              </span>
+            )}
           </Link>
 
-          <div className="flex items-center space-x-3 gap-1">
-            <Link to="/" className="text-navy hover:text-terracotta">
-              <Home size={20} />
-            </Link>
-            <Link to="/products" className="text-navy hover:text-terracotta">
-              <Search size={20} />
-            </Link>
-            
-            <Link to="/cart" className="relative text-navy hover:text-terracotta">
-              <ShoppingCart size={20} />
-              {cartCount > 0 && (
-                <span className="absolute -top-2 -right-2 bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center">
-                  {cartCount}
-                </span>
-              )}
-            </Link>
+          {/* User Actions */}
+          {user ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="ghost"
+                  className="relative h-8 flex items-center rounded-full"
+                >
+                  <Avatar className="h-8 w-8">
+                    <AvatarImage src={user.photo} alt={user.name} />
+                    <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
+                  </Avatar>
+                  <ChevronDown className="ml-1 h-4 w-4" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-56">
+                <DropdownMenuLabel className="flex items-center gap-2">
+                  <span className="font-medium">{user.name}</span>
+                </DropdownMenuLabel>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem asChild>
+                  <Link to="/orders" className="w-full cursor-pointer">
+                    My Orders
+                  </Link>
+                </DropdownMenuItem>
 
-            {user ? (
-              <div className="relative">
-                <button onClick={() => setDropdownOpen((prev) => !prev)}>
-                  <img
-                    src={user.photo}
-                    alt="User"
-                    className="w-7 h-7 rounded-full object-cover border border-navy"
-                  />
-                </button>
-                {dropdownOpen && (
-                  <div className="absolute right-0 mt-2 w-36 bg-white border rounded-md shadow-md z-50">
-                    <Link
-                      to="/orders"
-                      className="block px-4 py-2 text-sm text-navy hover:bg-cream"
-                      onClick={() => setDropdownOpen(false)}
-                    >
-                      My Orders
+                {user.role === "admin" && (
+                  <DropdownMenuItem asChild>
+                    <Link to="/admin/dashboard" className="w-full cursor-pointer flex items-center">
+                      <Shield className="mr-2 h-4 w-4" />
+                      Admin
                     </Link>
-                    {user.role === "admin" && (
-                      <Link
-                        to="/admin/dashboard"
-                        className="block px-4 py-2 text-sm text-navy hover:bg-cream"
-                        onClick={() => setDropdownOpen(false)}
-                      >
-                        Admin
-                      </Link>
-                    )}
-                    <button
-                      onClick={logoutHandler}
-                      className="block w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-cream"
-                    >
-                      Logout
-                    </button>
-                  </div>
+                  </DropdownMenuItem>
                 )}
-              </div>
-            ) : (
-              <Link to="/login">
-                <Button variant="default" className="text-xs px-3 py-1 h-8 bg-terracotta hover:bg-terracotta/90">Login</Button>
-              </Link>
-            )}
-          </div>
-        </div>
 
-        {/* DESKTOP HEADER */}
-        <div className="hidden md:flex justify-between items-center">
-          <Link to="/" className="text-3xl font-serif font-bold text-terracotta">
-            @WhySo_Crafty
-          </Link>
-
-          <div className="flex items-center space-x-8">
-            <Link to="/products" className="font-medium text-navy hover:text-terracotta transition-colors">
-              Shop
-            </Link>
-            <Link to="/contact" className="font-medium text-navy hover:text-terracotta transition-colors">
-              Contact
-            </Link>
-            <Link to="/cart">
-              <Button className="bg-terracotta hover:bg-terracotta/90 text-white flex items-center gap-2 btn-hover relative">
-                <ShoppingCart size={18} />
-                <span>Cart ({cartCount})</span>
-              </Button>
-            </Link>
-
-            {user ? (
-              <div className="relative">
-                <button onClick={() => setDropdownOpen((prev) => !prev)}>
-                  <img
-                    src={user.photo}
-                    alt="User"
-                    className="w-9 h-9 rounded-full object-cover border border-navy"
-                  />
-                </button>
-                {dropdownOpen && (
-                  <div className="absolute right-0 mt-2 w-36 bg-white border rounded-md shadow-md z-50">
-                    <Link
-                      to="/orders"
-                      className="block px-4 py-2 text-sm text-navy hover:bg-cream"
-                      onClick={() => setDropdownOpen(false)}
-                    >
-                      My Orders
-                    </Link>
-                    {user.role === "admin" && (
-                      <Link
-                        to="/admin/dashboard"
-                        className="block px-4 py-2 text-sm text-navy hover:bg-cream"
-                        onClick={() => setDropdownOpen(false)}
-                      >
-                        <span className="flex items-center gap-2">
-                          <LayoutDashboard size={14} />
-                          Admin
-                        </span>
-                      </Link>
-                    )}
-                    <button
-                      onClick={logoutHandler}
-                      className="block w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-cream"
-                    >
-                      Logout
-                    </button>
-                  </div>
-                )}
-              </div>
-            ) : (
-              <Link to="/login">
-                <Button variant="default" className="text-sm px-4 py-2 bg-terracotta hover:bg-terracotta/90">Login</Button>
-              </Link>
-            )}
-          </div>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={signOutHandler} className="cursor-pointer">
+                  Log Out
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          ) : (
+            <Button
+              className="bg-terracotta hover:bg-terracotta/90"
+              onClick={() => navigate("/login")}
+            >
+              Login
+            </Button>
+          )}
         </div>
       </div>
-    </nav>
+
+      {/* Mobile Menu */}
+      {isOpen && (
+        <div className="md:hidden bg-white fixed inset-0 top-[65px] z-50 p-4">
+          <nav className="flex flex-col space-y-4">
+            {navItems.map((item) => (
+              <Link
+                key={item.path}
+                to={item.path}
+                className="text-gray-600 hover:text-terracotta py-2 transition-colors"
+                onClick={closeMenu}
+              >
+                {item.name}
+              </Link>
+            ))}
+
+            <div className="py-2">
+              <Link to="/cart" className="flex items-center justify-between" onClick={closeMenu}>
+                <span>Cart</span>
+                <div className="relative">
+                  <ShoppingCart size={20} />
+                  {cartItems.length > 0 && (
+                    <span className="absolute -top-2 -right-2 bg-terracotta text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">
+                      {cartItems.length}
+                    </span>
+                  )}
+                </div>
+              </Link>
+            </div>
+
+            {user ? (
+              <>
+                <Link
+                  to="/orders"
+                  className="text-gray-600 hover:text-terracotta py-2 border-t transition-colors"
+                  onClick={closeMenu}
+                >
+                  My Orders
+                </Link>
+                
+                {user.role === "admin" && (
+                  <Link
+                    to="/admin/dashboard"
+                    className="text-gray-600 hover:text-terracotta py-2 transition-colors flex items-center"
+                    onClick={closeMenu}
+                  >
+                    <Shield className="mr-2 h-4 w-4" />
+                    Admin Dashboard
+                  </Link>
+                )}
+                
+                <button
+                  onClick={() => {
+                    signOutHandler();
+                    closeMenu();
+                  }}
+                  className="text-gray-600 hover:text-terracotta py-2 text-left transition-colors"
+                >
+                  Log Out
+                </button>
+              </>
+            ) : (
+              <Button
+                className="bg-terracotta hover:bg-terracotta/90 w-full mt-2"
+                onClick={() => {
+                  navigate("/login");
+                  closeMenu();
+                }}
+              >
+                Login
+              </Button>
+            )}
+          </nav>
+        </div>
+      )}
+    </header>
   );
 };
 

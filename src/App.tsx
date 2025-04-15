@@ -29,6 +29,13 @@ const WriteReview = lazy(() => import("./pages/WriteReview"));
 // Lazy-loaded admin pages
 const AdminLayout = lazy(() => import("./components/admin/AdminLayout"));
 const Dashboard = lazy(() => import("./pages/admin/Dashboard"));
+const AdminProducts = lazy(() => import("./pages/admin/Products"));
+const ProductEdit = lazy(() => import("./pages/admin/ProductEdit"));
+const AdminOrders = lazy(() => import("./pages/admin/Orders"));
+const OrderEdit = lazy(() => import("./pages/admin/OrderEdit"));
+const Customers = lazy(() => import("./pages/admin/Customers"));
+const Coupons = lazy(() => import("./pages/admin/Coupons"));
+const UserReviews = lazy(() => import("./pages/admin/UserReviews"));
 const BarChartPage = lazy(() => import("./pages/admin/BarChartPage"));
 const PieChartPage = lazy(() => import("./pages/admin/PieChartPage"));
 const LineChartPage = lazy(() => import("./pages/admin/LineChartPage"));
@@ -115,6 +122,13 @@ const App = () => {
             }
           >
             <Route path="dashboard" element={<Dashboard />} />
+            <Route path="products" element={<AdminProducts />} />
+            <Route path="products/:id" element={<ProductEdit />} />
+            <Route path="customers" element={<Customers />} />
+            <Route path="orders" element={<AdminOrders />} />
+            <Route path="orders/:id" element={<OrderEdit />} />
+            <Route path="coupons" element={<Coupons />} />
+            <Route path="user-reviews" element={<UserReviews />} />
             <Route path="charts/bar" element={<BarChartPage />} />
             <Route path="charts/pie" element={<PieChartPage />} />
             <Route path="charts/line" element={<LineChartPage />} />

@@ -5,15 +5,21 @@ import { PieChart, Pie, Cell, ResponsiveContainer, Legend, Tooltip } from "recha
 interface GenderRatioChartProps {
   maleCount: number;
   femaleCount: number;
+  otherCount?: number; // Added other gender count
 }
 
-const GenderRatioChart: React.FC<GenderRatioChartProps> = ({ maleCount, femaleCount }) => {
+const GenderRatioChart: React.FC<GenderRatioChartProps> = ({ maleCount, femaleCount, otherCount = 0 }) => {
   const data = [
     { name: "Male", value: maleCount },
     { name: "Female", value: femaleCount },
   ];
+  
+  // Add other gender if exists
+  if (otherCount > 0) {
+    data.push({ name: "Other", value: otherCount });
+  }
 
-  const COLORS = ["#0088FE", "#FF8042"];
+  const COLORS = ["#0088FE", "#FF8042", "#00C49F"];
 
   return (
     <ResponsiveContainer width="100%" height="100%">

@@ -28,6 +28,7 @@ import {
 import StatsCard from "@/components/admin/StatsCard";
 import RecentOrdersTable from "@/components/admin/RecentOrdersTable";
 import GenderRatioChart from "@/components/admin/GenderRatioChart";
+import CategoryProgressBars from "@/components/admin/CategoryProgressBars";
 
 const Dashboard = () => {
   const { user } = useSelector((state: RootState) => state.userReducer);
@@ -60,6 +61,9 @@ const Dashboard = () => {
     ][index],
     orders: value,
   }));
+
+  // Calculate total products for percentage calculation
+  const totalProducts = Object.values(stats.categoryCount).reduce((sum, item: any) => sum + item.count, 0);
 
   return (
     <div className="space-y-8">
@@ -99,6 +103,19 @@ const Dashboard = () => {
         </div>
       </div>
 
+      {/* Category Progress Bars */}
+      <Card>
+        <CardHeader>
+          <CardTitle>Product Categories</CardTitle>
+        </CardHeader>
+        <CardContent>
+          <CategoryProgressBars 
+            categories={stats.categoryCount} 
+            totalProducts={totalProducts}
+          />
+        </CardContent>
+      </Card>
+
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Orders Chart */}
         <Card className="col-span-full lg:col-span-2">
@@ -129,7 +146,8 @@ const Dashboard = () => {
           <CardContent className="flex justify-center items-center h-72">
             <GenderRatioChart 
               maleCount={stats.userRatio.male} 
-              femaleCount={stats.userRatio.female} 
+              femaleCount={stats.userRatio.female}
+              otherCount={stats.userRatio.other} 
             />
           </CardContent>
         </Card>
