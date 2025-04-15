@@ -1,6 +1,6 @@
 
 import React, { useState } from "react";
-import { ShoppingCart, Home, Search } from "lucide-react";
+import { ShoppingCart, Home, Search, LayoutDashboard } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
@@ -73,6 +73,15 @@ const Navbar: React.FC<NavbarProps> = ({ user }) => {
                     >
                       My Orders
                     </Link>
+                    {user.role === "admin" && (
+                      <Link
+                        to="/admin/dashboard"
+                        className="block px-4 py-2 text-sm text-navy hover:bg-cream"
+                        onClick={() => setDropdownOpen(false)}
+                      >
+                        Admin
+                      </Link>
+                    )}
                     <button
                       onClick={logoutHandler}
                       className="block w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-cream"
@@ -128,6 +137,18 @@ const Navbar: React.FC<NavbarProps> = ({ user }) => {
                     >
                       My Orders
                     </Link>
+                    {user.role === "admin" && (
+                      <Link
+                        to="/admin/dashboard"
+                        className="block px-4 py-2 text-sm text-navy hover:bg-cream"
+                        onClick={() => setDropdownOpen(false)}
+                      >
+                        <span className="flex items-center gap-2">
+                          <LayoutDashboard size={14} />
+                          Admin
+                        </span>
+                      </Link>
+                    )}
                     <button
                       onClick={logoutHandler}
                       className="block w-full text-left px-4 py-2 text-sm text-red-600 hover:bg-cream"

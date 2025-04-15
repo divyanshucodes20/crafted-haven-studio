@@ -26,6 +26,13 @@ const Checkout = lazy(() => import("./pages/Checkout"));
 const Contact = lazy(() => import("./pages/Contact"));
 const WriteReview = lazy(() => import("./pages/WriteReview"));
 
+// Lazy-loaded admin pages
+const AdminLayout = lazy(() => import("./components/admin/AdminLayout"));
+const Dashboard = lazy(() => import("./pages/admin/Dashboard"));
+const BarChartPage = lazy(() => import("./pages/admin/BarChartPage"));
+const PieChartPage = lazy(() => import("./pages/admin/PieChartPage"));
+const LineChartPage = lazy(() => import("./pages/admin/LineChartPage"));
+
 const App = () => {
   const { user, loading } = useSelector((state: RootState) => state.userReducer);
   const dispatch = useDispatch();
@@ -97,6 +104,21 @@ const App = () => {
               </ProtectedRoute>
             }
           />
+
+          {/* Admin Routes */}
+          <Route
+            path="/admin"
+            element={
+              <ProtectedRoute isAuthenticated={!!user} adminOnly={true} admin={user?.role === "admin"}>
+                <AdminLayout />
+              </ProtectedRoute>
+            }
+          >
+            <Route path="dashboard" element={<Dashboard />} />
+            <Route path="charts/bar" element={<BarChartPage />} />
+            <Route path="charts/pie" element={<PieChartPage />} />
+            <Route path="charts/line" element={<LineChartPage />} />
+          </Route>
 
           <Route path="*" element={<NotFound />} />
         </Routes>
