@@ -1,13 +1,15 @@
 
-import React from "react";
+import React,{useState} from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Instagram, Facebook, Mail, MapPin, Phone, Twitter } from "lucide-react";
 import { toast } from "sonner";
 
 const Footer = () => {
+  const [email,setEmail]=useState("");
   const handleSubscribe = () => {
    toast.success("Subscribed successfully");
+    setEmail("");
   };
   return (
     <footer id="contact" className="bg-navy text-white pt-16 pb-8">
@@ -68,8 +70,11 @@ const Footer = () => {
                 type="email" 
                 placeholder="Your email address" 
                 className="bg-white/10 border-white/20 text-white placeholder:text-white/50"
+                value={email}
+                onChange={(e) => setEmail((e.target as HTMLInputElement).value)}
               />
-              <Button className="bg-terracotta hover:bg-terracotta/90 text-white whitespace-nowrap" onClick={handleSubscribe}>
+              <Button className="bg-terracotta hover:bg-terracotta/90 text-white whitespace-nowrap" onClick={handleSubscribe} 
+              >
                 Subscribe
               </Button>
             </div>
