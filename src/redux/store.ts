@@ -7,6 +7,7 @@ import { cartReducer } from "./reducer/cartReducer";
 import { orderApi } from "./api/orderAPI";
 import { dashboardApi } from "./api/dashboardAPI";
 import { userReviewApi } from "./api/userReviewAPI";
+import { couponApi } from "./api/couponAPI";
 
 export const server = import.meta.env.VITE_SERVER;
 
@@ -17,6 +18,7 @@ export const store = configureStore({
     [orderApi.reducerPath]: orderApi.reducer,
     [dashboardApi.reducerPath]: dashboardApi.reducer,
     [userReviewApi.reducerPath]: userReviewApi.reducer,
+    [couponApi.reducerPath]: couponApi.reducer,
     [userReducer.name]: userReducer.reducer,
     [cartReducer.name]: cartReducer.reducer,
   },
@@ -26,7 +28,8 @@ export const store = configureStore({
       productAPI.middleware,
       orderApi.middleware,
       dashboardApi.middleware,
-      userReviewApi.middleware
+      userReviewApi.middleware,
+      couponApi.middleware
     ),
 });
 

@@ -185,3 +185,37 @@ export interface GetReviewRequest{
   reviewId: string;
 }
 
+// Single coupon structure
+export interface Coupon {
+  _id: string;
+  code: string;
+  amount: number;
+}
+
+// Response from GET /coupon/:id
+export interface CouponResponse {
+  success: boolean;
+  coupon: Coupon;
+}
+
+// Response from GET /coupon/all
+export interface AllCouponsResponse {
+  success: boolean;
+  coupons: Coupon[];
+}
+
+// Request body for creating a new coupon
+export interface NewCouponRequest {
+  code: string;
+  amount: number;
+}
+
+// Request body for updating a coupon
+export interface UpdateCouponRequest {
+  id: string;
+  body: {
+    code?: string;
+    amount?: number;
+  };
+}
+
