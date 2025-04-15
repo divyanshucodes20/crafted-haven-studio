@@ -5,6 +5,7 @@ import {
   AllCouponsResponse,
   NewCouponRequest,
   UpdateCouponRequest,
+  getCouponRequest,
 } from "../../types/api-types";
 
 export const couponApi = createApi({
@@ -15,36 +16,36 @@ export const couponApi = createApi({
   tagTypes: ["Coupons"],
   endpoints: (builder) => ({
     newCoupon: builder.mutation<MessageResponse, NewCouponRequest>({
-      query: (body) => ({
-        url: "coupon/new",
+      query: ({body,id}) => ({
+        url: `coupon/new?id=${id}`,
         method: "POST",
         body,
       }),
       invalidatesTags: ["Coupons"],
     }),
 
-    getAllCoupons: builder.query<AllCouponsResponse, void>({
-      query: () => "coupon/all",
+    getAllCoupons: builder.query<AllCouponsResponse, string>({
+      query: (id) => `coupon/all?id=${id}`,
       providesTags: ["Coupons"],
     }),
 
-    getCoupon: builder.query<CouponResponse, string>({
-      query: (id) => `coupon/${id}`,
+    getCoupon: builder.query<CouponResponse, getCouponRequest>({
+      query: ({couponId,id}) => `coupon/${couponId}?id${id}`,
       providesTags: ["Coupons"],
     }),
 
     updateCoupon: builder.mutation<MessageResponse, UpdateCouponRequest>({
-      query: ({ id, body }) => ({
-        url: `coupon/${id}`,
+      query: ({ id, body,userId }) => ({
+        url: `coupon/${id}?id=${userId}`,
         method: "PUT",
         body,
       }),
       invalidatesTags: ["Coupons"],
     }),
 
-    deleteCoupon: builder.mutation<MessageResponse, string>({
-      query: (id) => ({
-        url: `coupon/${id}`,
+    deleteCoupon: builder.mutation<MessageResponse,getCouponRequest>({
+      query: ({couponId,id}) => ({
+        url: `coupon/${couponId}?id=${id}`,
         method: "DELETE",
       }),
       invalidatesTags: ["Coupons"],

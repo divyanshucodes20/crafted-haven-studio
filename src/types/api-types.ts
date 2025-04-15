@@ -206,8 +206,11 @@ export interface AllCouponsResponse {
 
 // Request body for creating a new coupon
 export interface NewCouponRequest {
-  code: string;
-  amount: number;
+  id: string;
+  body: {
+    code?: string;
+    amount?: number;
+  };
 }
 
 // Request body for updating a coupon
@@ -217,5 +220,10 @@ export interface UpdateCouponRequest {
     code?: string;
     amount?: number;
   };
+  userId:string
+}
+export interface getCouponRequest {
+  id: string;
+  couponId: string;
 }
 

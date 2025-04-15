@@ -61,7 +61,7 @@ const formSchema = z.object({
 
 const Coupons = () => {
   const { user } = useSelector((state: RootState) => state.userReducer);
-  const { data, isLoading: isLoadingCoupons } = useGetAllCouponsQuery();
+  const { data, isLoading: isLoadingCoupons } = useGetAllCouponsQuery(user._id);
   const [newCoupon, { isLoading: isCreating }] = useNewCouponMutation();
   const [updateCoupon, { isLoading: isUpdating }] = useUpdateCouponMutation();
   const [deleteCoupon, { isLoading: isDeleting }] = useDeleteCouponMutation();
@@ -91,8 +91,11 @@ const Coupons = () => {
   const onAddSubmit = async (values: z.infer<typeof formSchema>) => {
     try {
       await newCoupon({
-        code: values.code.toUpperCase(),
-        amount: values.amount
+        id: user._id,
+        body: {
+          code: values.code.toUpperCase(),
+          amount: values.amount,
+        },
       }).unwrap();
       
       setIsAddDialogOpen(false);
@@ -111,7 +114,8 @@ const Coupons = () => {
         body: {
           code: values.code.toUpperCase(),
           amount: values.amount
-        }
+        },
+        userId: user._id,
       }).unwrap();
       
       setIsEditDialogOpen(false);
