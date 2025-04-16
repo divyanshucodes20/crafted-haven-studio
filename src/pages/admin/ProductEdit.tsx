@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
-import { useProductDetailsQuery, useUpdateProductMutation, useCategoriesQuery } from "@/redux/api/productAPI";
+import { useProductDetailsQuery, useUpdateProductMutation } from "@/redux/api/productAPI";
 import { 
   Card, 
   CardContent, 
@@ -32,7 +32,7 @@ const productSchema = z.object({
   name: z.string().min(3, "Product name must be at least 3 characters"),
   description: z.string().min(10, "Description must be at least 10 characters"),
   price: z.coerce.number().min(0.01, "Price must be greater than 0"),
-  category: z.string().min(1, "Please select a category"),
+  category: z.string().min(1, "Category is required"),
 });
 
 type ProductFormValues = z.infer<typeof productSchema>;
@@ -43,7 +43,6 @@ const ProductEdit = () => {
   const { user } = useSelector((state: RootState) => state.userReducer);
   
   const { data: productData, isLoading: isProductLoading } = useProductDetailsQuery(id || "");
-  const { data: categoriesData } = useCategoriesQuery("");
   const [updateProduct, { isLoading: isUpdating }] = useUpdateProductMutation();
   
   const [selectedImages, setSelectedImages] = useState<File[]>([]);
@@ -235,17 +234,7 @@ const ProductEdit = () => {
                       <FormItem>
                         <FormLabel>Category</FormLabel>
                         <FormControl>
-                          <select
-                            className="flex h-10 w-full items-center rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                            {...field}
-                          >
-                            <option value="">Select a category</option>
-                            {categoriesData?.categories.map(category => (
-                              <option key={category} value={category}>
-                                {category.charAt(0).toUpperCase() + category.slice(1)}
-                              </option>
-                            ))}
-                          </select>
+                          <Input {...field} placeholder="Enter category" />
                         </FormControl>
                         <FormMessage />
                       </FormItem>
