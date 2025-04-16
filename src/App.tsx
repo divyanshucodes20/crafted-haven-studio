@@ -31,6 +31,7 @@ const AdminLayout = lazy(() => import("./components/admin/AdminLayout"));
 const Dashboard = lazy(() => import("./pages/admin/Dashboard"));
 const AdminProducts = lazy(() => import("./pages/admin/Products"));
 const ProductEdit = lazy(() => import("./pages/admin/ProductEdit"));
+const ProductNew = lazy(()=>import("./pages/admin/ProductNew"));
 const AdminOrders = lazy(() => import("./pages/admin/Orders"));
 const OrderEdit = lazy(() => import("./pages/admin/OrderEdit"));
 const Customers = lazy(() => import("./pages/admin/Customers"));
@@ -124,6 +125,7 @@ const App = () => {
             <Route path="dashboard" element={<Dashboard />} />
             <Route path="products" element={<AdminProducts />} />
             <Route path="products/:id" element={<ProductEdit />} />
+            <Route path="products/new" element={<ProductNew />} />
             <Route path="customers" element={<Customers />} />
             <Route path="orders" element={<AdminOrders />} />
             <Route path="orders/:id" element={<OrderEdit />} />
