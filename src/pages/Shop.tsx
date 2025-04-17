@@ -26,7 +26,7 @@ const Shop = () => {
   const dispatch = useDispatch();
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState<string>("");
-  const [price, setPrice] = useState<number>(1000);
+  const [price, setPrice] = useState<number>(500);
   const [sort, setSort] = useState<string>("none");
   const [page, setPage] = useState(1);
 
@@ -120,9 +120,9 @@ const Shop = () => {
               <span className="text-sm text-navy/70">Up to ₹{price}</span>
             </div>
             <Slider
-              defaultValue={[1000]}
-              max={1000}
-              step={10}
+              defaultValue={[500]}
+              max={5000}
+              step={50}
               value={[price]}
               onValueChange={(value) => setPrice(value[0])}
               className="py-4"
@@ -163,7 +163,7 @@ const Shop = () => {
                 onClick={() => {
                   setSearch("");
                   setCategory("");
-                  setPrice(1000);
+                  setPrice(500);
                   setSort("none");
                 }}
                 className="bg-terracotta hover:bg-terracotta/90"
