@@ -5,6 +5,8 @@ import {
   MessageResponse,
   NewOrderRequest,
   OrderDetailsResponse,
+  ShippingCostRequest,
+  ShippingCostResponse,
   UpdateOrderRequest,
 } from "../../types/api-types";
 
@@ -72,7 +74,15 @@ export const orderApi = createApi({
       query: (id) => `completed?id=${id}`,
       providesTags: ["orders"],
     }),
+    getShippingCost: builder.query<ShippingCostResponse, ShippingCostRequest>({
+      query: ( shippingInfo ) => ({
+        url: 'shipping-cost',
+        method: "POST",
+        body: shippingInfo,
+      }),
+      providesTags: ["orders"],
   }),
+    }),
 });
 
 export const {
@@ -87,4 +97,5 @@ export const {
   useGetMyPendingOrdersQuery,
   useGetMyCompletedOrdersQuery,
   useGetAdminCompletedOrdersQuery,
+  useGetShippingCostQuery,
 } = orderApi;

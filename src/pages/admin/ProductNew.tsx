@@ -33,6 +33,7 @@ const productSchema = z.object({
   description: z.string().min(10, "Description must be at least 10 characters"),
   price: z.coerce.number().min(0.01, "Price must be greater than 0"),
   category: z.string().min(1, "Category is required"),
+  weightInKg: z.coerce.number().min(0.1, "Weight must be greater than 0"),
 });
 
 type ProductFormValues = z.infer<typeof productSchema>;
@@ -54,6 +55,7 @@ const ProductNew = () => {
       description: "",
       price: 0,
       category: "",
+      weightInKg: 0,
     },
   });
 
@@ -92,6 +94,8 @@ const ProductNew = () => {
       formData.append("description", values.description);
       formData.append("price", values.price.toString());
       formData.append("category", values.category);
+      formData.append("weightInKg", values.weightInKg.toString());
+
       
       selectedImages.forEach(image => {
         formData.append("photos", image);
@@ -206,7 +210,19 @@ const ProductNew = () => {
                       </FormItem>
                     )}
                   />
-                  
+                  <FormField
+                    control={form.control}
+                    name="weightInKg"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Weight in Kg</FormLabel>
+                        <FormControl>
+                          <Input type="number" step="0.01" placeholder="0.00" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
                   <FormField
                     control={form.control}
                     name="category"

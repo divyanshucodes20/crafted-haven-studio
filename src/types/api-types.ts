@@ -226,4 +226,16 @@ export interface getCouponRequest {
   id: string;
   couponId: string;
 }
+export interface ShippingCostResponse {
+  courier: string;
+  estimated_delivery_days: number;
+  rate: number;
+}
+interface CostShippingInfo {
+  destination_postal_code: number;
+  weight: number;
+}
+export interface ShippingCostRequest {
+shippingInfo:CostShippingInfo;
+}
 

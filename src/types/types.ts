@@ -14,6 +14,7 @@ export type Product = {
   price: number;
   category: string;
   ratings: number;
+  weight: number;
   numOfReviews: number;
   description: string;
   photos: {
