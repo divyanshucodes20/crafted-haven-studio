@@ -232,7 +232,7 @@ const ProductEdit = () => {
                   />
                   <FormField
                     control={form.control}
-                    name="price"
+                    name="weightInKg"
                     render={({ field }) => (
                       <FormItem>
                         <FormLabel>Weight In Kg</FormLabel>
