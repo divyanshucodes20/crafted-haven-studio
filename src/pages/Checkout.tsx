@@ -1,5 +1,4 @@
-
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useFileHandler } from "6pp";
 import { useNavigate } from "react-router-dom";
@@ -17,6 +16,7 @@ import { CreditCard, Upload, AlertCircle } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { FetchBaseQueryError } from "@reduxjs/toolkit/query";
 import { MessageResponse } from "@/types/api-types";
+import { useGetShippingCostQuery } from "@/redux/api/orderAPI";
 
 const AdminPaymentDetails = () => {
   return (
@@ -68,8 +68,32 @@ const Checkout = () => {
     navigate("/cart");
     return null;
   }
+  
   const photos=useFileHandler("single",50,1);
   
+  const totalWeight = cartItems.reduce((acc, item) => {
+    const product = item as unknown as { weight: number };
+    return acc + (product.weight || 0) * item.quantity;
+  }, 0);
+
+  const { data: shippingCostData, error: shippingError } = useGetShippingCostQuery(
+    {
+      shippingInfo: {
+        destination_postal_code: Number(shippingInfo.pinCode),
+        weight: totalWeight,
+      }
+    },
+    {
+      skip: !totalWeight || !shippingInfo.pinCode,
+    }
+  );
+
+  React.useEffect(() => {
+    if (shippingCostData) {
+      dispatch(updateShippingCharges(shippingCostData.rate));
+    }
+  }, [shippingCostData, dispatch]);
+
   const handleConfirmOrder = async () => {
     if (!paymentRefId) {
       toast.error("Please enter payment reference ID");
@@ -81,17 +105,16 @@ const Checkout = () => {
     }
     try {
       const formData = new FormData();
-formData.append("paymentRefId", paymentRefId);
-formData.append("shippingInfo", JSON.stringify(shippingInfo));
-formData.append("orderItems", JSON.stringify(cartItems));
-formData.append("subtotal", String(subtotal));
-formData.append("shippingCharges", String(shippingCharges));
-formData.append("discount", String(discount));
-formData.append("total", String(total));
-formData.append("paymentStatus", "Pending");
-formData.append("photo", photos.file);
-formData.append("user", user._id);
-
+      formData.append("paymentRefId", paymentRefId);
+      formData.append("shippingInfo", JSON.stringify(shippingInfo));
+      formData.append("orderItems", JSON.stringify(cartItems));
+      formData.append("subtotal", String(subtotal));
+      formData.append("shippingCharges", String(shippingCharges));
+      formData.append("discount", String(discount));
+      formData.append("total", String(total));
+      formData.append("paymentStatus", "Pending");
+      formData.append("photo", photos.file);
+      formData.append("user", user._id);
 
       const response = await newOrder({formData});
       
@@ -101,8 +124,8 @@ formData.append("user", user._id);
         navigate("/orders");
       } else {
         const error = response.error as FetchBaseQueryError;
-    const messageResponse = error.data as MessageResponse;
-    toast.error(messageResponse.message);
+        const messageResponse = error.data as MessageResponse;
+        toast.error(messageResponse.message);
       }
     } catch (error) {
       toast.error("Something went wrong. Please try again.");
@@ -114,7 +137,6 @@ formData.append("user", user._id);
       <h1 className="font-serif text-3xl md:text-4xl font-semibold mb-8 text-center">Checkout</h1>
       
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Main Checkout Flow (Left Side) */}
         <div className="lg:col-span-2">
           <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
             <TabsList className="grid w-full grid-cols-2">
@@ -210,14 +232,12 @@ formData.append("user", user._id);
           </Tabs>
         </div>
         
-        {/* Order Summary (Right Side) */}
         <div>
           <Card className="sticky top-24">
             <CardHeader>
               <CardTitle>Order Summary</CardTitle>
             </CardHeader>
             <CardContent>
-              {/* Items */}
               <div className="space-y-2 mb-4">
                 {cartItems.map((item) => (
                   <div key={item.productId} className="flex justify-between text-sm">
@@ -229,7 +249,6 @@ formData.append("user", user._id);
               
               <Separator className="my-4" />
               
-              {/* Cost breakdown */}
               <div className="space-y-3">
                 <div className="flex justify-between">
                   <span className="text-navy/70">Subtotal</span>
@@ -237,7 +256,20 @@ formData.append("user", user._id);
                 </div>
                 <div className="flex justify-between">
                   <span className="text-navy/70">Shipping</span>
-                  <span>₹{shippingCharges.toFixed(2)}</span>
+                  <span>
+                    {shippingCostData ? (
+                      <>
+                        ₹{shippingCostData.rate.toFixed(2)}
+                        <span className="text-xs text-gray-500 block">
+                          (Delivery in {shippingCostData.estimated_delivery_days} days via {shippingCostData.courier})
+                        </span>
+                      </>
+                    ) : shippingError ? (
+                      <span className="text-red-500">Error calculating shipping</span>
+                    ) : (
+                      "Calculating..."
+                    )}
+                  </span>
                 </div>
                 {discount > 0 && (
                   <div className="flex justify-between">
@@ -252,7 +284,6 @@ formData.append("user", user._id);
                 </div>
               </div>
               
-              {/* Shipping Address */}
               <div className="mt-6">
                 <h3 className="font-medium mb-2">Shipping To</h3>
                 <div className="text-sm text-navy/70">

@@ -73,6 +73,11 @@ export const cartReducer = createSlice({
       state.shippingInfo = action.payload;
     },
     resetCart: () => initialState,
+    updateShippingCharges: (state, action: PayloadAction<number>) => {
+      state.shippingCharges = action.payload;
+      state.total = state.subtotal + state.shippingCharges - state.discount;
+      if(state.total < 0) state.total = 0;
+    },
   },
 });
 
@@ -84,4 +89,5 @@ export const {
   saveShippingInfo,
   resetCart,
   saveCoupon,
+  updateShippingCharges,
 } = cartReducer.actions;
