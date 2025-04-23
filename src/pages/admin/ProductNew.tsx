@@ -94,7 +94,7 @@ const ProductNew = () => {
       formData.append("description", values.description);
       formData.append("price", values.price.toString());
       formData.append("category", values.category);
-      formData.append("weightInKg", values.weightInKg.toString());
+      formData.append("weight", values.weightInKg.toString());
 
       
       selectedImages.forEach(image => {
