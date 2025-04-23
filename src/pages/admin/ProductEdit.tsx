@@ -12,7 +12,7 @@ import {
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Loader, X } from "lucide-react";
+import { Loader, Weight, X } from "lucide-react";
 import { toast } from "sonner";
 import { 
   Form,
@@ -33,6 +33,7 @@ const productSchema = z.object({
   description: z.string().min(10, "Description must be at least 10 characters"),
   price: z.coerce.number().min(0.01, "Price must be greater than 0"),
   category: z.string().min(1, "Category is required"),
+  weightInKg: z.coerce.number().min(0.01, "Weight must be greater than 0"),
 });
 
 type ProductFormValues = z.infer<typeof productSchema>;
@@ -57,12 +58,14 @@ const ProductEdit = () => {
       description: productData?.product.description || "",
       price: productData?.product.price || 0,
       category: productData?.product.category || "",
+      weightInKg: productData?.product.weight || 0,
     },
     values: {
       name: productData?.product.name || "",
       description: productData?.product.description || "",
       price: productData?.product.price || 0,
       category: productData?.product.category || "",
+      weightInKg: productData?.product.weight || 0,
     }
   });
 
@@ -96,6 +99,7 @@ const ProductEdit = () => {
       formData.append("description", values.description);
       formData.append("price", values.price.toString());
       formData.append("category", values.category);
+      formData.append("weight", values.weightInKg.toString());
       
       selectedImages.forEach(image => {
         formData.append("photos", image);
@@ -226,7 +230,19 @@ const ProductEdit = () => {
                       </FormItem>
                     )}
                   />
-                  
+                  <FormField
+                    control={form.control}
+                    name="price"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Weight In Kg</FormLabel>
+                        <FormControl>
+                          <Input type="number" step="0.01" {...field} />
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
                   <FormField
                     control={form.control}
                     name="category"
