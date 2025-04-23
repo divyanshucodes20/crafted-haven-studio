@@ -1,4 +1,3 @@
-
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import {
   AllOrdersResponse,
@@ -81,8 +80,8 @@ export const orderApi = createApi({
         body: shippingInfo,
       }),
       providesTags: ["orders"],
-  }),
     }),
+  }),
 });
 
 export const {
