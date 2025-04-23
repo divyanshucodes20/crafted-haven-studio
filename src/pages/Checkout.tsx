@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { useFileHandler } from "6pp";
 import { useNavigate } from "react-router-dom";
 import { RootState } from "@/redux/store";
-import { resetCart } from "@/redux/reducer/cartReducer";
+import { resetCart, updateShippingCharges } from "@/redux/reducer/cartReducer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
