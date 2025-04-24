@@ -50,6 +50,7 @@ export type CartItem = {
   name: string;
   price: number;
   quantity: number;
+  weight: number;
 };
 export type OrderItem = Omit<CartItem, '_id'>;
 

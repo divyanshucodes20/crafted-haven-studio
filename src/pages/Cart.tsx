@@ -162,8 +162,8 @@ const Cart = () => {
       shippingInfo: {
         destination_postal_code: Number(pinCode),
         weight: cartItems.reduce((acc, item) => {
-          const product = item as unknown as { weight: number };
-          return acc + (product.weight || 0) * item.quantity;
+          const productWeight = item.weight || 0;
+          return acc + (productWeight * item.quantity);
         }, 0),
       }
     },
