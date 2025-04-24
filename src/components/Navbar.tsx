@@ -38,9 +38,6 @@ const Navbar: React.FC<NavbarProps> = ({ user }) => {
           </Link>
 
           <div className="flex items-center space-x-2 gap-1">
-            <Link to="/" className="text-navy hover:text-terracotta">
-              <Home size={20} />
-            </Link>
             <Link to="/products" className="text-navy hover:text-terracotta">
               <Search size={20} />
             </Link>
