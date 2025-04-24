@@ -109,6 +109,9 @@ const Navbar: React.FC<NavbarProps> = ({ user }) => {
           </Link>
 
           <div className="flex items-center space-x-8">
+            <Link to="/" className="font-medium text-navy hover:text-terracotta transition-colors">
+              Home
+            </Link>
             <Link to="/products" className="font-medium text-navy hover:text-terracotta transition-colors">
               Shop
             </Link>
