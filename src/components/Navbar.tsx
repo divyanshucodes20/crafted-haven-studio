@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { ShoppingCart, Home, Search, LayoutDashboard } from "lucide-react";
+import { ShoppingCart, Home, Search, LayoutDashboard, PhoneOutgoing} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
@@ -33,7 +33,7 @@ const Navbar: React.FC<NavbarProps> = ({ user }) => {
       <div className="container mx-auto">
         {/* MOBILE HEADER - Updated layout with logo on left and no search */}
         <div className="flex items-center justify-between md:hidden">
-          <Link to="/" className="text-xl font-serif font-bold text-terracotta flex-shrink-0 ml-[-30px] md:ml-0">
+          <Link to="/" className="text-xl font-serif font-semibold text-terracotta flex-shrink-0 ml-[-30px] md:ml-0">
             WhySo_Crafty
           </Link>
 
@@ -53,6 +53,10 @@ const Navbar: React.FC<NavbarProps> = ({ user }) => {
                 </span>
               )}
             </Link>
+            <Link to="/contact" className="text-navy hover:text-terracotta">
+              <PhoneOutgoing size={20} />
+            </Link>
+
 
             {user ? (
               <div className="relative">
