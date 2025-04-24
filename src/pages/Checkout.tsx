@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useFileHandler } from "6pp";
 import { useNavigate } from "react-router-dom";
@@ -72,11 +72,11 @@ const Checkout = () => {
   const photos=useFileHandler("single",50,1);
   
   useEffect(() => {
-    if (!shippingInfo.address || !shippingInfo.pinCode) {
-      toast.error("Please add shipping details first");
+    if (!shippingInfo.address || !shippingInfo.pinCode || !shippingCharges) {
+      toast.error("Please complete cart checkout process first");
       navigate("/cart");
     }
-  }, [shippingInfo, navigate]);
+  }, [shippingInfo, shippingCharges, navigate]);
 
   const totalWeight = cartItems.reduce((acc, item) => {
     const product = item as unknown as { weight: number };

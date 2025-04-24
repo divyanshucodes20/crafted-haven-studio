@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
@@ -9,6 +8,7 @@ import {
   removeCartItem,
   saveShippingInfo,
   saveCoupon,
+  updateShippingCharges,
 } from "@/redux/reducer/cartReducer";
 import { addToCart } from "@/redux/reducer/cartReducer";
 import { Button } from "@/components/ui/button";
@@ -28,6 +28,7 @@ import { Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import axios from "axios";
 import { VscError } from "react-icons/vsc";
+import { useGetShippingCostQuery } from "@/redux/hooks";
 
 const Cart = () => {
   const dispatch = useDispatch();
@@ -40,8 +41,8 @@ const Cart = () => {
   const [couponCode, setCouponCode] = useState<string>("");
   const [isShippingOpen, setIsShippingOpen] = useState<boolean>(false);
   const [isValidCouponCode, setIsValidCouponCode] = useState(false);
-  
-  // Shipping info state with default values
+  const [isCalculatingShipping, setIsCalculatingShipping] = useState(false);
+
   const [address, setAddress] = useState(shippingInfo.address || "");
   const [city, setCity] = useState(shippingInfo.city || "");
   const [state, setState] = useState(shippingInfo.state || "");
@@ -51,6 +52,7 @@ const Cart = () => {
   useEffect(() => {
     dispatch(calculatePrice());
   }, [cartItems]);
+
   useEffect(() => {
     const { token: cancelToken, cancel } = axios.CancelToken.source();
 
@@ -79,12 +81,12 @@ const Cart = () => {
   }, [couponCode]);
 
   const incrementHandler = (cartItem) => {
-      dispatch(
-        addToCart({
-          ...cartItem,
-          quantity: cartItem.quantity + 1,
-        })
-      );
+    dispatch(
+      addToCart({
+        ...cartItem,
+        quantity: cartItem.quantity + 1,
+      })
+    );
   };
 
   const decrementHandler = (cartItem) => {
@@ -104,13 +106,16 @@ const Cart = () => {
   };
 
   const saveShippingInfoHandler = () => {
-    // Validate shipping info
     if (!address || !city || !state || !country || !pinCode) {
       toast.error("Please fill all shipping details");
       return;
     }
 
-    // Save shipping info to redux
+    if (address.trim().length < 3 || city.trim().length < 2 || pinCode.trim().length < 4) {
+      toast.error("Please enter valid shipping details");
+      return;
+    }
+
     dispatch(
       saveShippingInfo({
         address,
@@ -121,8 +126,9 @@ const Cart = () => {
       })
     );
 
+    setIsCalculatingShipping(true);
     setIsShippingOpen(false);
-    toast.success("Shipping information saved!");
+    toast.success("Calculating shipping cost...");
   };
 
   const checkoutHandler = () => {
@@ -138,20 +144,40 @@ const Cart = () => {
       return;
     }
 
-    // Add additional validation for shipping info
-    if (address.trim().length < 3 || city.trim().length < 2 || pinCode.trim().length < 4) {
-      toast.error("Please enter valid shipping details");
-      setIsShippingOpen(true);
-      return;
-    }
-
     if (cartItems.length === 0) {
       toast.error("Your cart is empty");
       return;
     }
 
+    if (isCalculatingShipping || isLoadingShipping || !shippingCostData) {
+      toast.error("Please wait while we calculate shipping cost");
+      return;
+    }
+
     navigate("/checkout");
   };
+
+  const { data: shippingCostData, isLoading: isLoadingShipping } = useGetShippingCostQuery(
+    {
+      shippingInfo: {
+        destination_postal_code: Number(pinCode),
+        weight: cartItems.reduce((acc, item) => {
+          const product = item as unknown as { weight: number };
+          return acc + (product.weight || 0) * item.quantity;
+        }, 0),
+      }
+    },
+    {
+      skip: !pinCode || !address || cartItems.length === 0,
+    }
+  );
+
+  useEffect(() => {
+    if (shippingCostData) {
+      dispatch(updateShippingCharges(shippingCostData.rate));
+      setIsCalculatingShipping(false);
+    }
+  }, [shippingCostData, dispatch]);
 
   if (cartItems.length === 0) {
     return (
@@ -173,7 +199,6 @@ const Cart = () => {
       <h1 className="font-serif text-3xl md:text-4xl font-semibold mb-8 text-center">Your Shopping Cart</h1>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {/* Cart Items (Left Side) */}
         <div className="lg:col-span-2">
           <Card className="mb-6">
             <CardHeader>
@@ -229,7 +254,6 @@ const Cart = () => {
           </Card>
         </div>
 
-        {/* Order Summary (Right Side) */}
         <div>
           <Card className="sticky top-24">
             <CardHeader>
@@ -258,31 +282,29 @@ const Cart = () => {
                   <span>₹{total.toFixed(2)}</span>
                 </div>
 
-                {/* Coupon Code */}
                 <div className="mt-4">
                   <Label htmlFor="coupon">Coupon Code</Label>
                   <div className="flex mt-1">
-                  <input
-          type="text"
-          placeholder="Coupon Code"
-          value={couponCode}
-          onChange={(e) => setCouponCode(e.target.value)}
-        />
-        {couponCode && (
-          isValidCouponCode ? (
-            <span style={{ color: "green" }}>
-              ₹{discount} off using "{couponCode}"
-            </span>
-          ) : (
-            <span style={{ color: "red" }}>
-              Invalid Coupon <VscError />
-            </span>
-          )
-        )}
+                    <input
+                      type="text"
+                      placeholder="Coupon Code"
+                      value={couponCode}
+                      onChange={(e) => setCouponCode(e.target.value)}
+                    />
+                    {couponCode && (
+                      isValidCouponCode ? (
+                        <span style={{ color: "green" }}>
+                          ₹{discount} off using "{couponCode}"
+                        </span>
+                      ) : (
+                        <span style={{ color: "red" }}>
+                          Invalid Coupon <VscError />
+                        </span>
+                      )
+                    )}
                   </div>
                 </div>
 
-                {/* Shipping Address */}
                 <div className="mt-4">
                   <Popover open={isShippingOpen} onOpenChange={setIsShippingOpen}>
                     <PopoverTrigger asChild>
@@ -354,8 +376,9 @@ const Cart = () => {
               <Button 
                 onClick={checkoutHandler} 
                 className="w-full bg-terracotta hover:bg-terracotta/90"
+                disabled={isCalculatingShipping || isLoadingShipping || !shippingCostData || cartItems.length === 0}
               >
-                Proceed to Checkout
+                {isCalculatingShipping || isLoadingShipping ? "Calculating Shipping..." : "Proceed to Checkout"}
               </Button>
             </CardFooter>
           </Card>
