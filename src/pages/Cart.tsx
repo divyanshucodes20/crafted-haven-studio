@@ -44,6 +44,7 @@ const Cart = () => {
   const [pinCode, setPinCode] = useState(shippingInfo.pinCode || "")
 
   const totalWeight = cartItems.reduce((acc, item) => {
+    console.log("item:",item);
     return acc + item.weight * item.quantity
   }, 0)
 
