@@ -3,7 +3,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { useFileHandler } from "6pp";
 import { useNavigate } from "react-router-dom";
 import { RootState } from "@/redux/store";
-import { resetCart, updateShippingCharges } from "@/redux/reducer/cartReducer";
+import { resetCart} from "@/redux/reducer/cartReducer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -16,7 +16,6 @@ import { CreditCard, Upload, AlertCircle } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { FetchBaseQueryError } from "@reduxjs/toolkit/query";
 import { MessageResponse } from "@/types/api-types";
-import { useGetShippingCostQuery } from "@/redux/api/orderAPI";
 
 const AdminPaymentDetails = () => {
   return (
@@ -77,29 +76,6 @@ const Checkout = () => {
       navigate("/cart");
     }
   }, [shippingInfo, shippingCharges, navigate]);
-
-  const totalWeight = cartItems.reduce((acc, item) => {
-    const product = item as unknown as { weight: number };
-    return acc + (product.weight || 0) * item.quantity;
-  }, 0);
-
-  const { data: shippingCostData, error: shippingError } = useGetShippingCostQuery(
-    {
-      shippingInfo: {
-        destination_postal_code: Number(shippingInfo.pinCode),
-        weight: totalWeight,
-      }
-    },
-    {
-      skip: !totalWeight || !shippingInfo.pinCode || !shippingInfo.address,
-    }
-  );
-
-  React.useEffect(() => {
-    if (shippingCostData) {
-      dispatch(updateShippingCharges(shippingCostData.rate));
-    }
-  }, [shippingCostData, dispatch]);
 
   const handleConfirmOrder = async () => {
     if (!paymentRefId) {
@@ -263,20 +239,7 @@ const Checkout = () => {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-navy/70">Shipping</span>
-                  <span>
-                    {shippingCostData ? (
-                      <>
-                        ₹{shippingCostData.rate.toFixed(2)}
-                        <span className="text-xs text-gray-500 block">
-                          (Delivery in {shippingCostData.estimated_delivery_days} days via {shippingCostData.courier})
-                        </span>
-                      </>
-                    ) : shippingError ? (
-                      <span className="text-red-500">Error calculating shipping</span>
-                    ) : (
-                      "Calculating..."
-                    )}
-                  </span>
+                  <span>₹{shippingCharges.toFixed(2)}</span>
                 </div>
                 {discount > 0 && (
                   <div className="flex justify-between">

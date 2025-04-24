@@ -205,7 +205,6 @@ const Cart = () => {
                     <div>
                       <h3 className="font-medium">{item.name}</h3>
                       <p className="text-sm text-navy/60">₹{item.price}</p>
-                      {item.weight > 0 && <p className="text-xs text-gray-500">Weight: {item.weight}kg</p>}
                     </div>
                   </div>
                   <div className="flex items-center space-x-4">
