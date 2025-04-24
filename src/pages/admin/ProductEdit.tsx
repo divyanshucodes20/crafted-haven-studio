@@ -114,7 +114,6 @@ const ProductEdit = () => {
       toast.success("Product updated successfully");
     } catch (error) {
       toast.error("Failed to update product");
-      console.error(error);
     }
   };
 

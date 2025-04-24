@@ -75,6 +75,7 @@ const FeaturedProducts = () => {
         price: product.price,
         quantity: 1,
         photo: product.photos[0]?.url || "/placeholder.jpg",
+        weight: product.weight,
       })
     );
     dispatch(calculatePrice());

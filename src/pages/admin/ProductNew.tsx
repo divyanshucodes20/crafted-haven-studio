@@ -110,7 +110,6 @@ const ProductNew = () => {
       navigate("/admin/products");
     } catch (error) {
       toast.error("Failed to create product");
-      console.error(error);
     }
   };
 

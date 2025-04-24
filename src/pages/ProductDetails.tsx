@@ -89,6 +89,7 @@ const ProductDetails = () => {
         price: product.price,
         quantity,
         photo: product.photos[0].url,
+        weight: product.weight,
       })
     );
     dispatch(calculatePrice());
