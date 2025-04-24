@@ -138,12 +138,18 @@ const Cart = () => {
       return;
     }
 
+    // Add additional validation for shipping info
+    if (address.trim().length < 3 || city.trim().length < 2 || pinCode.trim().length < 4) {
+      toast.error("Please enter valid shipping details");
+      setIsShippingOpen(true);
+      return;
+    }
+
     if (cartItems.length === 0) {
       toast.error("Your cart is empty");
       return;
     }
 
-    // Navigate to checkout page
     navigate("/checkout");
   };
 

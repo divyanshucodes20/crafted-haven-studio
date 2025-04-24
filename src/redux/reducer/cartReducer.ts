@@ -1,3 +1,4 @@
+
 import { createSlice, PayloadAction } from "@reduxjs/toolkit";
 import { CartReducerInitialState } from "../../types/reducer-types";
 import { CartItem, ShippingInfo } from "../../types/types";
@@ -56,9 +57,8 @@ export const cartReducer = createSlice({
       );
 
       state.subtotal = subtotal;
-      state.shippingCharges = state.subtotal > 5000 ? 0 : 200;
-      state.total =
-        state.subtotal + state.shippingCharges - state.discount;
+      // Don't set default shipping charges here
+      state.total = state.subtotal + state.shippingCharges - state.discount;
       if(state.total < 0) state.total = 0;
     },
 

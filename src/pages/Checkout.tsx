@@ -71,6 +71,13 @@ const Checkout = () => {
   
   const photos=useFileHandler("single",50,1);
   
+  useEffect(() => {
+    if (!shippingInfo.address || !shippingInfo.pinCode) {
+      toast.error("Please add shipping details first");
+      navigate("/cart");
+    }
+  }, [shippingInfo, navigate]);
+
   const totalWeight = cartItems.reduce((acc, item) => {
     const product = item as unknown as { weight: number };
     return acc + (product.weight || 0) * item.quantity;
@@ -84,7 +91,7 @@ const Checkout = () => {
       }
     },
     {
-      skip: !totalWeight || !shippingInfo.pinCode,
+      skip: !totalWeight || !shippingInfo.pinCode || !shippingInfo.address,
     }
   );
 
