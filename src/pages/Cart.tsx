@@ -49,6 +49,13 @@ const Cart = () => {
   const [country, setCountry] = useState(shippingInfo.country || "");
   const [pinCode, setPinCode] = useState(shippingInfo.pinCode || "");
 
+  const totalWeight = cartItems.reduce((acc, item) => {
+    return acc + (item.weight * item.quantity);
+  }, 0);
+
+  console.log("Total weight calculated:", totalWeight);
+  console.log("Cart items with weights:", cartItems);
+
   useEffect(() => {
     dispatch(calculatePrice());
   }, [cartItems]);
@@ -131,46 +138,23 @@ const Cart = () => {
     toast.success("Calculating shipping cost...");
   };
 
-  const checkoutHandler = () => {
-    if (!user) {
-      toast.error("Please login to checkout");
-      navigate("/login");
-      return;
-    }
-
-    if (!address || !city || !state || !country || !pinCode) {
-      toast.error("Please add shipping details");
-      setIsShippingOpen(true);
-      return;
-    }
-
-    if (cartItems.length === 0) {
-      toast.error("Your cart is empty");
-      return;
-    }
-
-    if (isCalculatingShipping || isLoadingShipping || !shippingCostData) {
-      toast.error("Please wait while we calculate shipping cost");
-      return;
-    }
-
-    navigate("/checkout");
-  };
-
   const { data: shippingCostData, isLoading: isLoadingShipping } = useGetShippingCostQuery(
     {
       shippingInfo: {
         destination_postal_code: Number(pinCode),
-        weight: cartItems.reduce((acc, item) => {
-          const productWeight = item.weight || 0;
-          return acc + (productWeight * item.quantity);
-        }, 0),
+        weight: totalWeight,
       }
     },
     {
-      skip: !pinCode || !address || cartItems.length === 0,
+      skip: !pinCode || !address || cartItems.length === 0 || totalWeight <= 0,
     }
   );
+
+  console.log("Shipping cost query params:", {
+    destination_postal_code: Number(pinCode),
+    weight: totalWeight
+  });
+  console.log("Shipping cost data:", shippingCostData);
 
   useEffect(() => {
     if (shippingCostData) {
@@ -216,6 +200,9 @@ const Cart = () => {
                     <div>
                       <h3 className="font-medium">{item.name}</h3>
                       <p className="text-sm text-navy/60">₹{item.price}</p>
+                      {item.weight > 0 && (
+                        <p className="text-xs text-gray-500">Weight: {item.weight}kg</p>
+                      )}
                     </div>
                   </div>
                   <div className="flex items-center space-x-4">
@@ -268,7 +255,22 @@ const Cart = () => {
                 </div>
                 <div className="flex justify-between">
                   <span className="text-navy/70">Shipping</span>
-                  <span>₹{shippingCharges.toFixed(2)}</span>
+                  <span>
+                    {shippingCostData ? (
+                      <>
+                        ₹{shippingCostData.rate.toFixed(2)}
+                        <span className="text-xs text-gray-500 block">
+                          (Delivery in {shippingCostData.estimated_delivery_days} days via {shippingCostData.courier})
+                        </span>
+                      </>
+                    ) : isLoadingShipping || isCalculatingShipping ? (
+                      "Calculating..."
+                    ) : address && pinCode ? (
+                      "Enter shipping details to calculate"
+                    ) : (
+                      "Add shipping address to calculate"
+                    )}
+                  </span>
                 </div>
                 {discount > 0 && (
                   <div className="flex justify-between">
