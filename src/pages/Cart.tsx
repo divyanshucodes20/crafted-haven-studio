@@ -28,7 +28,7 @@ import { Minus, Plus, ShoppingBag, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import axios from "axios";
 import { VscError } from "react-icons/vsc";
-import { useGetShippingCostQuery } from "@/redux/hooks";
+import { useGetShippingCostQuery } from "@/redux/api/orderAPI";
 
 const Cart = () => {
   const dispatch = useDispatch();
