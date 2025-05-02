@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { ShoppingCart, Home, Search, LayoutDashboard, PhoneOutgoing} from "lucide-react";
+import { ShoppingCart, Home, Search, LayoutDashboard, PhoneOutgoing,InfoIcon} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
@@ -49,6 +49,9 @@ const Navbar: React.FC<NavbarProps> = ({ user }) => {
                   {cartCount}
                 </span>
               )}
+            </Link>
+            <Link to={"/about"} className="text-navy hover:text-terracotta">
+              <InfoIcon size={20} />
             </Link>
             <Link to="/contact" className="text-navy hover:text-terracotta">
               <PhoneOutgoing size={20} />

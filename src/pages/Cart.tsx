@@ -195,44 +195,54 @@ const Cart = () => {
             </CardHeader>
             <CardContent className="space-y-4">
               {cartItems.map((item) => (
-                <div key={item.productId} className="flex items-center justify-between border-b border-gray-100 py-4">
-                  <div className="flex items-center space-x-4">
-                    <img
-                      src={item.photo || "/placeholder.jpg"}
-                      alt={item.name}
-                      className="w-16 h-16 object-cover rounded-md"
-                    />
-                    <div>
-                      <h3 className="font-medium">{item.name}</h3>
-                      <p className="text-sm text-navy/60">₹{item.price}</p>
-                    </div>
-                  </div>
-                  <div className="flex items-center space-x-4">
-                    <div className="flex items-center border rounded">
-                      <Button
-                        variant="ghost"
-                        size="icon"
-                        onClick={() => decrementHandler(item)}
-                        disabled={item.quantity <= 1}
-                        className="h-8 w-8"
-                      >
-                        <Minus size={16} />
-                      </Button>
-                      <span className="w-8 text-center">{item.quantity}</span>
-                      <Button variant="ghost" size="icon" onClick={() => incrementHandler(item)} className="h-8 w-8">
-                        <Plus size={16} />
-                      </Button>
-                    </div>
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      onClick={() => removeHandler(item.productId)}
-                      className="text-red-500 hover:text-red-600"
-                    >
-                      <Trash2 size={18} />
-                    </Button>
-                  </div>
-                </div>
+             <div
+             key={item.productId}
+             className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-gray-100 py-4 gap-4"
+           >
+             <div className="flex items-center gap-4">
+               <img
+                 src={item.photo || "/placeholder.jpg"}
+                 alt={item.name}
+                 className="w-16 h-16 object-cover rounded-md"
+               />
+               <div>
+                 <h3 className="font-medium">{item.name}</h3>
+                 <p className="text-sm text-navy/60">₹{item.price}</p>
+               </div>
+             </div>
+           
+             <div className="flex items-center gap-4 sm:justify-end">
+               <div className="flex items-center border rounded">
+                 <Button
+                   variant="ghost"
+                   size="icon"
+                   onClick={() => decrementHandler(item)}
+                   disabled={item.quantity <= 1}
+                   className="h-8 w-8"
+                 >
+                   <Minus size={16} />
+                 </Button>
+                 <span className="w-8 text-center">{item.quantity}</span>
+                 <Button
+                   variant="ghost"
+                   size="icon"
+                   onClick={() => incrementHandler(item)}
+                   className="h-8 w-8"
+                 >
+                   <Plus size={16} />
+                 </Button>
+               </div>
+               <Button
+                 variant="ghost"
+                 size="icon"
+                 onClick={() => removeHandler(item.productId)}
+                 className="text-red-500 hover:text-red-600"
+               >
+                 <Trash2 size={18} />
+               </Button>
+             </div>
+           </div>
+           
               ))}
             </CardContent>
           </Card>
