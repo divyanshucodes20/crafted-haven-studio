@@ -54,7 +54,6 @@ const Navbar: React.FC<NavbarProps> = ({ user }) => {
               <PhoneOutgoing size={20} />
             </Link>
 
-
             {user ? (
               <div className="relative">
                 <button onClick={() => setDropdownOpen((prev) => !prev)}>
@@ -111,6 +110,9 @@ const Navbar: React.FC<NavbarProps> = ({ user }) => {
             </Link>
             <Link to="/products" className="font-medium text-navy hover:text-terracotta transition-colors">
               Shop
+            </Link>
+            <Link to="/about" className="font-medium text-navy hover:text-terracotta transition-colors">
+              About Us
             </Link>
             <Link to="/contact" className="font-medium text-navy hover:text-terracotta transition-colors">
               Contact

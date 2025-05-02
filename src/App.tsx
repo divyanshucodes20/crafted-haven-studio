@@ -25,6 +25,7 @@ const OrderDetails = lazy(() => import("./pages/OrderDetails"));
 const Checkout = lazy(() => import("./pages/Checkout"));
 const Contact = lazy(() => import("./pages/Contact"));
 const WriteReview = lazy(() => import("./pages/WriteReview"));
+const AboutUs = lazy(() => import("./pages/AboutUs"));
 
 // Lazy-loaded admin pages
 const AdminLayout = lazy(() => import("./components/admin/AdminLayout"));
@@ -75,6 +76,7 @@ const App = () => {
           <Route path="/products/:id" element={<ProductDetails />} />
           <Route path="/cart" element={<Cart />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/about" element={<AboutUs />} />
           <Route path="/write-review" element={<WriteReview />} />
 
           {/* Only accessible if NOT logged in */}

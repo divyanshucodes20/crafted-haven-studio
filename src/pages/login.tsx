@@ -1,3 +1,4 @@
+
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -28,7 +29,7 @@ import { FetchBaseQueryError } from "@reduxjs/toolkit/query";
 import { MessageResponse } from "@/types/api-types";
 import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
 import { auth } from "../../firebase";
-import { useLoginMutation } from "@/redux/api/userAPI";
+import { useLoginMutation, useExistingUserMutation } from "@/redux/api/userAPI";
 
 // Zod validation schema for Signup (DOB & Gender)
 const signupSchema = z.object({
@@ -48,7 +49,8 @@ const Login = () => {
   const [gender, setGender] = useState<string | null>(null);
   const [dob, setDob] = useState<string | null>(null);
 
-  const [login, { isLoading }] = useLoginMutation();
+  const [login, { isLoading: isLoadingNew }] = useLoginMutation();
+  const [existingUser, { isLoading: isLoadingExist }] = useExistingUserMutation();
 
   // Signup form (gender and dob)
   const signupForm = useForm<SignupValues>({
@@ -73,15 +75,25 @@ const Login = () => {
       const provider = new GoogleAuthProvider();
       const { user } = await signInWithPopup(auth, provider);
 
-      const res = await login({
-        name: user.displayName!,
-        email: user.email!,
-        photo: user.photoURL!,
-        gender: gender ?? "",  // Use the selected gender
-        role: "user",
-        dob: dob ?? "",  // Use the selected dob
-        _id: user.uid,
-      });
+      let res;
+      
+      if (tab === "login") {
+        // For sign-in, send only _id to the backend
+        res = await existingUser({
+          _id: user.uid,
+        });
+      } else {
+        // For signup, send all user details
+        res = await login({
+          name: user.displayName!,
+          email: user.email!,
+          photo: user.photoURL!,
+          gender: gender ?? "",
+          role: "user",
+          dob: dob ?? "",
+          _id: user.uid,
+        });
+      }
 
       if ("data" in res) {
         if (res.data) {
@@ -90,9 +102,9 @@ const Login = () => {
               name: user.displayName!,
               email: user.email!,
               photo: user.photoURL!,
-              gender: gender ?? "",  // Use the selected gender
+              gender: gender ?? "",
               role: "user",
-              dob: dob ?? "",  // Use the selected dob
+              dob: dob ?? "",
               _id: user.uid,
             })
           );
@@ -111,153 +123,177 @@ const Login = () => {
   };
 
   return (
+    <main className="flex-grow container mx-auto px-6 py-12 flex flex-col items-center justify-center">
+      <div className="text-center mb-8">
+        <h1 className="font-serif text-4xl font-semibold mb-2 text-terracotta">
+          Welcome
+        </h1>
+        <p className="text-navy/70 max-w-md mx-auto">
+          Sign in to your account or create a new one to keep track of your orders and receive exclusive offers.
+        </p>
+      </div>
 
-      <main className="flex-grow container mx-auto px-6 py-12 flex flex-col items-center justify-center">
-        <div className="text-center mb-8">
-          <h1 className="font-serif text-4xl font-semibold mb-2 text-terracotta">
-            Welcome
-          </h1>
-          <p className="text-navy/70 max-w-md mx-auto">
-            Sign in to your account or create a new one to keep track of your orders and receive exclusive offers.
-          </p>
-        </div>
+      <div className="w-full max-w-md">
+        <Tabs
+          defaultValue="login"
+          value={tab}
+          onValueChange={(v) => setTab(v as "login" | "signup")}
+          className="w-full"
+        >
+          <TabsList className="grid grid-cols-2 mb-8">
+            <TabsTrigger value="login">Sign In</TabsTrigger>
+            <TabsTrigger value="signup">Create Account</TabsTrigger>
+          </TabsList>
 
-        <div className="w-full max-w-md">
-          <Tabs
-            defaultValue="login"
-            value={tab}
-            onValueChange={(v) => setTab(v as "login" | "signup")}
-            className="w-full"
-          >
-            <TabsList className="grid grid-cols-2 mb-8">
-              <TabsTrigger value="login">Sign In</TabsTrigger>
-              <TabsTrigger value="signup">Create Account</TabsTrigger>
-            </TabsList>
+          {/* Login Tab */}
+          <TabsContent value="login">
+            <Card className="border-sage/20">
+              <CardHeader>
+                <CardTitle className="font-serif">Sign In</CardTitle>
+                <CardDescription>
+                  Enter your credentials to access your account
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <Button
+                  variant="outline"
+                  className="w-full border-sage/30"
+                  onClick={handleGoogleLogin}
+                  disabled={isLoadingExist}
+                >
+                  {isLoadingExist ? (
+                    <span className="flex items-center justify-center">
+                      <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-terracotta" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                      </svg>
+                      Signing in...
+                    </span>
+                  ) : (
+                    <>
+                      <svg
+                        className="mr-2 h-4 w-4"
+                        xmlns="http://www.w3.org/2000/svg"
+                        viewBox="0 0 488 512"
+                      >
+                        <path d="M488 261.8C488 403.3 ..." />
+                      </svg>
+                      Google
+                    </>
+                  )}
+                </Button>
+              </CardContent>
+            </Card>
+          </TabsContent>
 
-            {/* Login Tab */}
-            <TabsContent value="login">
-              <Card className="border-sage/20">
-                <CardHeader>
-                  <CardTitle className="font-serif">Sign In</CardTitle>
-                  <CardDescription>
-                    Enter your credentials to access your account
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <Button
-                    variant="outline"
-                    className="w-full border-sage/30"
-                    onClick={handleGoogleLogin}
+          {/* Signup Tab */}
+          <TabsContent value="signup">
+            <Card className="border-sage/20">
+              <CardHeader>
+                <CardTitle className="font-serif">Create Account</CardTitle>
+                <CardDescription>
+                  Enter your details to create an account
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <Form {...signupForm}>
+                  <form
+                    onSubmit={signupForm.handleSubmit(handleGoogleLogin)}
+                    className="space-y-6"
                   >
-                    <svg
-                      className="mr-2 h-4 w-4"
-                      xmlns="http://www.w3.org/2000/svg"
-                      viewBox="0 0 488 512"
+                    <FormField
+                      control={signupForm.control}
+                      name="gender"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Gender</FormLabel>
+                          <FormControl>
+                            <div className="flex gap-4">
+                              <label className="flex items-center gap-2">
+                                <input
+                                  type="radio"
+                                  value="male"
+                                  checked={gender === "male"}
+                                  onChange={handleGenderChange}
+                                />
+                                Male
+                              </label>
+                              <label className="flex items-center gap-2">
+                                <input
+                                  type="radio"
+                                  value="female"
+                                  checked={gender === "female"}
+                                  onChange={handleGenderChange}
+                                />
+                                Female
+                              </label>
+                              <label className="flex items-center gap-2">
+                                <input
+                                  type="radio"
+                                  value="other"
+                                  checked={gender === "other"}
+                                  onChange={handleGenderChange}
+                                />
+                                Other
+                              </label>
+                            </div>
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <FormField
+                      control={signupForm.control}
+                      name="dob"
+                      render={({ field }) => (
+                        <FormItem>
+                          <FormLabel>Date of Birth</FormLabel>
+                          <FormControl>
+                            <Input
+                              type="date"
+                              value={dob ?? ""}
+                              onChange={handleDobChange}
+                            />
+                          </FormControl>
+                          <FormMessage />
+                        </FormItem>
+                      )}
+                    />
+                    <Button
+                      variant="outline"
+                      className="w-full border-sage/30"
+                      onClick={handleGoogleLogin}
+                      disabled={isLoadingNew}
                     >
-                      <path d="M488 261.8C488 403.3 ..." />
-                    </svg>
-                    Google
-                  </Button>
-                </CardContent>
-              </Card>
-            </TabsContent>
-
-            {/* Signup Tab */}
-            <TabsContent value="signup">
-              <Card className="border-sage/20">
-                <CardHeader>
-                  <CardTitle className="font-serif">Create Account</CardTitle>
-                  <CardDescription>
-                    Enter your details to create an account
-                  </CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <Form {...signupForm}>
-                    <form
-                      onSubmit={signupForm.handleSubmit(handleGoogleLogin)}
-                      className="space-y-6"
-                    >
-                      <FormField
-  control={signupForm.control}
-  name="gender"
-  render={({ field }) => (
-    <FormItem>
-      <FormLabel>Gender</FormLabel>
-      <FormControl>
-        <div className="flex gap-4">
-          <label className="flex items-center gap-2">
-            <input
-              type="radio"
-              value="male"
-              checked={gender === "male"}
-              onChange={handleGenderChange}
-            />
-            Male
-          </label>
-          <label className="flex items-center gap-2">
-            <input
-              type="radio"
-              value="female"
-              checked={gender === "female"}
-              onChange={handleGenderChange}
-            />
-            Female
-          </label>
-          <label className="flex items-center gap-2">
-            <input
-              type="radio"
-              value="other"
-              checked={gender === "other"}
-              onChange={handleGenderChange}
-            />
-            Other
-          </label>
-        </div>
-      </FormControl>
-      <FormMessage />
-    </FormItem>
-  )}
-/>
-                      <FormField
-                        control={signupForm.control}
-                        name="dob"
-                        render={({ field }) => (
-                          <FormItem>
-                            <FormLabel>Date of Birth</FormLabel>
-                            <FormControl>
-                              <Input
-                                type="date"
-                                value={dob ?? ""}
-                                onChange={handleDobChange}
-                              />
-                            </FormControl>
-                            <FormMessage />
-                          </FormItem>
-                        )}
-                      />
-                      <Button
-  variant="outline"
-  className="w-full border-sage/30"
-  onClick={handleGoogleLogin}
->
-  <svg
-    className="mr-2 h-4 w-4"
-    xmlns="http://www.w3.org/2000/svg"
-    viewBox="0 0 488 512"
-  >
-    <path d="M488 261.8C488 403.3 ..." />
-  </svg>
-  Sign up with Google
-</Button>
-
-                    </form>
-                  </Form>
-                </CardContent>
-              </Card>
-            </TabsContent>
-          </Tabs>
-        </div>
-      </main>
+                      {isLoadingNew ? (
+                        <span className="flex items-center justify-center">
+                          <svg className="animate-spin -ml-1 mr-3 h-5 w-5 text-terracotta" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                          </svg>
+                          Creating account...
+                        </span>
+                      ) : (
+                        <>
+                          <svg
+                            className="mr-2 h-4 w-4"
+                            xmlns="http://www.w3.org/2000/svg"
+                            viewBox="0 0 488 512"
+                          >
+                            <path d="M488 261.8C488 403.3 ..." />
+                          </svg>
+                          Sign up with Google
+                        </>
+                      )}
+                    </Button>
+                  </form>
+                </Form>
+              </CardContent>
+            </Card>
+          </TabsContent>
+        </Tabs>
+      </div>
+    </main>
   );
 };
 

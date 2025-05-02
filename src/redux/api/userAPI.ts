@@ -1,3 +1,4 @@
+
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import axios from "axios";
 import {
@@ -19,6 +20,15 @@ export const userAPI = createApi({
     login: builder.mutation<MessageResponse, User>({
       query: (user) => ({
         url: "new",
+        method: "POST",
+        body: user,
+      }),
+      invalidatesTags: ["users"],
+    }),
+
+    existingUser: builder.mutation<MessageResponse, { _id: string }>({
+      query: (user) => ({
+        url: "exist",
         method: "POST",
         body: user,
       }),
@@ -76,6 +86,7 @@ export const getUser = async (id: string) => {
 
 export const {
   useLoginMutation,
+  useExistingUserMutation,
   useAllUsersQuery,
   useDeleteUserMutation,
   useSendOneCustomerEmailMutation,
