@@ -7,9 +7,25 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>WhySo_Crafty - Handcrafted Treasures</title>
     <meta name="description" content="Discover the beauty of handcrafted resin art, decorative pieces, and gifts at WhySo_Crafty." />
+    <!-- Preload fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- Animate on scroll library -->
+    <link rel="stylesheet" href="https://unpkg.com/aos@next/dist/aos.css" />
   </head>
   <body>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
+    <!-- Initialize AOS -->
+    <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+    <script>
+      document.addEventListener('DOMContentLoaded', function() {
+        AOS.init({
+          duration: 800,
+          easing: 'ease-in-out',
+          once: true
+        });
+      });
+    </script>
   </body>
 </html>
