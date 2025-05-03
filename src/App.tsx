@@ -47,15 +47,22 @@ const App = () => {
   const dispatch = useDispatch();
 
   useEffect(() => {
-    onAuthStateChanged(auth, async (firebaseUser) => {
+    const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
       if (firebaseUser) {
-        const data = await getUser(firebaseUser.uid);
-        dispatch(userExist(data.user));
+        try {
+          const data = await getUser(firebaseUser.uid);
+          dispatch(userExist(data.user));
+        } catch (e) {
+          dispatch(userNotExist());
+        }
       } else {
         dispatch(userNotExist());
       }
     });
+  
+    return () => unsubscribe();
   }, []);
+  
 
   return loading ? (
     <div className="flex items-center justify-center min-h-screen">
