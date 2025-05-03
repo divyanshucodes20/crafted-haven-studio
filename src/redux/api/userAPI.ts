@@ -1,123 +1,95 @@
-
-import { MessageResponse, UserResponse } from "../../types/api-types";
-import { User } from "../../types/types";
-import { auth } from "../../../firebase";
-import { signInWithPopup, GoogleAuthProvider, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "firebase/auth";
+import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import axios from "axios";
-import { server } from "../store";
+import {
+  AllUsersResponse,
+  CustomError,
+  DeleteUserRequest,
+  MessageResponse,
+  UserResponse,
+} from "../../types/api-types";
+import { User } from "../../types/types";
 
-// Create a new user
-export const createUser = async (id: string, name: string, photo: string, email: string, role: string): Promise<UserResponse> => {
-  try {
-    const { data } = await axios.post<UserResponse>(
-      `${server}/api/v1/user/new`,
-      {
-        _id: id,
-        name,
-        email,
-        photo,
-        role,
-      },
-      {
-        headers: {
-          "Content-Type": "application/json",
-        },
-      }
-    );
+export const userAPI = createApi({
+  reducerPath: "userAPI",
+  baseQuery: fetchBaseQuery({
+    baseUrl: `${import.meta.env.VITE_SERVER}/api/v1/user/`,
+  }),
+  tagTypes: ["users"],
+  endpoints: (builder) => ({
+    login: builder.mutation<MessageResponse, User>({
+      query: (user) => ({
+        url: "new",
+        method: "POST",
+        body: user,
+      }),
+      invalidatesTags: ["users"],
+    }),
 
-    return data;
-  } catch (error: any) {
-    throw error.response?.data?.message || error.message;
-  }
-};
+    existingUser: builder.mutation<MessageResponse, { _id: string }>({
+      query: (user) => ({
+        url: "exist",
+        method: "POST",
+        body: user,
+      }),
+      invalidatesTags: ["users"],
+    }),
 
-// Get user with ID
-export const getUser = async (id: string): Promise<UserResponse> => {
-  try {
-    const { data } = await axios.get<UserResponse>(`${server}/api/v1/user/${id}`);
-    return data;
-  } catch (error: any) {
-    throw error.response?.data?.message || error.message;
-  }
-};
+    deleteUser: builder.mutation<MessageResponse, DeleteUserRequest>({
+      query: ({ userId, adminUserId }) => ({
+        url: `${userId}?id=${adminUserId}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: ["users"],
+    }),
 
-// Sign in existing user
-export const signInUser = async (id: string): Promise<MessageResponse> => {
-  try {
-    const { data } = await axios.post<MessageResponse>(
-      `${server}/api/v1/user/exist`,
-      { _id: id },
-      {
-        headers: {
-          "Content-Type": "application/json",
-        },
-      }
-    );
-
-    return data;
-  } catch (error: any) {
-    throw error.response?.data?.message || error.message;
-  }
-};
-
-// Login with a Google account
-export const loginWithGoogle = async (): Promise<User> => {
-  try {
-    const provider = new GoogleAuthProvider();
-    const { user } = await signInWithPopup(auth, provider);
-
-    const { displayName, photoURL, uid, email } = user;
-
-    if (!displayName || !photoURL || !email)
-      throw new Error("Missing information from Google Auth");
-
-    // Call API for existing user
-    try {
-      await signInUser(uid);
-      // User exists, get their information
-      const data = await getUser(uid);
-      return data.user;
-    } catch (error) {
-      // User doesn't exist, create new account
-      const res = await createUser(uid, displayName, photoURL, email, "user");
-      return res.user;
-    }
-  } catch (error: any) {
-    throw error;
-  }
-};
-
-// Login with email & password
-export const loginWithEmailPassword = async (email: string, password: string): Promise<User> => {
-  try {
-    const { user } = await signInWithEmailAndPassword(auth, email, password);
+    allUsers: builder.query<AllUsersResponse, string>({
+      query: (id) => `all?id=${id}`,
+      providesTags: ["users"],
+    }),
     
-    // Call API for existing user
-    try {
-      await signInUser(user.uid);
-      // User exists, get their information
-      const data = await getUser(user.uid);
-      return data.user;
-    } catch (error) {
-      throw new Error("User not found. Please create an account.");
-    }
-  } catch (error: any) {
-    throw error;
-  }
-};
+    sendOneCustomerEmail: builder.mutation<
+      MessageResponse,
+      { email: string; subject: string; message: string; userName: string }
+    >({
+      query: (body) => ({
+        url: "../contact/send/one",
+        method: "POST",
+        body,
+      }),
+    }),
+    
+    sendBulkEmail: builder.mutation<
+      MessageResponse,
+      { emails: string[]; subject: string; message: string }
+    >({
+      query: (body) => ({
+        url: "../contact/send/bulk",
+        method: "POST",
+        body,
+      }),
+    }),
+  }),
+});
 
-// Register with email & password
-export const registerWithEmailPassword = async (email: string, password: string, name: string): Promise<User> => {
+export const getUser = async (id: string) => {
   try {
-    const { user } = await createUserWithEmailAndPassword(auth, email, password);
+    const { data }: { data: UserResponse } = await axios.get(
+      `${import.meta.env.VITE_SERVER}/api/v1/user/${id}`
+    );
 
-    // Generate a default photo URL if user doesn't have one
-    const photoURL = user.photoURL || `https://ui-avatars.com/api/?name=${name}&background=random&color=fff`;
-
-    // Create user in our backend
-    const res = await createUser(user.uid, name, photoURL, email, "user");
-    return res.user;
-  } catch (error: any) {
+    return data;
+  } catch (error) {
     throw error;
   }
 };
+
+export const {
+  useLoginMutation,
+  useExistingUserMutation,
+  useAllUsersQuery,
+  useDeleteUserMutation,
+  useSendOneCustomerEmailMutation,
+  useSendBulkEmailMutation,
+} = userAPI;
+
+
