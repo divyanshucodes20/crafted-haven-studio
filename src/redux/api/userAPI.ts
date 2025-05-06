@@ -37,7 +37,7 @@ export const userAPI = createApi({
 
     deleteUser: builder.mutation<MessageResponse, DeleteUserRequest>({
       query: ({ userId, adminUserId }) => ({
-        url: `${userId}?id=${adminUserId}`,
+        url: `delete/${userId}?id=${adminUserId}`,
         method: "DELETE",
       }),
       invalidatesTags: ["users"],
@@ -50,10 +50,10 @@ export const userAPI = createApi({
     
     sendOneCustomerEmail: builder.mutation<
       MessageResponse,
-      { email: string; subject: string; message: string; userName: string }
+      { email: string; subject: string; message: string; userName: string, id: string }
     >({
       query: (body) => ({
-        url: "../contact/send/one",
+        url: `../contact/send/one?id=${body.id}`,
         method: "POST",
         body,
       }),
@@ -61,10 +61,10 @@ export const userAPI = createApi({
     
     sendBulkEmail: builder.mutation<
       MessageResponse,
-      { emails: string[]; subject: string; message: string }
+      { emails: string[]; subject: string; message: string,id: string }
     >({
       query: (body) => ({
-        url: "../contact/send/bulk",
+        url: `../contact/send/bulk?id=${body.id}`,
         method: "POST",
         body,
       }),

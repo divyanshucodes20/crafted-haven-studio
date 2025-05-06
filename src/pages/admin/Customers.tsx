@@ -39,6 +39,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
 import { toast } from "sonner";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { User } from "@/types/types";
 
 const USERS_PER_PAGE = 7;
 
@@ -50,7 +51,7 @@ const Customers = () => {
   // Email state
   const [isEmailDialogOpen, setIsEmailDialogOpen] = useState(false);
   const [isBulkEmailDialogOpen, setIsBulkEmailDialogOpen] = useState(false);
-  const [selectedUser, setSelectedUser] = useState<any>(null);
+  const [selectedUser, setSelectedUser] = useState<User>(null);
   const [subject, setSubject] = useState("");
   const [message, setMessage] = useState("");
   const [selectedUsers, setSelectedUsers] = useState<string[]>([]);
@@ -105,6 +106,7 @@ const Customers = () => {
         email: selectedUser.email,
         userName: selectedUser.name,
         subject,
+        id:user._id,
         message
       }).unwrap();
       
@@ -130,7 +132,8 @@ const Customers = () => {
       await sendBulkEmail({
         emails,
         subject,
-        message
+        message,
+        id:user._id,
       }).unwrap();
       
       toast.success(`Email sent to ${emails.length} customers`);
@@ -212,7 +215,7 @@ const Customers = () => {
                         >
                           <Mail className="h-4 w-4" />
                         </Button>
-                        <DeleteUserButton userId={user._id} adminId={user?._id || ""} />
+                        <DeleteUserButton userId={selectedUser._id} adminId={user?._id || ""} />
                       </div>
                     </TableCell>
                   </TableRow>
