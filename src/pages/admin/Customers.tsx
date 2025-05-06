@@ -41,7 +41,7 @@ import { toast } from "sonner";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { User } from "@/types/types";
 
-const USERS_PER_PAGE = 7;
+const USERS_PER_PAGE = 5;
 
 const Customers = () => {
   const { user } = useSelector((state: RootState) => state.userReducer);
@@ -194,28 +194,28 @@ const Customers = () => {
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {currentUsers.map((user) => (
+                {currentUsers.map((cust) => (
                   <TableRow key={user._id}>
                     <TableCell>
                       <Avatar>
-                        <AvatarImage src={user.photo} />
-                        <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
+                        <AvatarImage src={cust.photo} />
+                        <AvatarFallback>{cust.name.charAt(0)}</AvatarFallback>
                       </Avatar>
                     </TableCell>
-                    <TableCell className="font-medium">{user.name}</TableCell>
-                    <TableCell>{user.email}</TableCell>
-                    <TableCell className="capitalize">{user.gender}</TableCell>
+                    <TableCell className="font-medium">{cust.name}</TableCell>
+                    <TableCell>{cust.email}</TableCell>
+                    <TableCell className="capitalize">{cust.gender}</TableCell>
                     <TableCell>
                       <div className="flex space-x-2">
                         <Button 
                           variant="outline" 
                           size="sm" 
                           title="Send Email"
-                          onClick={() => handleEmailClick(user)}
+                          onClick={() => handleEmailClick(cust)}
                         >
                           <Mail className="h-4 w-4" />
                         </Button>
-                        <DeleteUserButton userId={selectedUser._id} adminId={user?._id || ""} />
+                        <DeleteUserButton userId={cust._id} adminId={user?._id || ""} />
                       </div>
                     </TableCell>
                   </TableRow>
