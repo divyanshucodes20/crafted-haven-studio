@@ -61,15 +61,9 @@ const WriteReview = () => {
       formData.append("userEmail", userEmail);
       formData.append("reviewDescription", reviewDescription);
       
-      // If user is logged in and hasn't chosen a new image, use existing photo
-      if (user?.photo && !userPicture) {
-        formData.append("userPicture", user.photo);
-      } else if (userPicture) {
-        formData.append("userPicture", userPicture);
-      }
-      
-      // Set uploaded status based on whether user is logged in
-      formData.append("uploaded", user ? "true" : "false");
+     if (userPicture) {
+        formData.append("photo", userPicture);
+      }      
       
       const response = await writeReview(formData).unwrap();
       
