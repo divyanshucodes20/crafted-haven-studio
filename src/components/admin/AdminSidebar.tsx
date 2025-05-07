@@ -94,7 +94,7 @@ const AdminSidebar = () => {
 
   return (
     <>
-      <div className="lg:hidden flex items-center p-4">
+      <div className="fixed top-0 left-0 z-[100] p-4 lg:hidden">
         <Button variant="ghost" size="icon" onClick={toggleSidebar}>
           <Menu />
         </Button>
