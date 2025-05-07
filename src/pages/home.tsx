@@ -53,7 +53,7 @@ const Home = () => {
 
   return (
     <main className="bg-cream min-h-screen overflow-x-hidden">
-      <style jsx global>{`
+      <style>{`
         @keyframes fadeInUp {
           from {
             opacity: 0;

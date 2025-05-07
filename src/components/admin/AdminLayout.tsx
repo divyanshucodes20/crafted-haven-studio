@@ -7,7 +7,7 @@ const AdminLayout = () => {
   return (
     <div className="flex min-h-screen bg-gray-50">
       <AdminSidebar />
-      <main className="flex-1 p-4 md:p-6 overflow-auto pt-16 lg:pt-6">
+      <main className="flex-1 p-4 md:p-6 overflow-auto pt-16 md:pt-6">
         <Outlet />
       </main>
     </div>

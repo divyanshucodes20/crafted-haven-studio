@@ -111,9 +111,9 @@ const UserReviews = () => {
         </TabsList>
         
         <TabsContent value="uploaded" className="mt-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {paginatedReviews.length === 0 ? (
-              <Card className="p-8 text-center col-span-3">
+              <Card className="p-8 text-center col-span-1 md:col-span-2 lg:col-span-3">
                 <p className="text-gray-500">No published reviews yet.</p>
               </Card>
             ) : (
@@ -131,9 +131,9 @@ const UserReviews = () => {
         </TabsContent>
         
         <TabsContent value="non-uploaded" className="mt-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {paginatedReviews.length === 0 ? (
-              <Card className="p-8 text-center col-span-3">
+              <Card className="p-8 text-center col-span-1 md:col-span-2 lg:col-span-3">
                 <p className="text-gray-500">No pending reviews yet.</p>
               </Card>
             ) : (
@@ -217,19 +217,19 @@ interface ReviewCardProps {
 const ReviewCard = ({ review, onDelete, onToggleVisibility, isUploaded }: ReviewCardProps) => {
   return (
     <Card className="overflow-hidden">
-      <CardHeader className="bg-gray-50">
-        <div className="flex items-start justify-between">
-          <div className="flex items-center space-x-4">
-            <Avatar className="h-10 w-10">
+      <CardHeader className="bg-gray-50 p-4">
+        <div className="flex flex-wrap items-start justify-between gap-2">
+          <div className="flex items-center space-x-3">
+            <Avatar className="h-10 w-10 flex-shrink-0">
               <AvatarImage src={review.userPicture} alt={review.userName} />
               <AvatarFallback>{review.userName.charAt(0)}</AvatarFallback>
             </Avatar>
-            <div>
-              <CardTitle className="text-base">{review.userName}</CardTitle>
-              <p className="text-sm text-gray-500">{review.userEmail}</p>
+            <div className="min-w-0">
+              <CardTitle className="text-base truncate">{review.userName}</CardTitle>
+              <p className="text-sm text-gray-500 truncate">{review.userEmail}</p>
             </div>
           </div>
-          <div className="flex space-x-1">
+          <div className="flex space-x-1 flex-shrink-0">
             <Button
               variant="ghost"
               size="sm"
@@ -260,7 +260,7 @@ const ReviewCard = ({ review, onDelete, onToggleVisibility, isUploaded }: Review
             />
           ))}
         </div>
-        <p className="text-gray-700">{review.reviewDescription}</p>
+        <p className="text-gray-700 line-clamp-3">{review.reviewDescription}</p>
       </CardContent>
     </Card>
   );

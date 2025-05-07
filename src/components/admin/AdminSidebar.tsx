@@ -94,8 +94,13 @@ const AdminSidebar = () => {
 
   return (
     <>
-      <div className="fixed top-0 left-0 z-[100] p-4 lg:hidden">
-        <Button variant="ghost" size="icon" onClick={toggleSidebar}>
+      <div className="fixed top-16 left-0 z-[100] p-4 lg:hidden">
+        <Button 
+          variant="ghost" 
+          size="icon" 
+          onClick={toggleSidebar}
+          className="bg-terracotta text-white hover:bg-terracotta/90"
+        >
           <Menu />
         </Button>
       </div>
@@ -114,7 +119,7 @@ const AdminSidebar = () => {
           <Button
             variant="ghost"
             size="icon"
-            className="lg:hidden"
+            className="lg:hidden text-terracotta hover:bg-terracotta/10"
             onClick={toggleSidebar}
           >
             <X className="h-5 w-5" />
