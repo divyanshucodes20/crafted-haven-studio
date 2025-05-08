@@ -27,7 +27,7 @@ import { useGetShippingCostQuery } from "@/redux/api/orderAPI"
 const Cart = () => {
   const dispatch = useDispatch()
   const navigate = useNavigate()
-  const { cartItems, subtotal, shippingCharges, discount, total, shippingInfo } = useSelector(
+  const { cartItems, subtotal, discount, total, shippingInfo } = useSelector(
     (state: RootState) => state.cartReducer,
   )
   const { user } = useSelector((state: RootState) => state.userReducer)

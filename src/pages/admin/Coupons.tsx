@@ -92,7 +92,7 @@ const Coupons = () => {
       const response = await newCoupon({
         id: user._id,
         body: {
-          code: values.code.toUpperCase(),
+          code: values.code,
           amount: values.amount,
         },
       }).unwrap();
@@ -112,7 +112,7 @@ const Coupons = () => {
       const response = await updateCoupon({
         id: selectedCoupon._id,
         body: {
-          code: values.code.toUpperCase(),
+          code: values.code,
           amount: values.amount
         },
         userId: user._id,

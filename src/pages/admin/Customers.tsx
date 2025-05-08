@@ -396,11 +396,11 @@ const DeleteUserButton = ({ userId, adminId }: { userId: string; adminId: string
 
   const handleDelete = async () => {
     try {
-      await deleteUser({ userId, adminUserId: adminId }).unwrap();
-      toast.success("User deleted successfully");
+      const res=await deleteUser({ userId, adminUserId: adminId }).unwrap();
+      toast.success(res.message||"User deleted successfully");
       setIsDialogOpen(false);
     } catch (error) {
-      toast.error("Failed to delete user");
+      toast.error(error.data.message||"Failed to delete user");
     }
   };
 

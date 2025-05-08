@@ -127,7 +127,7 @@ const Orders = () => {
       >
         <div className="flex justify-start">
           <TabsList className="grid grid-cols-3 w-full max-w-md">
-            <TabsTrigger value="all">All Orders</TabsTrigger>
+            <TabsTrigger value="all">Pending</TabsTrigger>
             <TabsTrigger value="pending">Payment Pending</TabsTrigger>
             <TabsTrigger value="completed">Delivered</TabsTrigger>
           </TabsList>

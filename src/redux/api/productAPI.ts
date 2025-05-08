@@ -1,11 +1,13 @@
 import { createApi, fetchBaseQuery } from "@reduxjs/toolkit/query/react";
 import {
+  AllCategoryProductsResponse,
   AllProductsResponse,
   CategoriesResponse,
   DeleteProductRequest,
   MessageResponse,
   NewProductRequest,
   ProductResponse,
+  SearchCategoryProductsRequest,
   SearchProductsRequest,
   SearchProductsResponse,
   UpdateProductRequest,
@@ -24,6 +26,10 @@ export const productAPI = createApi({
     }),
     allProducts: builder.query<AllProductsResponse, string>({
       query: (id) => `admin-products?id=${id}`,
+      providesTags: ["product"],
+    }),
+    allCategoryProducts: builder.query<AllCategoryProductsResponse, SearchCategoryProductsRequest>({
+      query: ({category}) => `all/category?category=${category}`,
       providesTags: ["product"],
     }),
     categories: builder.query<CategoriesResponse, string>({
@@ -89,4 +95,5 @@ export const {
   useProductDetailsQuery,
   useUpdateProductMutation,
   useDeleteProductMutation,
+  useAllCategoryProductsQuery,
 } = productAPI;

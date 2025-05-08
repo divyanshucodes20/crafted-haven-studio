@@ -41,6 +41,13 @@ export type AllProductsResponse = {
   success: boolean;
   products: Product[];
 };
+export type AllCategoryProductsResponse = {
+  success: boolean;
+  products: Product[];
+};
+
+
+
 export type AllReviewsResponse = {
   success: boolean;
   reviews: Review[];
@@ -66,6 +73,9 @@ export type SearchProductsRequest = {
   search: string;
   sort: string;
 };
+export type SearchCategoryProductsRequest = {
+  category: string;
+}
 export type ProductResponse = {
   success: boolean;
   product: Product;

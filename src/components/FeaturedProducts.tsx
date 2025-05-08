@@ -2,7 +2,7 @@
 import React, { useState, useEffect,useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
-import { useCategoriesQuery, useLatestProductsQuery, useSearchProductsQuery } from "@/redux/api/productAPI";
+import { useAllCategoryProductsQuery, useCategoriesQuery, useLatestProductsQuery, useSearchProductsQuery } from "@/redux/api/productAPI";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Heart, ShoppingBag, ArrowLeft, ArrowRight } from "lucide-react";
@@ -26,13 +26,9 @@ const FeaturedProducts = () => {
 
   const { data: categoryData, isLoading: loadingCategories } = useCategoriesQuery("");
   const { data: latestData, isLoading: loadingLatest } = useLatestProductsQuery("");
-  const { data: categoryFilteredData, isLoading: loadingFiltered } = useSearchProductsQuery(
+  const { data: categoryFilteredData, isLoading: loadingFiltered } = useAllCategoryProductsQuery(
     {
-      search: "",
-      page: 1,
       category: activeCategory !== "All" ? activeCategory : "",
-      price: 100, // max price
-      sort: "",
     },
     { skip: activeCategory === "All" }
   );

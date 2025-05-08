@@ -102,7 +102,7 @@ const Checkout = () => {
       const response = await newOrder({formData});
       
       if ('data' in response) {
-        toast.success("Order placed successfully! Payment verification is pending.");
+        toast.success(response.data.message||"Order placed successfully! Payment verification is pending.");
         dispatch(resetCart());
         navigate("/orders");
       } else {

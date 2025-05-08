@@ -67,10 +67,10 @@ const WriteReview = () => {
       
       const response = await writeReview(formData).unwrap();
       
-      toast.success("Thank you for your review!");
+      toast.success(response.message||"Thank you for your review!");
       navigate("/");
     } catch (error) {
-      toast.error("Failed to submit review. Please try again.");
+      toast.error(error.data.message||"Failed to submit review. Please try again.");
     }
   };
 
