@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
@@ -101,15 +100,16 @@ const ProductNew = () => {
         formData.append("photos", image);
       });
 
-      await newProduct({
+      const response = await newProduct({
         formData,
         id: user._id
       }).unwrap();
       
-      toast.success("Product created successfully");
+      // Use the backend message if available
+      toast.success(response.message || "Product created successfully");
       navigate("/admin/products");
-    } catch (error) {
-      toast.error("Failed to create product");
+    } catch (error: any) {
+      toast.error(error.data?.message || "Failed to create product");
     }
   };
 

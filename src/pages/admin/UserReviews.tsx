@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
@@ -51,28 +50,30 @@ const UserReviews = () => {
   
   const handleDelete = async () => {
     try {
-      await deleteReview({
+      const response = await deleteReview({
         userId: user?._id || "",
         reviewId: selectedReview._id
       }).unwrap();
       
       setIsDeleteDialogOpen(false);
-      toast.success("Review deleted successfully");
-    } catch (error) {
-      toast.error("Failed to delete review");
+      // Use the backend message if available
+      toast.success(response.message || "Review deleted successfully");
+    } catch (error: any) {
+      toast.error(error.data?.message || "Failed to delete review");
     }
   };
 
   const handleToggleVisibility = async (review: any) => {
     try {
-      await switchUploadedStatus({
+      const response = await switchUploadedStatus({
         userId: user?._id || "",
         reviewId: review._id
       }).unwrap();
       
-      toast.success(`Review ${review.uploaded ? "hidden" : "published"} successfully`);
-    } catch (error) {
-      toast.error("Failed to update review visibility");
+      // Use the backend message if available
+      toast.success(response.message || `Review ${review.uploaded ? "hidden" : "published"} successfully`);
+    } catch (error: any) {
+      toast.error(error.data?.message || "Failed to update review visibility");
     }
   };
 

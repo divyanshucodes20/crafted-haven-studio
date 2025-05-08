@@ -31,11 +31,12 @@ const DeleteProductDialog: React.FC<DeleteProductDialogProps> = ({
 
   const handleDeleteProduct = async () => {
     try {
-      await deleteProduct({ userId, productId }).unwrap();
-      toast.success("Product deleted successfully");
+      const response = await deleteProduct({ userId, productId }).unwrap();
+      // Use the backend message if available
+      toast.success(response.message || "Product deleted successfully");
       onClose();
-    } catch (error) {
-      toast.error("Failed to delete product");
+    } catch (error: any) {
+      toast.error(error.data?.message || "Failed to delete product");
     }
   };
 

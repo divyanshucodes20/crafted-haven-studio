@@ -2,6 +2,7 @@
 import React from "react";
 import { Outlet } from "react-router-dom";
 import AdminSidebar from "./AdminSidebar";
+import { Toaster } from "sonner";
 
 const AdminLayout = () => {
   return (
@@ -10,6 +11,7 @@ const AdminLayout = () => {
       <main className="flex-1 p-4 md:p-6 overflow-auto pt-16 md:pt-6">
         <Outlet />
       </main>
+      <Toaster position="top-right" />
     </div>
   );
 };

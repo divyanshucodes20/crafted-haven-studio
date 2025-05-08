@@ -105,15 +105,16 @@ const ProductEdit = () => {
         formData.append("photos", image);
       });
 
-      await updateProduct({
+      const response = await updateProduct({
         userId: user._id,
         productId: id,
         formData
       }).unwrap();
       
-      toast.success("Product updated successfully");
-    } catch (error) {
-      toast.error("Failed to update product");
+      // Use the backend message if available
+      toast.success(response.message || "Product updated successfully");
+    } catch (error: any) {
+      toast.error(error.data?.message || "Failed to update product");
     }
   };
 

@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
@@ -90,7 +89,7 @@ const Coupons = () => {
   
   const onAddSubmit = async (values: z.infer<typeof formSchema>) => {
     try {
-      await newCoupon({
+      const response = await newCoupon({
         id: user._id,
         body: {
           code: values.code.toUpperCase(),
@@ -101,15 +100,16 @@ const Coupons = () => {
       setIsAddDialogOpen(false);
       form.reset();
       
-      toast.success("Coupon added successfully");
-    } catch (error) {
-      toast.error("Failed to add coupon");
+      // Use the backend message if available
+      toast.success(response.message || "Coupon added successfully");
+    } catch (error: any) {
+      toast.error(error.data?.message || "Failed to add coupon");
     }
   };
   
   const onEditSubmit = async (values: z.infer<typeof formSchema>) => {
     try {
-      await updateCoupon({
+      const response = await updateCoupon({
         id: selectedCoupon._id,
         body: {
           code: values.code.toUpperCase(),
@@ -120,23 +120,25 @@ const Coupons = () => {
       
       setIsEditDialogOpen(false);
       
-      toast.success("Coupon updated successfully");
-    } catch (error) {
-      toast.error("Failed to update coupon");
+      // Use the backend message if available
+      toast.success(response.message || "Coupon updated successfully");
+    } catch (error: any) {
+      toast.error(error.data?.message || "Failed to update coupon");
     }
   };
   
   const handleDelete = async () => {
     try {
-      await deleteCoupon({
+      const response = await deleteCoupon({
         couponId: selectedCoupon._id,
         id: user._id,
       }).unwrap();
       setIsDeleteDialogOpen(false);
       
-      toast.success("Coupon deleted successfully");
-    } catch (error) {
-      toast.error("Failed to delete coupon");
+      // Use the backend message if available
+      toast.success(response.message || "Coupon deleted successfully");
+    } catch (error: any) {
+      toast.error(error.data?.message || "Failed to delete coupon");
     }
   };
   
