@@ -128,7 +128,10 @@ const Coupons = () => {
   
   const handleDelete = async () => {
     try {
-      await deleteCoupon(selectedCoupon._id).unwrap();
+      await deleteCoupon({
+        couponId: selectedCoupon._id,
+        id: user._id,
+      }).unwrap();
       setIsDeleteDialogOpen(false);
       
       toast.success("Coupon deleted successfully");
