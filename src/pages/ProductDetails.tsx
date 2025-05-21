@@ -182,24 +182,6 @@ const ProductDetails = () => {
               {product.categories.join(", ")}
             </p>
 
-            <div className="flex items-center mt-2">
-              <div className="flex items-center text-amber-400">
-                {Array.from({ length: 5 }).map((_, index) => (
-                  <Star
-                    key={index}
-                    size={16}
-                    fill={index < product.ratings ? "currentColor" : "none"}
-                    className={
-                      index < product.ratings ? "text-amber-400" : "text-gray-300"
-                    }
-                  />
-                ))}
-                <span className="ml-2 text-sm text-navy/70">
-                  ({product.numOfReviews} reviews)
-                </span>
-              </div>
-            </div>
-
             <p className="text-2xl font-serif font-semibold text-terracotta mt-4">
             ₹{product.price}
             </p>
@@ -240,9 +222,6 @@ const ProductDetails = () => {
             >
               <ShoppingBag size={16} />
               {isInCart ? "Update Cart" : "Add to Cart"}
-            </Button>
-            <Button variant="outline" className="border-terracotta text-terracotta">
-              <Heart size={16} />
             </Button>
           </div>
 
