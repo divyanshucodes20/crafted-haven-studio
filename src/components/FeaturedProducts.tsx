@@ -134,7 +134,7 @@ const FeaturedProducts = () => {
                             <div className="flex justify-between items-start">
                               <div>
                                 <h3 className="font-serif font-medium text-lg mb-1">{product.name}</h3>
-                                <p className="text-sm text-navy/60">{product.categories}</p>
+                                <p className="text-sm text-navy/60">{product.categories.join(", ")}</p>
                               </div>
                               <span className="font-serif font-semibold text-terracotta">₹{product.price}</span>
                             </div>
