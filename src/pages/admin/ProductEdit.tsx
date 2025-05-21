@@ -1,8 +1,9 @@
+
 import React, { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
-import { useProductDetailsQuery, useUpdateProductMutation } from "@/redux/api/productAPI";
+import { useProductDetailsQuery, useUpdateProductMutation, useCategoriesQuery } from "@/redux/api/productAPI";
 import { 
   Card, 
   CardContent, 
@@ -12,7 +13,7 @@ import {
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Loader, Weight, X } from "lucide-react";
+import { Loader, X, Check } from "lucide-react";
 import { toast } from "sonner";
 import { 
   Form,
@@ -22,6 +23,8 @@ import {
   FormLabel,
   FormMessage
 } from "@/components/ui/form";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Badge } from "@/components/ui/badge";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
@@ -32,8 +35,9 @@ const productSchema = z.object({
   name: z.string().min(3, "Product name must be at least 3 characters"),
   description: z.string().min(10, "Description must be at least 10 characters"),
   price: z.coerce.number().min(0.01, "Price must be greater than 0"),
-  category: z.string().min(1, "Category is required"),
   weightInKg: z.coerce.number().min(0.01, "Weight must be greater than 0"),
+  isCustomized: z.boolean().default(false),
+  categories: z.array(z.string()).min(1, "Select at least one category"),
 });
 
 type ProductFormValues = z.infer<typeof productSchema>;
@@ -44,29 +48,33 @@ const ProductEdit = () => {
   const { user } = useSelector((state: RootState) => state.userReducer);
   
   const { data: productData, isLoading: isProductLoading } = useProductDetailsQuery(id || "");
+  const { data: categoriesData, isLoading: isLoadingCategories } = useCategoriesQuery("");
   const [updateProduct, { isLoading: isUpdating }] = useUpdateProductMutation();
   
   const [selectedImages, setSelectedImages] = useState<File[]>([]);
   const [previewImages, setPreviewImages] = useState<string[]>([]);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
+  const [newCategory, setNewCategory] = useState<string>("");
   
   // Initialize form with react-hook-form
   const form = useForm<ProductFormValues>({
     resolver: zodResolver(productSchema),
     defaultValues: {
-      name: productData?.product.name || "",
-      description: productData?.product.description || "",
-      price: productData?.product.price || 0,
-      category: productData?.product.category || "",
-      weightInKg: productData?.product.weight || 0,
+      name: "",
+      description: "",
+      price: 0,
+      weightInKg: 0,
+      isCustomized: false,
+      categories: [],
     },
-    values: {
-      name: productData?.product.name || "",
-      description: productData?.product.description || "",
-      price: productData?.product.price || 0,
-      category: productData?.product.category || "",
-      weightInKg: productData?.product.weight || 0,
-    }
+    values: productData ? {
+      name: productData.product.name || "",
+      description: productData.product.description || "",
+      price: productData.product.price || 0,
+      weightInKg: productData.product.weight || 0,
+      isCustomized: productData.product.isCustomized || false,
+      categories: productData.product.categories || [],
+    } : undefined
   });
 
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
@@ -87,6 +95,28 @@ const ProductEdit = () => {
     setPreviewImages(previewImages.filter((_, i) => i !== index));
   };
 
+  const handleAddNewCategory = () => {
+    if (newCategory.trim() && !form.getValues("categories").includes(newCategory.trim())) {
+      const updatedCategories = [...form.getValues("categories"), newCategory.trim()];
+      form.setValue("categories", updatedCategories);
+      setNewCategory("");
+    }
+  };
+
+  const handleRemoveCategory = (category: string) => {
+    const updatedCategories = form.getValues("categories").filter(c => c !== category);
+    form.setValue("categories", updatedCategories);
+  };
+
+  const toggleCategory = (category: string) => {
+    const currentCategories = form.getValues("categories");
+    if (currentCategories.includes(category)) {
+      handleRemoveCategory(category);
+    } else {
+      form.setValue("categories", [...currentCategories, category]);
+    }
+  };
+
   const onSubmit = async (values: ProductFormValues) => {
     if (!user?._id || !id) {
       toast.error("User information or product ID missing");
@@ -98,8 +128,13 @@ const ProductEdit = () => {
       formData.append("name", values.name);
       formData.append("description", values.description);
       formData.append("price", values.price.toString());
-      formData.append("category", values.category);
       formData.append("weight", values.weightInKg.toString());
+      formData.append("isCustomized", values.isCustomized.toString());
+      
+      // Append each category separately
+      values.categories.forEach(category => {
+        formData.append("categories", category);
+      });
       
       selectedImages.forEach(image => {
         formData.append("photos", image);
@@ -171,7 +206,14 @@ const ProductEdit = () => {
             <div>
               <h3 className="font-medium">{product.name}</h3>
               <p className="text-2xl font-bold mt-1">₹{product.price}</p>
-              <p className="text-sm text-gray-500 mt-1 capitalize">{product.category}</p>
+              <div className="mt-1 flex flex-wrap gap-1">
+                {product.categories?.map((category) => (
+                  <Badge key={category} className="capitalize">{category}</Badge>
+                ))}
+              </div>
+              {product.isCustomized && (
+                <Badge className="mt-2 bg-terracotta">Customizable</Badge>
+              )}
             </div>
           </CardContent>
         </Card>
@@ -243,20 +285,104 @@ const ProductEdit = () => {
                       </FormItem>
                     )}
                   />
-                  <FormField
-                    control={form.control}
-                    name="category"
-                    render={({ field }) => (
-                      <FormItem>
-                        <FormLabel>Category</FormLabel>
-                        <FormControl>
-                          <Input {...field} placeholder="Enter category" />
-                        </FormControl>
-                        <FormMessage />
-                      </FormItem>
-                    )}
-                  />
                 </div>
+
+                <FormField
+                  control={form.control}
+                  name="isCustomized"
+                  render={({ field }) => (
+                    <FormItem className="flex flex-row items-start space-x-3 space-y-0 rounded-md border p-4">
+                      <FormControl>
+                        <Checkbox
+                          checked={field.value}
+                          onCheckedChange={field.onChange}
+                        />
+                      </FormControl>
+                      <div className="space-y-1 leading-none">
+                        <FormLabel>Customizable Product</FormLabel>
+                        <p className="text-sm text-muted-foreground">
+                          Enable if customers can request customization for this product
+                        </p>
+                      </div>
+                    </FormItem>
+                  )}
+                />
+                
+                <FormField
+                  control={form.control}
+                  name="categories"
+                  render={() => (
+                    <FormItem>
+                      <FormLabel>Categories</FormLabel>
+                      <FormControl>
+                        <div className="space-y-4">
+                          {/* Add new category */}
+                          <div className="flex gap-2">
+                            <Input 
+                              value={newCategory}
+                              onChange={(e) => setNewCategory(e.target.value)}
+                              placeholder="Enter new category"
+                              className="flex-1"
+                            />
+                            <Button 
+                              type="button" 
+                              variant="outline" 
+                              onClick={handleAddNewCategory}
+                              disabled={!newCategory.trim()}
+                            >
+                              <Check className="h-4 w-4" />
+                            </Button>
+                          </div>
+                          
+                          {/* Selected categories */}
+                          <div className="flex flex-wrap gap-2">
+                            {form.watch("categories").map((category) => (
+                              <Badge 
+                                key={category} 
+                                className="pl-2 pr-1 py-1 flex items-center capitalize"
+                              >
+                                {category}
+                                <button 
+                                  type="button" 
+                                  className="ml-1 hover:bg-black/20 rounded-full p-1"
+                                  onClick={() => handleRemoveCategory(category)}
+                                >
+                                  <X className="h-3 w-3" />
+                                </button>
+                              </Badge>
+                            ))}
+                          </div>
+                          
+                          {/* Available categories */}
+                          {isLoadingCategories ? (
+                            <div className="flex justify-center">
+                              <Loader className="h-4 w-4 animate-spin" />
+                            </div>
+                          ) : (
+                            categoriesData?.categories && categoriesData.categories.length > 0 && (
+                              <div>
+                                <p className="text-sm text-muted-foreground mb-2">Available categories:</p>
+                                <div className="flex flex-wrap gap-2">
+                                  {categoriesData.categories.map((category) => (
+                                    <Badge 
+                                      key={category} 
+                                      variant={form.watch("categories").includes(category) ? "default" : "outline"}
+                                      className="cursor-pointer capitalize"
+                                      onClick={() => toggleCategory(category)}
+                                    >
+                                      {category}
+                                    </Badge>
+                                  ))}
+                                </div>
+                              </div>
+                            )
+                          )}
+                        </div>
+                      </FormControl>
+                      <FormMessage />
+                    </FormItem>
+                  )}
+                />
                 
                 <div>
                   <FormLabel>Product Images</FormLabel>

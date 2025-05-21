@@ -119,12 +119,28 @@ const OrderEdit = () => {
                   />
                 </div>
                 <div className="flex-1">
-                  <p className="font-medium">{item.name}</p>
+                  <div className="flex items-center gap-2">
+                    <p className="font-medium">{item.name}</p>
+                    {'isCustomized' in item && item.isCustomized && (
+                      <Badge className="bg-terracotta">Customized</Badge>
+                    )}
+                  </div>
+                  
                   <div className="text-sm text-gray-500 mt-1">
                     <p>Price: ₹{item.price}</p>
                     <p>Quantity: {item.quantity}</p>
                     <p className="font-medium mt-1">Subtotal: ₹{(item.price * item.quantity).toFixed(2)}</p>
                   </div>
+                  
+                  {/* Customization details */}
+                  {'customizedUserName' in item && item.customizedUserName && (
+                    <div className="mt-2 bg-gray-50 p-2 rounded text-sm">
+                      <p><span className="font-medium">Custom Name:</span> {item.customizedUserName}</p>
+                      {item.customizedUserDescription && (
+                        <p><span className="font-medium">Instructions:</span> {item.customizedUserDescription}</p>
+                      )}
+                    </div>
+                  )}
                 </div>
               </div>
             ))}

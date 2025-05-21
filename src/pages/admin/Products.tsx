@@ -20,6 +20,7 @@ import {
   PaginationPrevious 
 } from "@/components/ui/pagination";
 import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Link } from "react-router-dom";
 import { Loader, Pencil, Trash } from "lucide-react";
@@ -94,8 +95,8 @@ const Products = () => {
                   <TableHead className="w-16">Image</TableHead>
                   <TableHead>Name</TableHead>
                   <TableHead>Price</TableHead>
-                  <TableHead>Category</TableHead>
-                  <TableHead>Stock</TableHead>
+                  <TableHead>Categories</TableHead>
+                  <TableHead>Type</TableHead>
                   <TableHead className="w-24">Actions</TableHead>
                 </TableRow>
               </TableHeader>
@@ -111,8 +112,19 @@ const Products = () => {
                     </TableCell>
                     <TableCell className="font-medium">{product.name}</TableCell>
                     <TableCell>₹{product.price}</TableCell>
-                    <TableCell className="capitalize">{product.category}</TableCell>
-                    <TableCell>{product.numOfReviews}</TableCell>
+                    <TableCell>
+                      <div className="flex flex-wrap gap-1">
+                        {product.categories?.map((category, idx) => (
+                          <Badge key={idx} variant="outline" className="capitalize">{category}</Badge>
+                        ))}
+                      </div>
+                    </TableCell>
+                    <TableCell>
+                      {product.isCustomized ? 
+                        <Badge className="bg-terracotta">Customizable</Badge> : 
+                        <Badge variant="outline">Standard</Badge>
+                      }
+                    </TableCell>
                     <TableCell>
                       <div className="flex space-x-2">
                         <Link to={`/admin/products/${product._id}`}>

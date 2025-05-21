@@ -46,8 +46,6 @@ export type AllCategoryProductsResponse = {
   products: Product[];
 };
 
-
-
 export type AllReviewsResponse = {
   success: boolean;
   reviews: Review[];
@@ -138,7 +136,7 @@ export type DeleteProductRequest = {
 };
 
 export type NewOrderRequest = {
-formData: FormData;
+  formData: FormData;
 };
 
 export type UpdateOrderRequest = {
@@ -249,3 +247,7 @@ export interface ShippingCostRequest {
 shippingInfo:CostShippingInfo;
 }
 
+export interface OrderItemWithCustomization extends CartItem {
+  customizedUserName?: string;
+  customizedUserDescription?: string;
+}

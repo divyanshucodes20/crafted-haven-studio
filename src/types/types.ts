@@ -1,4 +1,3 @@
-
 export type User = {
   name: string;
   email: string;
@@ -12,11 +11,12 @@ export type User = {
 export type Product = {
   name: string;
   price: number;
-  category: string;
+  categories: string[];
   ratings: number;
   weight: number;
   numOfReviews: number;
   description: string;
+  isCustomized: boolean;
   photos: {
     url: string;
     public_id: string;
@@ -51,6 +51,9 @@ export type CartItem = {
   price: number;
   quantity: number;
   weight: number;
+  isCustomized?: boolean;
+  customizedUserName?: string;
+  customizedUserDescription?: string;
 };
 export type OrderItem = Omit<CartItem, '_id'>;
 

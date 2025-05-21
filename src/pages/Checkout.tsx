@@ -1,9 +1,10 @@
+
 import React, { useState, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useFileHandler } from "6pp";
 import { useNavigate } from "react-router-dom";
 import { RootState } from "@/redux/store";
-import { resetCart} from "@/redux/reducer/cartReducer";
+import { resetCart } from "@/redux/reducer/cartReducer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -15,7 +16,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CreditCard, Upload, AlertCircle } from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { FetchBaseQueryError } from "@reduxjs/toolkit/query";
-import { MessageResponse } from "@/types/api-types";
+import { MessageResponse, OrderItemWithCustomization } from "@/types/api-types";
 
 const AdminPaymentDetails = () => {
   return (
@@ -50,6 +51,7 @@ const Checkout = () => {
   const dispatch = useDispatch();
   const [activeTab, setActiveTab] = useState<string>("payment");
   const [paymentRefId, setPaymentRefId] = useState<string>("");
+  const [customizedItems, setCustomizedItems] = useState<Record<string, { name?: string; description?: string }>>({});
   
   const { cartItems, subtotal, shippingCharges, discount, total, shippingInfo } = useSelector(
     (state: RootState) => state.cartReducer
@@ -68,14 +70,48 @@ const Checkout = () => {
     return null;
   }
   
-  const photos=useFileHandler("single",50,1);
+  const photos = useFileHandler("single", 50, 1);
   
   useEffect(() => {
     if (!shippingInfo.address || !shippingInfo.pinCode || !shippingCharges) {
       toast.error("Please complete cart checkout process first");
       navigate("/cart");
     }
-  }, [shippingInfo, shippingCharges, navigate]);
+    
+    // Initialize customized items state based on cart items
+    const initialCustomizedItems: Record<string, { name?: string; description?: string }> = {};
+    cartItems.forEach(item => {
+      if (item.isCustomized) {
+        initialCustomizedItems[item.productId] = { name: "", description: "" };
+      }
+    });
+    setCustomizedItems(initialCustomizedItems);
+  }, [shippingInfo, shippingCharges, navigate, cartItems]);
+
+  const handleCustomizedItemChange = (productId: string, field: 'name' | 'description', value: string) => {
+    setCustomizedItems(prev => ({
+      ...prev,
+      [productId]: {
+        ...prev[productId],
+        [field]: value
+      }
+    }));
+  };
+
+  const hasCustomizedItems = cartItems.some(item => item.isCustomized);
+
+  const validateCustomizedItems = () => {
+    const missingNames = Object.entries(customizedItems).filter(
+      ([productId, data]) => data.name === "" && cartItems.find(item => item.productId === productId)?.isCustomized
+    );
+    
+    if (missingNames.length > 0) {
+      toast.error("Please provide names for all customized items");
+      return false;
+    }
+    
+    return true;
+  };
 
   const handleConfirmOrder = async () => {
     if (!paymentRefId) {
@@ -86,11 +122,29 @@ const Checkout = () => {
       toast.error("Please add payment screenshot");
       return;
     }
+    
+    // Validate customized items if there are any
+    if (hasCustomizedItems && !validateCustomizedItems()) {
+      return;
+    }
+    
     try {
+      // Create enhanced order items with customization data
+      const enhancedOrderItems: OrderItemWithCustomization[] = cartItems.map(item => {
+        if (item.isCustomized && customizedItems[item.productId]) {
+          return {
+            ...item,
+            customizedUserName: customizedItems[item.productId].name,
+            customizedUserDescription: customizedItems[item.productId].description || undefined
+          };
+        }
+        return item;
+      });
+
       const formData = new FormData();
       formData.append("paymentRefId", paymentRefId);
       formData.append("shippingInfo", JSON.stringify(shippingInfo));
-      formData.append("orderItems", JSON.stringify(cartItems));
+      formData.append("orderItems", JSON.stringify(enhancedOrderItems));
       formData.append("subtotal", String(subtotal));
       formData.append("shippingCharges", String(shippingCharges));
       formData.append("discount", String(discount));
@@ -192,6 +246,61 @@ const Checkout = () => {
                         />
                       </div>
                     </div>
+
+                    {/* Customization fields for customizable items */}
+                    {hasCustomizedItems && (
+                      <div className="mt-8">
+                        <h3 className="font-medium mb-4">Customization Details</h3>
+                        <div className="space-y-6">
+                          {cartItems.filter(item => item.isCustomized).map((item) => (
+                            <div key={item.productId} className="border p-4 rounded-md">
+                              <div className="flex gap-4 items-center mb-4">
+                                <div className="w-16 h-16 rounded overflow-hidden">
+                                  <img 
+                                    src={item.photo} 
+                                    alt={item.name} 
+                                    className="w-full h-full object-cover" 
+                                  />
+                                </div>
+                                <div>
+                                  <h4 className="font-medium">{item.name}</h4>
+                                  <p className="text-sm text-gray-500">Qty: {item.quantity}</p>
+                                </div>
+                              </div>
+                              
+                              <div className="space-y-3">
+                                <div>
+                                  <Label htmlFor={`custom-name-${item.productId}`} className="text-sm">
+                                    Custom Name/Text <span className="text-red-500">*</span>
+                                  </Label>
+                                  <Input 
+                                    id={`custom-name-${item.productId}`} 
+                                    placeholder="Enter name to be printed/engraved"
+                                    value={customizedItems[item.productId]?.name || ''}
+                                    onChange={(e) => handleCustomizedItemChange(item.productId, 'name', e.target.value)}
+                                    className="mt-1"
+                                    required
+                                  />
+                                </div>
+                                
+                                <div>
+                                  <Label htmlFor={`custom-desc-${item.productId}`} className="text-sm">
+                                    Customization Instructions (Optional)
+                                  </Label>
+                                  <textarea 
+                                    id={`custom-desc-${item.productId}`}
+                                    placeholder="Additional customization details (optional)"
+                                    value={customizedItems[item.productId]?.description || ''}
+                                    onChange={(e) => handleCustomizedItemChange(item.productId, 'description', e.target.value)}
+                                    className="flex min-h-20 w-full rounded-md border border-input bg-background px-3 py-2 text-sm mt-1"
+                                  />
+                                </div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </div>
+                    )}
                   </div>
                 </CardContent>
                 <CardFooter className="flex flex-col sm:flex-row gap-2">
@@ -224,7 +333,10 @@ const Checkout = () => {
               <div className="space-y-2 mb-4">
                 {cartItems.map((item) => (
                   <div key={item.productId} className="flex justify-between text-sm">
-                    <span>{item.name} × {item.quantity}</span>
+                    <div>
+                      <span>{item.name} × {item.quantity}</span>
+                      {item.isCustomized && <Badge className="ml-1 text-xs bg-terracotta">Customized</Badge>}
+                    </div>
                     <span>₹{(item.price * item.quantity).toFixed(2)}</span>
                   </div>
                 ))}
