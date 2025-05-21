@@ -20,6 +20,7 @@ import { Slider } from "@/components/ui/slider";
 import { Heart, Search, ShoppingBag } from "lucide-react";
 import { addToCart, calculatePrice } from "@/redux/reducer/cartReducer";
 import { toast } from "sonner";
+import { Product } from "@/types/types";
 
 const Shop = () => {
   const navigate = useNavigate();
@@ -42,7 +43,7 @@ const Shop = () => {
   const products = data?.products || [];
   const totalPages = data?.totalPage || 1;
 
-  const addToCartHandler = (product) => {
+  const addToCartHandler = (product:Product) => {
     dispatch(
       addToCart({
         productId: product._id,
@@ -51,6 +52,7 @@ const Shop = () => {
         quantity: 1,
         photo: product.photos[0]?.url || "/placeholder.jpg",
         weight: product.weight,
+        isCustomized:product.isCustomized,
       })
     );
     dispatch(calculatePrice());
@@ -191,7 +193,7 @@ const Shop = () => {
                       <div className="flex justify-between items-start">
                         <div>
                           <h3 className="font-serif font-medium text-lg mb-1">{product.name}</h3>
-                          <p className="text-sm text-navy/60">{product.category}</p>
+                          <p className="text-sm text-navy/60">{product.categories.join(", ")}</p>
                         </div>
                         <span className="font-serif font-semibold text-terracotta">₹{product.price}</span>
                       </div>

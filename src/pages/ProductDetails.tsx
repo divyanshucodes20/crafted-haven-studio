@@ -90,6 +90,7 @@ const ProductDetails = () => {
         quantity,
         photo: product.photos[0].url,
         weight: product.weight,
+        isCustomized: product.isCustomized,
       })
     );
     dispatch(calculatePrice());
@@ -178,7 +179,7 @@ const ProductDetails = () => {
               {product.name}
             </h1>
             <p className="text-sm text-navy/60 uppercase tracking-wider">
-              {product.category}
+              {product.categories.join(", ")}
             </p>
 
             <div className="flex items-center mt-2">

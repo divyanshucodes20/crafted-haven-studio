@@ -16,6 +16,7 @@ import {
   CarouselPrevious, 
   CarouselNext 
 } from "@/components/ui/carousel";
+import { Product } from "@/types/types";
 
 const FeaturedProducts = () => {
   const [activeCategory, setActiveCategory] = useState("All");
@@ -63,7 +64,7 @@ const FeaturedProducts = () => {
     }
   }, [isMobile, products.length]);
 
-  const addToCartHandler = (product) => {
+  const addToCartHandler = (product:Product) => {
     dispatch(
       addToCart({
         productId: product._id,
@@ -72,6 +73,7 @@ const FeaturedProducts = () => {
         quantity: 1,
         photo: product.photos[0]?.url || "/placeholder.jpg",
         weight: product.weight,
+        isCustomized: product.isCustomized,
       })
     );
     dispatch(calculatePrice());
@@ -132,7 +134,7 @@ const FeaturedProducts = () => {
                             <div className="flex justify-between items-start">
                               <div>
                                 <h3 className="font-serif font-medium text-lg mb-1">{product.name}</h3>
-                                <p className="text-sm text-navy/60">{product.category}</p>
+                                <p className="text-sm text-navy/60">{product.categories}</p>
                               </div>
                               <span className="font-serif font-semibold text-terracotta">₹{product.price}</span>
                             </div>
@@ -178,7 +180,7 @@ const FeaturedProducts = () => {
                       <div className="flex justify-between items-start">
                         <div>
                           <h3 className="font-serif font-medium text-lg mb-1">{product.name}</h3>
-                          <p className="text-sm text-navy/60">{product.category}</p>
+                          <p className="text-sm text-navy/60">{product.categories.join(", ")}</p>
                         </div>
                         <span className="font-serif font-semibold text-terracotta">₹{product.price}</span>
                       </div>

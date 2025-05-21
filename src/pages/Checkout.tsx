@@ -13,10 +13,11 @@ import { Separator } from "@/components/ui/separator";
 import { useNewOrderMutation } from "@/redux/api/orderAPI";
 import { toast } from "sonner";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { CreditCard, Upload, AlertCircle } from "lucide-react";
+import { CreditCard, Upload, AlertCircle} from "lucide-react";
 import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { FetchBaseQueryError } from "@reduxjs/toolkit/query";
 import { MessageResponse, OrderItemWithCustomization } from "@/types/api-types";
+import { Badge } from "@/components/ui/badge";
 
 const AdminPaymentDetails = () => {
   return (
