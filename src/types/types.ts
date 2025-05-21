@@ -12,9 +12,7 @@ export type Product = {
   name: string;
   price: number;
   categories: string[];
-  ratings: number;
   weight: number;
-  numOfReviews: number;
   description: string;
   isCustomized: boolean;
   photos: {
