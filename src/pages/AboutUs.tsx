@@ -169,7 +169,7 @@ const AboutUs = () => {
               her artistic vision and commitment to authentic craftsmanship to every WhySo_Crafty creation.
             </p>
           </div>
-          <div className="text-center animate-on-scroll opacity-0">
+          {/* <div className="text-center animate-on-scroll opacity-0">
             <div className="relative inline-block mb-6">
               <div className="absolute inset-0 rotate-6 bg-coral/10 rounded-full"></div>
               <img 
@@ -184,7 +184,7 @@ const AboutUs = () => {
               Divyanshu combines technical expertise with a deep appreciation for artisanal craftsmanship, 
               ensuring our digital presence reflects the same quality and attention to detail as our products.
             </p>
-          </div>
+          </div> */}
         </div>
       </section>
 
