@@ -107,8 +107,8 @@ export default {
         'slide-up': 'slide-up 0.5s ease-out'
       },
       fontFamily: {
-        'serif': ['Playfair Display', 'serif'],
-        'sans': ['DM Sans', 'sans-serif'],
+        'serif': ['Cormorant Garamond', 'serif'],
+        'sans': ['Jost', 'sans-serif'],
       },
       backgroundImage: {
         'texture': "url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNSIgaGVpZ2h0PSIxNSI+CjxyZWN0IHdpZHRoPSIxNSIgaGVpZ2h0PSIxNSIgZmlsbD0iI2ZmZmZmZiI+PC9yZWN0Pgo8Y2lyY2xlIGN4PSIzIiBjeT0iNC4zIiByPSIxLjgiIGZpbGw9IiNGN0VERTIiPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSIzIiBjeT0iMTIuMyIgcj0iMS44IiBmaWxsPSIjRjdFREUyIj48L2NpcmNsZT4KPGNpcmNsZSBjeD0iMTIiIGN5PSI2LjMiIHI9IjEuOCIgZmlsbD0iI0Y3RURFMiI+PC9jaXJjbGU+Cjwvc3ZnPg==')",
