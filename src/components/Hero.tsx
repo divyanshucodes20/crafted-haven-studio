@@ -40,12 +40,12 @@ const Hero = () => {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 pt-4 md:justify-center items-center lg:justify-start hero-animate fade-in-up">
               <a href="/products">
-              <Button className="bg-terracotta hover:bg-terracotta/90 text-white text-lg px-8 py-6 btn-hover shadow-md">
+              <Button className="bg-terracotta hover:bg-terracotta/90 text-white text-lg px-8 py-6 btn-hover shadow-md rounded-full uppercase tracking-wider text-sm">
                 Shop Collection
               </Button>
               </a>
               <a href="/about">
-              <Button variant="outline" className="border-sage text-navy hover:bg-sage/10 text-lg px-8 py-6 btn-hover">
+              <Button variant="outline" className="border-terracotta text-terracotta hover:bg-terracotta hover:text-white text-lg px-8 py-6 btn-hover rounded-full uppercase tracking-wider text-sm">
                 Our Story <ArrowRight size={16} className="ml-2" />
               </Button>
               </a>
