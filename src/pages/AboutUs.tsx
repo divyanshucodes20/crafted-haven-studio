@@ -55,27 +55,23 @@ const AboutUs = () => {
           <div className="lg:w-1/2 animate-on-scroll opacity-0">
             <h2 className="text-3xl md:text-4xl font-serif font-bold text-terracotta mb-6">Our Journey</h2>
             <p className="text-lg mb-6 text-navy/80">
-              Flora began as a small workshop in 2018, born from Astha Patel's lifelong passion 
-              for creating beautiful, handcrafted items. What started as a personal creative outlet 
-              quickly blossomed into something more meaningful as friends and family began 
-              requesting custom pieces.
+              Flora began in 2018 as a small studio full of fabric swatches and pressed flowers.
+              Astha started stitching kurtis for friends — botanical prints, easy silhouettes, the kind of clothes
+              you actually reach for on a Sunday morning.
             </p>
             <p className="text-lg mb-6 text-navy/80">
-              Today, we've evolved into a thriving artisanal studio that connects traditional 
-              craftsmanship with contemporary aesthetics. Each item in our collection is thoughtfully 
-              designed and meticulously crafted to bring warmth, character, and artistic expression 
-              to your space.
+              Today Flora is a tiny team of tailors and one very opinionated designer, working in small batches out
+              of a studio filled with light and plants. Everything is cut, stitched and finished by hand.
             </p>
             <p className="text-lg mb-8 text-navy/80">
-              Our commitment to quality materials, sustainable practices, and exceptional 
-              craftsmanship ensures that every piece not only looks beautiful but stands the 
-              test of time as a treasured possession.
+              We choose cotton, linen and mulmul because they breathe. We keep runs small because they should.
+              We add new pieces slowly, so your wardrobe can grow the same way — one considered piece at a time.
             </p>
             <div className="flex flex-wrap gap-4 mt-8">
               {[
-                { icon: <Star className="text-terracotta" />, title: "300+ Unique Designs", text: "Created with care and attention" },
-                { icon: <Heart className="text-terracotta" />, title: "10,000+ Happy Customers", text: "Across the globe" },
-                { icon: <Award className="text-terracotta" />, title: "Award-Winning", text: "Recognized excellence in craftsmanship" }
+                { icon: <Star className="text-terracotta" />, title: "120+ Signature Pieces", text: "Designed in-house, in small runs" },
+                { icon: <Heart className="text-terracotta" />, title: "8,000+ Happy Wardrobes", text: "Across India and beyond" },
+                { icon: <Award className="text-terracotta" />, title: "Natural Fabrics Only", text: "Cotton, linen, mulmul — always" }
               ].map((item, index) => (
                 <div key={index} className="bg-white p-4 rounded-lg shadow-sm flex items-center gap-3 w-full md:w-auto md:flex-grow animate-on-scroll opacity-0">
                   <div className="h-10 w-10 rounded-full bg-cream/50 flex items-center justify-center">
@@ -94,9 +90,9 @@ const AboutUs = () => {
               <div className="absolute inset-0 -rotate-3 bg-terracotta/10 rounded-lg"></div>
               <div className="absolute inset-0 rotate-3 bg-coral/10 rounded-lg"></div>
               <img 
-                src="https://images.unsplash.com/photo-1602409339188-95d178a611a3?auto=format&fit=crop&q=80&w=1000"
-                alt="Artisan workshop" 
-                className="relative z-10 rounded-lg shadow-lg border-4 border-white w-full object-cover h-[500px]"
+                src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&q=80&w=1000"
+                alt="Flora studio — fabrics, tailoring and floral prints" 
+                className="relative z-10 rounded-lg shadow-lg border-4 border-paper w-full object-cover h-[500px]"
               />
             </div>
           </div>
