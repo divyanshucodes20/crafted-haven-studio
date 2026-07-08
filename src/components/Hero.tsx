@@ -53,11 +53,11 @@ const Hero = () => {
           </div>
           <div className="md:w-1/2 flex justify-center md:justify-end hero-animate scale-in">
             <div className="relative w-full max-w-lg aspect-square">
-              <div className="absolute -top-4 -left-4 w-full h-full bg-gradient-to-br from-terracotta to-coral rounded-full opacity-20"></div>
-              <div className="absolute inset-0 rounded-full overflow-hidden border-4 border-cream shadow-xl hero-image">
+              <div className="absolute -top-4 -left-4 w-full h-full bg-gradient-to-br from-coral to-terracotta rounded-full opacity-20"></div>
+              <div className="absolute inset-0 rounded-full overflow-hidden border-4 border-paper shadow-xl hero-image">
                 <img 
-                  src="https://images.unsplash.com/photo-1611486212557-88be5ff6f941?auto=format&fit=crop&q=80&w=1000"
-                  alt="Beautiful handcrafted pottery" 
+                  src="https://images.unsplash.com/photo-1596785232173-16b0a63aeb00?auto=format&fit=crop&q=80&w=1000"
+                  alt="Flora clothing — botanical still life" 
                   className="w-full h-full object-cover"
                 />
               </div>
