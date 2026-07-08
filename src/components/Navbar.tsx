@@ -104,7 +104,8 @@ const Navbar: React.FC<NavbarProps> = ({ user }) => {
 
         {/* DESKTOP HEADER */}
         <div className="hidden md:flex justify-between items-center">
-          <Link to="/" className="text-3xl font-serif font-bold text-terracotta">
+          <Link to="/" className="text-3xl italic font-serif text-terracotta flex items-center gap-2">
+            <svg width="28" height="28" viewBox="0 0 24 24" fill="none"><path d="M12 2C9 6 6 9 6 13a6 6 0 0 0 12 0c0-4-3-7-6-11z" fill="#6B8068"/></svg>
             Flora
           </Link>
 
