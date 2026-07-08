@@ -84,10 +84,10 @@ const FeaturedProducts = () => {
     <section id="products" className="section bg-cream relative">
       <div className="container mx-auto px-6">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-serif font-semibold mb-4">Featured Creations</h2>
+          <h2 className="text-3xl md:text-4xl font-serif font-semibold mb-4">Featured Pieces</h2>
           <p className="text-navy/70 max-w-2xl mx-auto">
-            Each item is lovingly crafted by hand, ensuring that no two pieces are exactly alike.
-            Discover something truly special for your home or as a meaningful gift.
+            A small edit from the current collection — kurtis, co-ords, shirts and dresses cut in natural fabrics
+            and made in tiny batches. Wear soft, layer freely.
           </p>
 
           <div className="flex flex-wrap justify-center gap-2 mt-8 overflow-x-auto pb-2">

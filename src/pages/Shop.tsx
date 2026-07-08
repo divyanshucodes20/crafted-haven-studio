@@ -62,9 +62,9 @@ const Shop = () => {
   return (
     <div className="container mx-auto px-6 py-12">
       <div className="text-center mb-12">
-        <h1 className="text-3xl md:text-4xl font-serif font-semibold mb-4">Shop Our Creations</h1>
+        <h1 className="text-3xl md:text-4xl font-serif font-semibold mb-4">Shop the Collection</h1>
         <p className="text-navy/70 max-w-2xl mx-auto">
-          Browse our collection of handcrafted items, each made with love and attention to detail.
+          Browse Flora's kurtis, co-ords, shirts and dresses — added to the collection as each piece blooms.
         </p>
       </div>
 

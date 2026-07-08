@@ -10,43 +10,42 @@ const ArtisanStory = () => {
       <div className="container mx-auto px-6 relative">
         <div className="flex flex-col lg:flex-row items-center gap-12">
           <div className="lg:w-1/2 order-2 lg:order-1">
-            <h2 className="text-3xl md:text-4xl font-serif font-semibold mb-6">The Artisan Behind the Craft</h2>
+            <h2 className="text-3xl md:text-4xl font-serif font-semibold mb-6">The Story Behind Flora</h2>
             
             <div className="space-y-5 text-navy/80">
               <p>
-                Hello! I'm Emily, the artisan and creator behind every piece you see at Crafted Haven. 
-                For over a decade, I've dedicated myself to preserving traditional craft techniques while 
-                infusing them with contemporary designs.
+                Hello — I'm Astha, the founder and designer behind Flora. What began as sketches of vines and 
+                pressed flowers has grown into a small, slow clothing label rooted in botanical calm.
               </p>
               
               <p>
-                My journey began in my grandmother's workshop, where I learned that creating with your hands 
-                is not just about making beautiful objects—it's about telling stories and preserving heritage.
+                Every kurti, co-ord and dress is cut and stitched in small batches by a tiny team of tailors we know 
+                by name. We choose breathable, natural fabrics — cotton, linen, mulmul — and prints inspired by the 
+                garden outside our studio window.
               </p>
               
               <p>
-                Each item is thoughtfully designed and meticulously crafted in my studio using sustainable 
-                materials and ethical practices. I believe that handmade items carry energy and intention that 
-                factory-made products simply cannot replicate.
+                Flora isn't a factory. It's a wardrobe that grows with the seasons — a few new pieces at a time, 
+                made to be worn softly, layered, and loved for years.
               </p>
             </div>
             
             <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
               {[
-                { 
+              { 
                   icon: <Heart className="text-terracotta" />,
-                  title: "Made with Love",
-                  text: "Each piece crafted with care and attention to detail"
+                  title: "Small Batch",
+                  text: "Tailored in tiny runs — never mass produced"
                 },
                 { 
                   icon: <Package className="text-terracotta" />,
-                  title: "Sustainable",
-                  text: "Eco-friendly materials and packaging for all products"
+                  title: "Natural Fabrics",
+                  text: "Cotton, linen and mulmul — breathable and gentle"
                 },
                 { 
                   icon: <Award className="text-terracotta" />,
-                  title: "Award Winning",
-                  text: "Recognized excellence in artisan craftsmanship"
+                  title: "Made to Last",
+                  text: "Considered cuts and finishes for seasons ahead"
                 }
               ].map((item, index) => (
                 <div key={index} className="text-center p-4">
@@ -60,8 +59,8 @@ const ArtisanStory = () => {
             </div>
             
             <div className="mt-8 flex justify-center lg:justify-start">
-  <Button className="bg-terracotta hover:bg-terracotta/90 text-white btn-hover">
-    Read My Full Story
+  <Button className="bg-terracotta hover:bg-terracotta/90 text-white btn-hover rounded-full uppercase tracking-wider text-sm px-6">
+    Read Our Full Story
   </Button>
 </div>
 
@@ -72,9 +71,9 @@ const ArtisanStory = () => {
               <div className="absolute inset-0 -rotate-3 bg-terracotta/10 rounded-lg"></div>
               <div className="absolute inset-0 rotate-3 bg-coral/10 rounded-lg"></div>
               <img 
-                src="https://images.unsplash.com/photo-1556760544-74068565f05c?auto=format&fit=crop&q=80&w=1000"
-                alt="Artisan at work" 
-                className="relative z-10 w-full h-auto rounded-lg shadow-lg border-4 border-white"
+                src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&q=80&w=1000"
+                alt="Flora studio — fabrics and floral sketches" 
+                className="relative z-10 w-full h-auto rounded-lg shadow-lg border-4 border-paper"
               />
             </div>
           </div>

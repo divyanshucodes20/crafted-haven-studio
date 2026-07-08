@@ -82,8 +82,8 @@ const Contact = () => {
           Get in Touch
         </h1>
         <p className="text-navy/70 max-w-2xl mx-auto">
-          Have a question about our products or services? Need custom crafts for a special occasion?
-          We'd love to hear from you!
+          Questions about sizing, fabrics, or a piece you love? Want a custom kurti or a bridal co-ord?
+          We'd love to hear from you.
         </p>
       </div>
 
@@ -104,7 +104,7 @@ const Contact = () => {
                 </div>
                 <div>
                   <h3 className="font-medium">Email</h3>
-                  <p className="text-navy/70">whysocrafty99@gmail.com</p>
+                  <p className="text-navy/70">hello@flora.shop</p>
                 </div>
               </div>
               <div className="flex items-start">
@@ -114,12 +114,12 @@ const Contact = () => {
                 <div>
                   <p className="text-navy/70">
                     <a
-                      href="https://www.instagram.com/whyso_crafty"
+                      href="https://www.instagram.com/flora.clothing"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="hover:text-terracotta transition-colors"
                     >
-                      @whyso_crafty
+                      @flora.clothing
                     </a>
                   </p>
                 </div>

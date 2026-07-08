@@ -32,13 +32,12 @@ const AboutUs = () => {
         <div className="absolute inset-0 bg-texture opacity-20"></div>
         <div className="container mx-auto px-4 relative">
           <div className="max-w-3xl mx-auto text-center animate-on-scroll opacity-0">
-            <h1 className="text-4xl md:text-6xl font-serif font-bold text-terracotta mb-6 text-gradient">
-              Crafting Stories, Creating Art
+            <h1 className="text-4xl md:text-6xl font-serif italic text-terracotta mb-6 text-gradient">
+              Clothing that grows with you
             </h1>
             <p className="text-lg md:text-xl mb-8 text-navy/80">
-              At WhySo_Crafty, we believe that every handcrafted piece tells a unique story. 
-              Founded with passion and driven by creativity, we're dedicated to bringing 
-              artisanal craftsmanship into your everyday life.
+              Flora is a slow, small-batch clothing label. Kurtis, co-ords, shirts and dresses cut in natural fabrics
+              — added to the collection as each piece blooms.
             </p>
             <Link to="/products">
               <Button className="bg-terracotta hover:bg-terracotta/90 text-white btn-hover">
@@ -56,27 +55,23 @@ const AboutUs = () => {
           <div className="lg:w-1/2 animate-on-scroll opacity-0">
             <h2 className="text-3xl md:text-4xl font-serif font-bold text-terracotta mb-6">Our Journey</h2>
             <p className="text-lg mb-6 text-navy/80">
-              WhySo_Crafty began as a small workshop in 2018, born from Astha Patel's lifelong passion 
-              for creating beautiful, handcrafted items. What started as a personal creative outlet 
-              quickly blossomed into something more meaningful as friends and family began 
-              requesting custom pieces.
+              Flora began in 2018 as a small studio full of fabric swatches and pressed flowers.
+              Astha started stitching kurtis for friends — botanical prints, easy silhouettes, the kind of clothes
+              you actually reach for on a Sunday morning.
             </p>
             <p className="text-lg mb-6 text-navy/80">
-              Today, we've evolved into a thriving artisanal studio that connects traditional 
-              craftsmanship with contemporary aesthetics. Each item in our collection is thoughtfully 
-              designed and meticulously crafted to bring warmth, character, and artistic expression 
-              to your space.
+              Today Flora is a tiny team of tailors and one very opinionated designer, working in small batches out
+              of a studio filled with light and plants. Everything is cut, stitched and finished by hand.
             </p>
             <p className="text-lg mb-8 text-navy/80">
-              Our commitment to quality materials, sustainable practices, and exceptional 
-              craftsmanship ensures that every piece not only looks beautiful but stands the 
-              test of time as a treasured possession.
+              We choose cotton, linen and mulmul because they breathe. We keep runs small because they should.
+              We add new pieces slowly, so your wardrobe can grow the same way — one considered piece at a time.
             </p>
             <div className="flex flex-wrap gap-4 mt-8">
               {[
-                { icon: <Star className="text-terracotta" />, title: "300+ Unique Designs", text: "Created with care and attention" },
-                { icon: <Heart className="text-terracotta" />, title: "10,000+ Happy Customers", text: "Across the globe" },
-                { icon: <Award className="text-terracotta" />, title: "Award-Winning", text: "Recognized excellence in craftsmanship" }
+                { icon: <Star className="text-terracotta" />, title: "120+ Signature Pieces", text: "Designed in-house, in small runs" },
+                { icon: <Heart className="text-terracotta" />, title: "8,000+ Happy Wardrobes", text: "Across India and beyond" },
+                { icon: <Award className="text-terracotta" />, title: "Natural Fabrics Only", text: "Cotton, linen, mulmul — always" }
               ].map((item, index) => (
                 <div key={index} className="bg-white p-4 rounded-lg shadow-sm flex items-center gap-3 w-full md:w-auto md:flex-grow animate-on-scroll opacity-0">
                   <div className="h-10 w-10 rounded-full bg-cream/50 flex items-center justify-center">
@@ -95,9 +90,9 @@ const AboutUs = () => {
               <div className="absolute inset-0 -rotate-3 bg-terracotta/10 rounded-lg"></div>
               <div className="absolute inset-0 rotate-3 bg-coral/10 rounded-lg"></div>
               <img 
-                src="https://images.unsplash.com/photo-1602409339188-95d178a611a3?auto=format&fit=crop&q=80&w=1000"
-                alt="Artisan workshop" 
-                className="relative z-10 rounded-lg shadow-lg border-4 border-white w-full object-cover h-[500px]"
+                src="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?auto=format&fit=crop&q=80&w=1000"
+                alt="Flora studio — fabrics, tailoring and floral prints" 
+                className="relative z-10 rounded-lg shadow-lg border-4 border-paper w-full object-cover h-[500px]"
               />
             </div>
           </div>
@@ -111,25 +106,25 @@ const AboutUs = () => {
             <h2 className="text-3xl md:text-4xl font-serif font-bold text-terracotta mb-4">Our Values</h2>
             <p className="text-lg text-navy/80 max-w-2xl mx-auto">
               These core principles guide everything we do, from design to delivery, 
-              ensuring that each interaction with WhySo_Crafty is as meaningful as our products.
+              ensuring that each interaction with Flora is as meaningful as our products.
             </p>
           </div>
           <div className="grid md:grid-cols-3 gap-8">
             {[
               {
                 icon: <Sparkles className="text-terracotta" size={32} />,
-                title: "Authentic Craftsmanship",
-                description: "We honor traditional techniques while embracing innovation, creating pieces with soul and character that can't be mass-produced."
+                title: "Made in Small Batches",
+                description: "Every drop is tiny by design. No dead stock, no shortcuts — just pieces we're proud to send out into the world."
               },
               {
                 icon: <Heart className="text-terracotta" size={32} />,
-                title: "Sustainable Practices",
-                description: "From eco-friendly materials to mindful production, we're committed to minimizing our environmental footprint without compromising on quality."
+                title: "Natural, Breathable Fabrics",
+                description: "Cotton, linen and mulmul, sourced with care. Kind to your skin, kind to the planet, and beautiful to wear all day."
               },
               {
                 icon: <Star className="text-terracotta" size={32} />,
-                title: "Community Connection",
-                description: "We believe in creating more than just products. We're building a community that celebrates creativity, craftsmanship, and conscious consumption."
+                title: "A Community That Grows",
+                description: "Flora is for the people who plant, potter, read on balconies and reach for the same soft kurti on repeat. That's the whole crowd."
               }
             ].map((value, index) => (
               <div key={index} className="bg-white p-6 rounded-lg shadow-md card-hover animate-on-scroll opacity-0">
@@ -149,7 +144,7 @@ const AboutUs = () => {
         <div className="text-center mb-12 animate-on-scroll opacity-0">
           <h2 className="text-3xl md:text-4xl font-serif font-bold text-terracotta mb-4">Meet Our Team</h2>
           <p className="text-lg text-navy/80 max-w-2xl mx-auto">
-            The passionate individuals behind WhySo_Crafty who bring creativity, expertise, and dedication to everything we create.
+            The passionate individuals behind Flora who bring creativity, expertise, and dedication to everything we create.
           </p>
         </div>
         <div className="grid md:grid-cols-2 gap-12 max-w-4xl mx-auto">
@@ -165,8 +160,8 @@ const AboutUs = () => {
             <h3 className="text-2xl font-serif font-medium text-terracotta">Astha Patel</h3>
             <p className="text-navy/70 mb-4">Founder & Creative Director</p>
             <p className="text-navy/80 max-w-sm mx-auto">
-              With over a decade of experience in traditional crafts and modern design, Astha brings 
-              her artistic vision and commitment to authentic craftsmanship to every WhySo_Crafty creation.
+              Astha designs every Flora collection — from the first sketch to the final button.
+              Her love of gardens, textiles and quiet, wearable clothes runs through every piece.
             </p>
           </div>
           {/* <div className="text-center animate-on-scroll opacity-0">
@@ -192,10 +187,10 @@ const AboutUs = () => {
       <section className="py-16 bg-gradient-to-b from-white to-cream/50">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-2xl mx-auto animate-on-scroll opacity-0">
-            <h2 className="text-3xl md:text-4xl font-serif font-bold text-terracotta mb-6">Join Our Crafting Journey</h2>
+            <h2 className="text-3xl md:text-4xl font-serif font-bold text-terracotta mb-6">Join the Flora Wardrobe</h2>
             <p className="text-lg text-navy/80 mb-8">
-              Explore our collection of handcrafted treasures and become part of a community 
-              that values artistry, sustainability, and the beauty of handmade creations.
+              Explore the collection and find your next everyday favourite — a soft kurti, a linen shirt,
+              a co-ord you'll pack on every trip.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link to="/products">

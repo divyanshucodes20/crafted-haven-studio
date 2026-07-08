@@ -60,7 +60,7 @@ const Testimonials = () => {
         <div className="text-center mb-6">
           <h2 className="text-3xl md:text-4xl font-serif font-semibold mb-2">Customer Love</h2>
           <p className="text-navy/70 max-w-2xl mx-auto">
-            Discover what our customers have to say about their handcrafted treasures.
+            Real notes from real wardrobes — see how Flora fits into everyday life.
           </p>
         </div>
         
@@ -121,8 +121,7 @@ const Testimonials = () => {
         <div className="mt-8 bg-gradient-to-r from-terracotta to-coral p-6 md:p-10 rounded-lg text-center text-white">
           <h3 className="text-xl md:text-2xl font-serif mb-3">Share Your Experience</h3>
           <p className="mb-5 text-white/90 max-w-2xl mx-auto text-sm">
-            We love hearing from our customers! If you've enjoyed your handcrafted piece, 
-            please consider leaving a review.
+            We'd love to hear how your Flora piece is wearing in — leave a review and share the outfit.
           </p>
           <Button 
             className="bg-white text-terracotta py-2 px-6 rounded-full font-medium hover:bg-cream transition-colors"

@@ -26,7 +26,7 @@ const AdminPaymentDetails = () => {
         <h3 className="font-medium">Bank Transfer</h3>
         <div className="mt-2 space-y-2 text-sm">
           <p><span className="font-medium">Bank:</span> Global Bank</p>
-          <p><span className="font-medium">Account Holder:</span> Craft Haven Ceramics</p>
+          <p><span className="font-medium">Account Holder:</span> Flora Clothing</p>
           <p><span className="font-medium">Account Number:</span> 12345678901234</p>
           <p><span className="font-medium">IFSC Code:</span> GLOB0123456</p>
           <p className="text-xs text-gray-500">Please include your name and email in the transfer description</p>
@@ -36,7 +36,7 @@ const AdminPaymentDetails = () => {
       <div className="border rounded-lg p-4 bg-gray-50">
         <h3 className="font-medium">UPI Payment</h3>
         <div className="mt-2 space-y-2 text-sm">
-          <p><span className="font-medium">UPI ID:</span> crafthaven@upi</p>
+          <p><span className="font-medium">UPI ID:</span> flora@upi</p>
           <p><span className="font-medium">QR Code:</span></p>
           <div className="bg-white p-4 inline-block border">
             <div className="w-32 h-32 bg-gray-200 flex items-center justify-center text-xs text-gray-500">QR Code Image</div>
