@@ -67,12 +67,15 @@ export default {
           border: 'hsl(var(--sidebar-border))',
           ring: 'hsl(var(--sidebar-ring))'
         },
-        // Custom craft shop colors
-        terracotta: "#321414",
-        sage: "#84A59D",
-        cream: "#BFB9FA",
-        coral: "#F28482",
-        navy: "#3D405B",
+        // Flora palette (mapped to existing token names to keep components untouched)
+        terracotta: "#3F5443", // moss
+        sage: "#6B8068",       // moss-light
+        cream: "#F2EEE3",      // linen
+        coral: "#B9718A",      // mauve
+        navy: "#2B2820",       // ink
+        paper: "#FBF9F4",
+        mauveDeep: "#8C4F63",
+        line: "#DDD6C4",
       },
       borderRadius: {
         lg: 'var(--radius)',
