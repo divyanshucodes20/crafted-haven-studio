@@ -119,7 +119,7 @@ const Contact = () => {
                       rel="noopener noreferrer"
                       className="hover:text-terracotta transition-colors"
                     >
-                      @whyso_crafty
+                      @flora.clothing
                     </a>
                   </p>
                 </div>
