@@ -60,7 +60,7 @@ const Testimonials = () => {
         <div className="text-center mb-6">
           <h2 className="text-3xl md:text-4xl font-serif font-semibold mb-2">Customer Love</h2>
           <p className="text-navy/70 max-w-2xl mx-auto">
-            Discover what our customers have to say about their handcrafted treasures.
+            Real notes from real wardrobes — see how Flora fits into everyday life.
           </p>
         </div>
         
