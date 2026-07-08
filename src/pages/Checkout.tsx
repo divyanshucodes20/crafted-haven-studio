@@ -74,7 +74,7 @@ const Checkout = () => {
   const photos = useFileHandler("single", 50, 1);
   
   useEffect(() => {
-    if (!shippingInfo.address || !shippingInfo.pinCode || !shippingCharges) {
+    if (!shippingInfo.address || !shippingInfo.pinCode) {
       toast.error("Please complete cart checkout process first");
       navigate("/cart");
     }
@@ -147,7 +147,7 @@ const Checkout = () => {
       formData.append("shippingInfo", JSON.stringify(shippingInfo));
       formData.append("orderItems", JSON.stringify(enhancedOrderItems));
       formData.append("subtotal", String(subtotal));
-      formData.append("shippingCharges", String(shippingCharges));
+      formData.append("shippingCharges", "0");
       formData.append("discount", String(discount));
       formData.append("total", String(total));
       formData.append("paymentStatus", "Pending");
@@ -350,10 +350,10 @@ const Checkout = () => {
                   <span className="text-navy/70">Subtotal</span>
                   <span>₹{subtotal.toFixed(2)}</span>
                 </div>
-                <div className="flex justify-between">
+                {/* <div className="flex justify-between">
                   <span className="text-navy/70">Shipping</span>
                   <span>₹{shippingCharges.toFixed(2)}</span>
-                </div>
+                </div> */}
                 {discount > 0 && (
                   <div className="flex justify-between">
                     <span className="text-green-600">Discount</span>

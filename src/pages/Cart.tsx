@@ -22,7 +22,7 @@ import { Minus, Plus, ShoppingBag, Trash2 } from "lucide-react"
 import { toast } from "sonner"
 import axios from "axios"
 import { VscError } from "react-icons/vsc"
-import { useGetShippingCostQuery } from "@/redux/api/orderAPI"
+// import { useGetShippingCostQuery } from "@/redux/api/orderAPI"
 
 const Cart = () => {
   const dispatch = useDispatch()
@@ -35,7 +35,7 @@ const Cart = () => {
   const [couponCode, setCouponCode] = useState<string>("")
   const [isShippingOpen, setIsShippingOpen] = useState<boolean>(false)
   const [isValidCouponCode, setIsValidCouponCode] = useState(false)
-  const [isCalculatingShipping, setIsCalculatingShipping] = useState(false)
+  // const [isCalculatingShipping, setIsCalculatingShipping] = useState(false)
 
   const [address, setAddress] = useState(shippingInfo.address || "")
   const [city, setCity] = useState(shippingInfo.city || "")
@@ -43,9 +43,9 @@ const Cart = () => {
   const [country, setCountry] = useState(shippingInfo.country || "")
   const [pinCode, setPinCode] = useState(shippingInfo.pinCode || "")
 
-  const totalWeight = cartItems.reduce((acc, item) => {
-    return acc + item.weight * item.quantity
-  }, 0)
+  // const totalWeight = cartItems.reduce((acc, item) => {
+  //   return acc + item.weight * item.quantity
+  // }, 0)
 
   useEffect(() => {
     dispatch(calculatePrice())
@@ -144,29 +144,29 @@ const Cart = () => {
       }),
     )
 
-    setIsCalculatingShipping(true)
+    // setIsCalculatingShipping(true)
     setIsShippingOpen(false)
-    toast.success("Calculating shipping cost...")
+    // toast.success("Calculating shipping cost...")
   }
 
-  const { data: shippingCostData, isLoading: isLoadingShipping } = useGetShippingCostQuery(
-    {
-      shippingInfo: {
-        destination_postal_code: Number(pinCode),
-        weight: totalWeight,
-      },
-    },
-    {
-      skip: !pinCode || pinCode.length !== 6 || !address || cartItems.length === 0 || totalWeight <= 0,
-    },
-  )
+  // const { data: shippingCostData, isLoading: isLoadingShipping } = useGetShippingCostQuery(
+  //   {
+  //     shippingInfo: {
+  //       destination_postal_code: Number(pinCode),
+  //       weight: totalWeight,
+  //     },
+  //   },
+  //   {
+  //     skip: !pinCode || pinCode.length !== 6 || !address || cartItems.length === 0 || totalWeight <= 0,
+  //   },
+  // )
 
-  useEffect(() => {
-    if (shippingCostData) {
-      dispatch(updateShippingCharges(shippingCostData.rate))
-      setIsCalculatingShipping(false)
-    }
-  }, [shippingCostData, dispatch])
+  // useEffect(() => {
+  //   if (shippingCostData) {
+  //     dispatch(updateShippingCharges(shippingCostData.rate))
+  //     setIsCalculatingShipping(false)
+  //   }
+  // }, [shippingCostData, dispatch])
 
   if (cartItems.length === 0) {
     return (
@@ -261,7 +261,7 @@ const Cart = () => {
                   <span>₹{subtotal.toFixed(2)}</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-navy/70">Shipping</span>
+                  {/* <span className="text-navy/70">Shipping</span>
                   <span>
                     {shippingCostData ? (
                       <>
@@ -277,7 +277,7 @@ const Cart = () => {
                     ) : (
                       "Add shipping address to calculate"
                     )}
-                  </span>
+                  </span> */}
                 </div>
                 {discount > 0 && (
                   <div className="flex justify-between">
@@ -368,7 +368,7 @@ const Cart = () => {
                 className="w-full bg-terracotta hover:bg-terracotta/90"
                 disabled={cartItems.length === 0}
               >
-                {isLoadingShipping? "Calculating Shipping..." : "Proceed to Checkout"}
+                Proceed to Checkout
               </Button>
             </CardFooter>
           </Card>
