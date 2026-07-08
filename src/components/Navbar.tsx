@@ -33,7 +33,8 @@ const Navbar: React.FC<NavbarProps> = ({ user }) => {
       <div className="container mx-auto">
         {/* MOBILE HEADER - Updated layout with logo on left and no search */}
         <div className="flex items-center justify-between md:hidden">
-          <Link to="/" className="text-xl font-serif font-semibold text-terracotta flex-shrink-0 ml-[-30px] md:ml-0">
+          <Link to="/" className="text-2xl italic font-serif text-terracotta flex-shrink-0 flex items-center gap-2">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 2C9 6 6 9 6 13a6 6 0 0 0 12 0c0-4-3-7-6-11z" fill="#6B8068"/></svg>
             Flora
           </Link>
 
