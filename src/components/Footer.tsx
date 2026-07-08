@@ -16,9 +16,12 @@ const Footer = () => {
       <div className="container mx-auto px-6">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
           <div className="space-y-6">
-            <h2 className="text-2xl font-serif font-semibold">Flora</h2>
+            <h2 className="text-3xl italic font-serif flex items-center gap-2">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2C9 6 6 9 6 13a6 6 0 0 0 12 0c0-4-3-7-6-11z" fill="#B9718A"/></svg>
+              Flora
+            </h2>
             <p className="text-white/70">
-              Handmade with love and intention. Each piece tells a story and brings warmth to your space.
+              Clothing that grows with you. Kurtis, co-ords, shirts and dresses — added to the collection as they bloom.
             </p>
             <div className="flex space-x-4">
               <a href="https://www.instagram.com/flora.clothing" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-terracotta transition-colors">
