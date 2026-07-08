@@ -32,13 +32,12 @@ const AboutUs = () => {
         <div className="absolute inset-0 bg-texture opacity-20"></div>
         <div className="container mx-auto px-4 relative">
           <div className="max-w-3xl mx-auto text-center animate-on-scroll opacity-0">
-            <h1 className="text-4xl md:text-6xl font-serif font-bold text-terracotta mb-6 text-gradient">
-              Crafting Stories, Creating Art
+            <h1 className="text-4xl md:text-6xl font-serif italic text-terracotta mb-6 text-gradient">
+              Clothing that grows with you
             </h1>
             <p className="text-lg md:text-xl mb-8 text-navy/80">
-              At Flora, we believe that every handcrafted piece tells a unique story. 
-              Founded with passion and driven by creativity, we're dedicated to bringing 
-              artisanal craftsmanship into your everyday life.
+              Flora is a slow, small-batch clothing label. Kurtis, co-ords, shirts and dresses cut in natural fabrics
+              — added to the collection as each piece blooms.
             </p>
             <Link to="/products">
               <Button className="bg-terracotta hover:bg-terracotta/90 text-white btn-hover">
