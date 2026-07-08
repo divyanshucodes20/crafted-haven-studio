@@ -82,8 +82,8 @@ const Contact = () => {
           Get in Touch
         </h1>
         <p className="text-navy/70 max-w-2xl mx-auto">
-          Have a question about our products or services? Need custom crafts for a special occasion?
-          We'd love to hear from you!
+          Questions about sizing, fabrics, or a piece you love? Want a custom kurti or a bridal co-ord?
+          We'd love to hear from you.
         </p>
       </div>
 
