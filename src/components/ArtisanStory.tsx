@@ -14,7 +14,7 @@ const ArtisanStory = () => {
             
             <div className="space-y-5 text-navy/80">
               <p>
-                Hello! I'm Emily, the artisan and creator behind every piece you see at Crafted Haven. 
+                Hello! I'm Emily, the artisan and creator behind every piece you see at Flora. 
                 For over a decade, I've dedicated myself to preserving traditional craft techniques while 
                 infusing them with contemporary designs.
               </p>

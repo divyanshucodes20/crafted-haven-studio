@@ -34,7 +34,7 @@ const Navbar: React.FC<NavbarProps> = ({ user }) => {
         {/* MOBILE HEADER - Updated layout with logo on left and no search */}
         <div className="flex items-center justify-between md:hidden">
           <Link to="/" className="text-xl font-serif font-semibold text-terracotta flex-shrink-0 ml-[-30px] md:ml-0">
-            WhySo_Crafty
+            Flora
           </Link>
 
           <div className="flex items-center space-x-2 gap-1">
@@ -104,7 +104,7 @@ const Navbar: React.FC<NavbarProps> = ({ user }) => {
         {/* DESKTOP HEADER */}
         <div className="hidden md:flex justify-between items-center">
           <Link to="/" className="text-3xl font-serif font-bold text-terracotta">
-            @WhySo_Crafty
+            Flora
           </Link>
 
           <div className="flex items-center space-x-8">

@@ -104,7 +104,7 @@ const Contact = () => {
                 </div>
                 <div>
                   <h3 className="font-medium">Email</h3>
-                  <p className="text-navy/70">whysocrafty99@gmail.com</p>
+                  <p className="text-navy/70">hello@flora.shop</p>
                 </div>
               </div>
               <div className="flex items-start">
@@ -114,7 +114,7 @@ const Contact = () => {
                 <div>
                   <p className="text-navy/70">
                     <a
-                      href="https://www.instagram.com/whyso_crafty"
+                      href="https://www.instagram.com/flora.clothing"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="hover:text-terracotta transition-colors"

@@ -36,7 +36,7 @@ const AboutUs = () => {
               Crafting Stories, Creating Art
             </h1>
             <p className="text-lg md:text-xl mb-8 text-navy/80">
-              At WhySo_Crafty, we believe that every handcrafted piece tells a unique story. 
+              At Flora, we believe that every handcrafted piece tells a unique story. 
               Founded with passion and driven by creativity, we're dedicated to bringing 
               artisanal craftsmanship into your everyday life.
             </p>
@@ -56,7 +56,7 @@ const AboutUs = () => {
           <div className="lg:w-1/2 animate-on-scroll opacity-0">
             <h2 className="text-3xl md:text-4xl font-serif font-bold text-terracotta mb-6">Our Journey</h2>
             <p className="text-lg mb-6 text-navy/80">
-              WhySo_Crafty began as a small workshop in 2018, born from Astha Patel's lifelong passion 
+              Flora began as a small workshop in 2018, born from Astha Patel's lifelong passion 
               for creating beautiful, handcrafted items. What started as a personal creative outlet 
               quickly blossomed into something more meaningful as friends and family began 
               requesting custom pieces.
@@ -111,7 +111,7 @@ const AboutUs = () => {
             <h2 className="text-3xl md:text-4xl font-serif font-bold text-terracotta mb-4">Our Values</h2>
             <p className="text-lg text-navy/80 max-w-2xl mx-auto">
               These core principles guide everything we do, from design to delivery, 
-              ensuring that each interaction with WhySo_Crafty is as meaningful as our products.
+              ensuring that each interaction with Flora is as meaningful as our products.
             </p>
           </div>
           <div className="grid md:grid-cols-3 gap-8">
@@ -149,7 +149,7 @@ const AboutUs = () => {
         <div className="text-center mb-12 animate-on-scroll opacity-0">
           <h2 className="text-3xl md:text-4xl font-serif font-bold text-terracotta mb-4">Meet Our Team</h2>
           <p className="text-lg text-navy/80 max-w-2xl mx-auto">
-            The passionate individuals behind WhySo_Crafty who bring creativity, expertise, and dedication to everything we create.
+            The passionate individuals behind Flora who bring creativity, expertise, and dedication to everything we create.
           </p>
         </div>
         <div className="grid md:grid-cols-2 gap-12 max-w-4xl mx-auto">
@@ -166,7 +166,7 @@ const AboutUs = () => {
             <p className="text-navy/70 mb-4">Founder & Creative Director</p>
             <p className="text-navy/80 max-w-sm mx-auto">
               With over a decade of experience in traditional crafts and modern design, Astha brings 
-              her artistic vision and commitment to authentic craftsmanship to every WhySo_Crafty creation.
+              her artistic vision and commitment to authentic craftsmanship to every Flora creation.
             </p>
           </div>
           {/* <div className="text-center animate-on-scroll opacity-0">
