@@ -187,10 +187,10 @@ const AboutUs = () => {
       <section className="py-16 bg-gradient-to-b from-white to-cream/50">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-2xl mx-auto animate-on-scroll opacity-0">
-            <h2 className="text-3xl md:text-4xl font-serif font-bold text-terracotta mb-6">Join Our Crafting Journey</h2>
+            <h2 className="text-3xl md:text-4xl font-serif font-bold text-terracotta mb-6">Join the Flora Wardrobe</h2>
             <p className="text-lg text-navy/80 mb-8">
-              Explore our collection of handcrafted treasures and become part of a community 
-              that values artistry, sustainability, and the beauty of handmade creations.
+              Explore the collection and find your next everyday favourite — a soft kurti, a linen shirt,
+              a co-ord you'll pack on every trip.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link to="/products">
