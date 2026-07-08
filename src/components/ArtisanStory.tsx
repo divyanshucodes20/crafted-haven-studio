@@ -32,20 +32,20 @@ const ArtisanStory = () => {
             
             <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6">
               {[
-                { 
+              { 
                   icon: <Heart className="text-terracotta" />,
-                  title: "Made with Love",
-                  text: "Each piece crafted with care and attention to detail"
+                  title: "Small Batch",
+                  text: "Tailored in tiny runs — never mass produced"
                 },
                 { 
                   icon: <Package className="text-terracotta" />,
-                  title: "Sustainable",
-                  text: "Eco-friendly materials and packaging for all products"
+                  title: "Natural Fabrics",
+                  text: "Cotton, linen and mulmul — breathable and gentle"
                 },
                 { 
                   icon: <Award className="text-terracotta" />,
-                  title: "Award Winning",
-                  text: "Recognized excellence in artisan craftsmanship"
+                  title: "Made to Last",
+                  text: "Considered cuts and finishes for seasons ahead"
                 }
               ].map((item, index) => (
                 <div key={index} className="text-center p-4">
