@@ -34,6 +34,9 @@ import { useLoginMutation, useExistingUserMutation } from "@/redux/api/userAPI";
 const signupSchema = z.object({
   gender: z.string().min(1, "Gender is required"),
   dob: z.string().min(1, "Date of Birth is required"),
+  contactNumber: z
+    .string()
+    .regex(/^\d{10}$/, "Enter a valid 10-digit mobile number"),
 });
 
 // Type inference for Signup form
@@ -57,6 +60,7 @@ const Login = () => {
     defaultValues: {
       gender: gender ?? "",
       dob: dob ?? "",
+      contactNumber: "",
     },
   });
 
@@ -91,6 +95,7 @@ const Login = () => {
           role: "user",
           dob: dob ?? "",
           _id: user.uid,
+          contactNumber: signupForm.getValues("contactNumber")
         });
       }
 
@@ -105,6 +110,7 @@ const Login = () => {
               role: "user",
               dob: dob ?? "",
               _id: user.uid,
+              contactNumber: signupForm.getValues("contactNumber")
             })
           );
           toast.success(res.data.message)
@@ -200,6 +206,34 @@ const Login = () => {
                     onSubmit={signupForm.handleSubmit(handleGoogleLogin)}
                     className="space-y-6"
                   >
+                  <FormField
+  control={signupForm.control}
+  name="contactNumber"
+  render={({ field }) => (
+    <FormItem>
+      <FormLabel>Contact Number</FormLabel>
+      <FormControl>
+        <div className="flex">
+          <div className="flex items-center px-3 border border-r-0 rounded-l-md bg-muted text-sm">
+            +91
+          </div>
+          <Input
+            {...field}
+            type="tel"
+            maxLength={10}
+            placeholder="9876543210"
+            className="rounded-l-none"
+            onChange={(e) => {
+              const value = e.target.value.replace(/\D/g, "");
+              field.onChange(value);
+            }}
+          />
+        </div>
+      </FormControl>
+      <FormMessage />
+    </FormItem>
+  )}
+/>
                     <FormField
                       control={signupForm.control}
                       name="gender"

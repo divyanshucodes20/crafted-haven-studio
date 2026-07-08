@@ -189,6 +189,7 @@ const Customers = () => {
                   <TableHead>Avatar</TableHead>
                   <TableHead>Name</TableHead>
                   <TableHead>Email</TableHead>
+                  <TableHead>Contact Number</TableHead>
                   <TableHead>Gender</TableHead>
                   <TableHead className="w-28">Actions</TableHead>
                 </TableRow>
@@ -204,6 +205,7 @@ const Customers = () => {
                     </TableCell>
                     <TableCell className="font-medium">{cust.name}</TableCell>
                     <TableCell>{cust.email}</TableCell>
+                    <TableCell>{cust.contactNumber}</TableCell>
                     <TableCell className="capitalize">{cust.gender}</TableCell>
                     <TableCell>
                       <div className="flex space-x-2">

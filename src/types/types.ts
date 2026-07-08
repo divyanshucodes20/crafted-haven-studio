@@ -6,6 +6,7 @@ export type User = {
   role: string;
   dob: string;
   _id: string;
+  contactNumber: string;
 };
 
 export type Product = {
