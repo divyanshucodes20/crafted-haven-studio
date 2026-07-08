@@ -67,12 +67,15 @@ export default {
           border: 'hsl(var(--sidebar-border))',
           ring: 'hsl(var(--sidebar-ring))'
         },
-        // Custom craft shop colors
-        terracotta: "#321414",
-        sage: "#84A59D",
-        cream: "#BFB9FA",
-        coral: "#F28482",
-        navy: "#3D405B",
+        // Flora palette (mapped to existing token names to keep components untouched)
+        terracotta: "#3F5443", // moss
+        sage: "#6B8068",       // moss-light
+        cream: "#F2EEE3",      // linen
+        coral: "#B9718A",      // mauve
+        navy: "#2B2820",       // ink
+        paper: "#FBF9F4",
+        mauveDeep: "#8C4F63",
+        line: "#DDD6C4",
       },
       borderRadius: {
         lg: 'var(--radius)',
@@ -104,8 +107,8 @@ export default {
         'slide-up': 'slide-up 0.5s ease-out'
       },
       fontFamily: {
-        'serif': ['Playfair Display', 'serif'],
-        'sans': ['DM Sans', 'sans-serif'],
+        'serif': ['Cormorant Garamond', 'serif'],
+        'sans': ['Jost', 'sans-serif'],
       },
       backgroundImage: {
         'texture': "url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNSIgaGVpZ2h0PSIxNSI+CjxyZWN0IHdpZHRoPSIxNSIgaGVpZ2h0PSIxNSIgZmlsbD0iI2ZmZmZmZiI+PC9yZWN0Pgo8Y2lyY2xlIGN4PSIzIiBjeT0iNC4zIiByPSIxLjgiIGZpbGw9IiNGN0VERTIiPjwvY2lyY2xlPgo8Y2lyY2xlIGN4PSIzIiBjeT0iMTIuMyIgcj0iMS44IiBmaWxsPSIjRjdFREUyIj48L2NpcmNsZT4KPGNpcmNsZSBjeD0iMTIiIGN5PSI2LjMiIHI9IjEuOCIgZmlsbD0iI0Y3RURFMiI+PC9jaXJjbGU+Cjwvc3ZnPg==')",

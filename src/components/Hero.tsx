@@ -32,20 +32,20 @@ const Hero = () => {
       <div className="container mx-auto px-6 relative z-10">
         <div className="flex flex-col md:flex-row items-center gap-12 md:gap-8">
           <div className="md:w-1/2 space-y-6">
-            <h1 className="text-4xl md:text-6xl font-serif font-semibold leading-tight hero-animate fade-in-left">
-              <span className="text-gradient">Handcrafted</span> Artistry for Your Home
+            <h1 className="text-4xl md:text-6xl font-serif font-medium leading-tight hero-animate fade-in-left">
+              <span className="text-gradient italic">Flora</span> — Clothing that grows with you
             </h1>
             <p className="text-lg md:text-xl text-navy/80 max-w-lg hero-animate fade-in-left">
-              Discover unique, handmade creations that bring warmth and character to your space. Each piece tells a story of craftsmanship and passion.
+              Kurtis, co-ords, shirts and dresses — each piece added to the collection as it blooms. Slow, considered clothing rooted in botanical calm.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 pt-4 md:justify-center items-center lg:justify-start hero-animate fade-in-up">
               <a href="/products">
-              <Button className="bg-terracotta hover:bg-terracotta/90 text-white text-lg px-8 py-6 btn-hover shadow-md">
+              <Button className="bg-terracotta hover:bg-terracotta/90 text-white text-lg px-8 py-6 btn-hover shadow-md rounded-full uppercase tracking-wider text-sm">
                 Shop Collection
               </Button>
               </a>
               <a href="/about">
-              <Button variant="outline" className="border-sage text-navy hover:bg-sage/10 text-lg px-8 py-6 btn-hover">
+              <Button variant="outline" className="border-terracotta text-terracotta hover:bg-terracotta hover:text-white text-lg px-8 py-6 btn-hover rounded-full uppercase tracking-wider text-sm">
                 Our Story <ArrowRight size={16} className="ml-2" />
               </Button>
               </a>
@@ -53,11 +53,11 @@ const Hero = () => {
           </div>
           <div className="md:w-1/2 flex justify-center md:justify-end hero-animate scale-in">
             <div className="relative w-full max-w-lg aspect-square">
-              <div className="absolute -top-4 -left-4 w-full h-full bg-gradient-to-br from-terracotta to-coral rounded-full opacity-20"></div>
-              <div className="absolute inset-0 rounded-full overflow-hidden border-4 border-cream shadow-xl hero-image">
+              <div className="absolute -top-4 -left-4 w-full h-full bg-gradient-to-br from-coral to-terracotta rounded-full opacity-20"></div>
+              <div className="absolute inset-0 rounded-full overflow-hidden border-4 border-paper shadow-xl hero-image">
                 <img 
-                  src="https://images.unsplash.com/photo-1611486212557-88be5ff6f941?auto=format&fit=crop&q=80&w=1000"
-                  alt="Beautiful handcrafted pottery" 
+                  src="https://images.unsplash.com/photo-1596785232173-16b0a63aeb00?auto=format&fit=crop&q=80&w=1000"
+                  alt="Flora clothing — botanical still life" 
                   className="w-full h-full object-cover"
                 />
               </div>
@@ -67,10 +67,10 @@ const Hero = () => {
         
         <div className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
           {[
-            { number: "1000+", text: "Unique Products" },
-            { number: "100%", text: "Handcrafted" },
-            { number: "500+", text: "Happy Customers" },
-            { number: "10+", text: "Years of Experience" }
+            { number: "60+", text: "Pieces in Bloom" },
+            { number: "100%", text: "Small-batch" },
+            { number: "500+", text: "Happy Wearers" },
+            { number: "4", text: "Seasonal Drops" }
           ].map((stat, index) => (
             <div 
               key={index} 
