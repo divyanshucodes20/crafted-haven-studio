@@ -59,8 +59,8 @@ const ArtisanStory = () => {
             </div>
             
             <div className="mt-8 flex justify-center lg:justify-start">
-  <Button className="bg-terracotta hover:bg-terracotta/90 text-white btn-hover">
-    Read My Full Story
+  <Button className="bg-terracotta hover:bg-terracotta/90 text-white btn-hover rounded-full uppercase tracking-wider text-sm px-6">
+    Read Our Full Story
   </Button>
 </div>
 
@@ -71,9 +71,9 @@ const ArtisanStory = () => {
               <div className="absolute inset-0 -rotate-3 bg-terracotta/10 rounded-lg"></div>
               <div className="absolute inset-0 rotate-3 bg-coral/10 rounded-lg"></div>
               <img 
-                src="https://images.unsplash.com/photo-1556760544-74068565f05c?auto=format&fit=crop&q=80&w=1000"
-                alt="Artisan at work" 
-                className="relative z-10 w-full h-auto rounded-lg shadow-lg border-4 border-white"
+                src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&q=80&w=1000"
+                alt="Flora studio — fabrics and floral sketches" 
+                className="relative z-10 w-full h-auto rounded-lg shadow-lg border-4 border-paper"
               />
             </div>
           </div>
