@@ -160,8 +160,8 @@ const AboutUs = () => {
             <h3 className="text-2xl font-serif font-medium text-terracotta">Astha Patel</h3>
             <p className="text-navy/70 mb-4">Founder & Creative Director</p>
             <p className="text-navy/80 max-w-sm mx-auto">
-              With over a decade of experience in traditional crafts and modern design, Astha brings 
-              her artistic vision and commitment to authentic craftsmanship to every Flora creation.
+              Astha designs every Flora collection — from the first sketch to the final button.
+              Her love of gardens, textiles and quiet, wearable clothes runs through every piece.
             </p>
           </div>
           {/* <div className="text-center animate-on-scroll opacity-0">
