@@ -113,18 +113,18 @@ const AboutUs = () => {
             {[
               {
                 icon: <Sparkles className="text-terracotta" size={32} />,
-                title: "Authentic Craftsmanship",
-                description: "We honor traditional techniques while embracing innovation, creating pieces with soul and character that can't be mass-produced."
+                title: "Made in Small Batches",
+                description: "Every drop is tiny by design. No dead stock, no shortcuts — just pieces we're proud to send out into the world."
               },
               {
                 icon: <Heart className="text-terracotta" size={32} />,
-                title: "Sustainable Practices",
-                description: "From eco-friendly materials to mindful production, we're committed to minimizing our environmental footprint without compromising on quality."
+                title: "Natural, Breathable Fabrics",
+                description: "Cotton, linen and mulmul, sourced with care. Kind to your skin, kind to the planet, and beautiful to wear all day."
               },
               {
                 icon: <Star className="text-terracotta" size={32} />,
-                title: "Community Connection",
-                description: "We believe in creating more than just products. We're building a community that celebrates creativity, craftsmanship, and conscious consumption."
+                title: "A Community That Grows",
+                description: "Flora is for the people who plant, potter, read on balconies and reach for the same soft kurti on repeat. That's the whole crowd."
               }
             ].map((value, index) => (
               <div key={index} className="bg-white p-6 rounded-lg shadow-md card-hover animate-on-scroll opacity-0">
