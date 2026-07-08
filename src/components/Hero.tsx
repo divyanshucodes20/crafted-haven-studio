@@ -32,11 +32,11 @@ const Hero = () => {
       <div className="container mx-auto px-6 relative z-10">
         <div className="flex flex-col md:flex-row items-center gap-12 md:gap-8">
           <div className="md:w-1/2 space-y-6">
-            <h1 className="text-4xl md:text-6xl font-serif font-semibold leading-tight hero-animate fade-in-left">
-              <span className="text-gradient">Handcrafted</span> Artistry for Your Home
+            <h1 className="text-4xl md:text-6xl font-serif font-medium leading-tight hero-animate fade-in-left">
+              <span className="text-gradient italic">Flora</span> — Clothing that grows with you
             </h1>
             <p className="text-lg md:text-xl text-navy/80 max-w-lg hero-animate fade-in-left">
-              Discover unique, handmade creations that bring warmth and character to your space. Each piece tells a story of craftsmanship and passion.
+              Kurtis, co-ords, shirts and dresses — each piece added to the collection as it blooms. Slow, considered clothing rooted in botanical calm.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 pt-4 md:justify-center items-center lg:justify-start hero-animate fade-in-up">
               <a href="/products">
