@@ -236,53 +236,10 @@ const Cart = () => {
                   </div>
                 </div>
 
-                <div className="mt-4">
-                  <Popover open={isShippingOpen} onOpenChange={setIsShippingOpen}>
-                    <PopoverTrigger asChild>
-                      <Button variant="outline" className="w-full">
-                        {address ? "Edit Shipping Address" : "Add Shipping Address"}
-                      </Button>
-                    </PopoverTrigger>
-                    <PopoverContent className="w-80">
-                      <div className="grid gap-4">
-                        <div className="space-y-2">
-                          <h4 className="font-medium">Shipping Address</h4>
-                          <p className="text-sm text-navy/60">Enter your shipping details to continue with checkout.</p>
-                        </div>
-                        <div className="grid gap-2">
-                          <Label htmlFor="address">Address</Label>
-                          <Input
-                            id="address"
-                            value={address}
-                            onChange={(e) => setAddress(e.target.value)}
-                            className="col-span-3"
-                          />
-                        </div>
-                        <div className="grid grid-cols-2 gap-2">
-                          <div>
-                            <Label htmlFor="city">City</Label>
-                            <Input id="city" value={city} onChange={(e) => setCity(e.target.value)} />
-                          </div>
-                          <div>
-                            <Label htmlFor="state">State</Label>
-                            <Input id="state" value={state} onChange={(e) => setState(e.target.value)} />
-                          </div>
-                        </div>
-                        <div className="grid grid-cols-2 gap-2">
-                          <div>
-                            <Label htmlFor="country">Country</Label>
-                            <Input id="country" value={country} onChange={(e) => setCountry(e.target.value)} />
-                          </div>
-                          <div>
-                            <Label htmlFor="pinCode">Pin Code</Label>
-                            <Input id="pinCode" value={pinCode} onChange={(e) => setPinCode(e.target.value)} />
-                          </div>
-                        </div>
-                        <Button onClick={saveShippingInfoHandler}>Save Address</Button>
-                      </div>
-                    </PopoverContent>
-                  </Popover>
-                </div>
+                <p className="mt-4 text-xs text-navy/60">
+                  You'll choose a shipping address at checkout.
+                </p>
+
               </div>
             </CardContent>
             <CardFooter>
