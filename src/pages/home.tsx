@@ -193,9 +193,9 @@ const Home = () => {
         <FeaturedProducts />
       </div>
       
-      <div ref={storyRef} className="animate-section">
+      {/* <div ref={storyRef} className="animate-section">
         <ArtisanStory />
-      </div>
+      </div> */}
       
       <div ref={testimonialRef} className="animate-section">
         <Testimonials />

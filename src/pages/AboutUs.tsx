@@ -90,7 +90,7 @@ const AboutUs = () => {
               <div className="absolute inset-0 -rotate-3 bg-terracotta/10 rounded-lg"></div>
               <div className="absolute inset-0 rotate-3 bg-coral/10 rounded-lg"></div>
               <img 
-                src="https://images.unsplash.com/photo-1583391733956-6c78276477e2?auto=format&fit=crop&q=80&w=1000"
+                src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&q=80&w=1000"
                 alt="Flora studio — kurtis, suits and hand-block printed fabrics" 
                 className="relative z-10 rounded-lg shadow-lg border-4 border-paper w-full object-cover h-[500px]"
               />
