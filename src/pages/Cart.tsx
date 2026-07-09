@@ -214,7 +214,7 @@ const Cart = () => {
                   <span>₹{total.toFixed(2)}</span>
                 </div>
 
-                <div className="mt-4">
+                {/* <div className="mt-4">
                   <Label htmlFor="coupon">Coupon Code</Label>
                   <div className="flex mt-1">
                     <input
@@ -234,7 +234,7 @@ const Cart = () => {
                         </span>
                       ))}
                   </div>
-                </div>
+                </div> */}
 
                 <p className="mt-4 text-xs text-navy/60">
                   You'll choose a shipping address at checkout.
