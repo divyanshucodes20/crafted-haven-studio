@@ -29,7 +29,7 @@ export const userAPI = createApi({
     return headers;
   },
 }),
-  tagTypes: ["users"],
+  tagTypes: ["users", "addresses"],
   endpoints: (builder) => ({
     login: builder.mutation<MessageResponse, UserLoginReq>({
       query: (user) => ({
