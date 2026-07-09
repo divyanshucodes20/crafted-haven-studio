@@ -26,6 +26,8 @@ const Checkout = lazy(() => import("./pages/Checkout"));
 const Contact = lazy(() => import("./pages/Contact"));
 const WriteReview = lazy(() => import("./pages/WriteReview"));
 const AboutUs = lazy(() => import("./pages/AboutUs"));
+const Profile = lazy(() => import("./pages/Profile"));
+
 
 // Lazy-loaded admin pages
 const AdminLayout = lazy(() => import("./components/admin/AdminLayout"));
