@@ -6,12 +6,22 @@ import {
   AllUserReviewsResponse,
   GetReviewRequest,
 } from "../../types/api-types";
+import { auth } from "../../../firebase";
 
 export const userReviewApi = createApi({
   reducerPath: "userReviewApi",
   baseQuery: fetchBaseQuery({
     baseUrl: `${import.meta.env.VITE_SERVER}/api/v1/userReview/`,
-  }),
+ prepareHeaders: async (headers) => {
+       const token = await auth.currentUser?.getIdToken();
+   
+       if (token) {
+         headers.set("Authorization", `Bearer ${token}`);
+       }
+   
+       return headers;
+     },
+   }),
   tagTypes: ["userReviews"],
   endpoints: (builder) => ({
     writeReview: builder.mutation<MessageResponse, FormData>({
@@ -28,19 +38,19 @@ export const userReviewApi = createApi({
       providesTags: ["userReviews"],
     }),
 
-    getNonUploadedReviews: builder.query<AllUserReviewsResponse, string>({
-      query: (id) => `non-uploaded?id=${id}`,
+    getNonUploadedReviews: builder.query<AllUserReviewsResponse, void>({
+      query: () => `non-uploaded`,
       providesTags: ["userReviews"],
     }),
 
     getReview: builder.query<UserReviewResponse, GetReviewRequest>({
-      query: ({userId,reviewId}) => `${reviewId}?id=${userId}`,
+      query: ({reviewId}) => `${reviewId}`,
       providesTags: ["userReviews"],
     }),
 
-    updateReview: builder.mutation<MessageResponse, { id: string; formData: FormData;userId:string }>({
-      query: ({ id, formData,userId }) => ({
-        url: `${id}?id=${userId}`,
+    updateReview: builder.mutation<MessageResponse, { id: string; formData: FormData }>({
+      query: ({ id, formData }) => ({
+        url: `${id}`,
         method: "PUT",
         body: formData,
       }),
@@ -48,16 +58,16 @@ export const userReviewApi = createApi({
     }),
 
     deleteReview: builder.mutation<MessageResponse, GetReviewRequest>({
-      query: ({userId,reviewId}) => ({
-        url: `${reviewId}?id=${userId}`,
+      query: ({reviewId}) => ({
+        url: `${reviewId}`,
         method: "DELETE",
       }),
       invalidatesTags: ["userReviews"],
     }),
 
     switchUploadedStatus: builder.mutation<MessageResponse, GetReviewRequest>({
-      query: ({userId,reviewId}) => ({
-        url: `switch/${reviewId}?id=${userId}`,
+      query: ({reviewId}) => ({
+        url: `switch/${reviewId}`,
         method: "PUT",
       }),
       invalidatesTags: ["userReviews"],

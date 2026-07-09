@@ -30,7 +30,7 @@ import GenderRatioChart from "@/components/admin/GenderRatioChart";
 
 const Dashboard = () => {
   const { user } = useSelector((state: RootState) => state.userReducer);
-  const { data, isLoading, error } = useStatsQuery(user?._id || "");
+  const { data, isLoading, error } = useStatsQuery();
 
   if (isLoading) {
     return (

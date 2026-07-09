@@ -12,20 +12,30 @@ import {
   SearchProductsResponse,
   UpdateProductRequest,
 } from "../../types/api-types";
+import { auth } from "../../../firebase";
 
 export const productAPI = createApi({
   reducerPath: "productApi",
   baseQuery: fetchBaseQuery({
     baseUrl: `${import.meta.env.VITE_SERVER}/api/v1/product/`,
+  prepareHeaders: async (headers) => {
+      const token = await auth.currentUser?.getIdToken();
+  
+      if (token) {
+        headers.set("Authorization", `Bearer ${token}`);
+      }
+  
+      return headers;
+    },
   }),
   tagTypes: ["product"],
   endpoints: (builder) => ({
-    latestProducts: builder.query<AllProductsResponse, string>({
+    latestProducts: builder.query<AllProductsResponse, void>({
       query: () => "latest",
       providesTags: ["product"],
     }),
-    allProducts: builder.query<AllProductsResponse, string>({
-      query: (id) => `admin-products?id=${id}`,
+    allProducts: builder.query<AllProductsResponse, void>({
+      query: () => `admin-products`,
       providesTags: ["product"],
     }),
     allCategoryProducts: builder.query<AllCategoryProductsResponse, SearchCategoryProductsRequest>({
@@ -59,8 +69,8 @@ export const productAPI = createApi({
     }),
 
     newProduct: builder.mutation<MessageResponse, NewProductRequest>({
-      query: ({ formData, id }) => ({
-        url: `new?id=${id}`,
+      query: ({ formData}) => ({
+        url: `new`,
         method: "POST",
         body: formData,
       }),
@@ -68,8 +78,8 @@ export const productAPI = createApi({
     }),
 
     updateProduct: builder.mutation<MessageResponse, UpdateProductRequest>({
-      query: ({ formData, userId, productId }) => ({
-        url: `${productId}?id=${userId}`,
+      query: ({ formData,productId }) => ({
+        url: `${productId}`,
         method: "PUT",
         body: formData,
       }),
@@ -77,8 +87,8 @@ export const productAPI = createApi({
     }),
 
     deleteProduct: builder.mutation<MessageResponse, DeleteProductRequest>({
-      query: ({ userId, productId }) => ({
-        url: `${productId}?id=${userId}`,
+      query: ({ productId }) => ({
+        url: `${productId}`,
         method: "DELETE",
       }),
       invalidatesTags: ["product"],

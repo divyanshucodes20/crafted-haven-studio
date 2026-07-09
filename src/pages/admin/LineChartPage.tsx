@@ -18,7 +18,7 @@ import {
 
 const LineChartPage = () => {
   const { user } = useSelector((state: RootState) => state.userReducer);
-  const { data, isLoading, error } = useLineQuery(user?._id || "");
+  const { data, isLoading, error } = useLineQuery();
 
   if (isLoading) {
     return (

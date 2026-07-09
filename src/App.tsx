@@ -6,7 +6,7 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ProtectedRoute from "./components/protected-route";
-import { getUser } from "./redux/api/userAPI";
+import { getCurrentUser } from "./redux/api/userAPI";
 import { userExist, userNotExist } from "./redux/reducer/userReducer";
 import { RootState } from "./redux/store";
 import { auth } from "../firebase";
@@ -46,22 +46,28 @@ const App = () => {
   const { user, loading } = useSelector((state: RootState) => state.userReducer);
   const dispatch = useDispatch();
 
-  useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
-      if (firebaseUser) {
-        try {
-          const data = await getUser(firebaseUser.uid);
-          dispatch(userExist(data.user));
-        } catch (e) {
+ useEffect(() => {
+  const unsubscribe = onAuthStateChanged(auth, async (firebaseUser) => {
+    if (firebaseUser) {
+      try {
+        const data = await getCurrentUser();
+        dispatch(userExist(data.user));
+      } catch (error: any) {
+        if (error.response?.status === 404) {
+          // Firebase user exists but profile hasn't been created yet
+          dispatch(userNotExist());
+        } else {
+          console.error(error);
           dispatch(userNotExist());
         }
-      } else {
-        dispatch(userNotExist());
       }
-    });
-  
-    return () => unsubscribe();
-  }, []);
+    } else {
+      dispatch(userNotExist());
+    }
+  });
+
+  return () => unsubscribe();
+}, [dispatch]);
   
 
   return loading ? (

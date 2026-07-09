@@ -8,16 +8,26 @@ import {
   MessageResponse,
   UserResponse,
 } from "../../types/api-types";
-import { User } from "../../types/types";
+import { User, UserLoginReq } from "../../types/types";
+import { auth } from "../../../firebase";
 
 export const userAPI = createApi({
   reducerPath: "userAPI",
   baseQuery: fetchBaseQuery({
-    baseUrl: `${import.meta.env.VITE_SERVER}/api/v1/user/`,
-  }),
+  baseUrl: `${import.meta.env.VITE_SERVER}/api/v1/user/`,
+  prepareHeaders: async (headers) => {
+    const token = await auth.currentUser?.getIdToken();
+
+    if (token) {
+      headers.set("Authorization", `Bearer ${token}`);
+    }
+
+    return headers;
+  },
+}),
   tagTypes: ["users"],
   endpoints: (builder) => ({
-    login: builder.mutation<MessageResponse, User>({
+    login: builder.mutation<MessageResponse, UserLoginReq>({
       query: (user) => ({
         url: "new",
         method: "POST",
@@ -26,34 +36,33 @@ export const userAPI = createApi({
       invalidatesTags: ["users"],
     }),
 
-    existingUser: builder.mutation<MessageResponse, { _id: string }>({
-      query: (user) => ({
+    existingUser: builder.mutation<MessageResponse, void>({
+      query: () => ({
         url: "exist",
         method: "POST",
-        body: user,
       }),
       invalidatesTags: ["users"],
     }),
 
     deleteUser: builder.mutation<MessageResponse, DeleteUserRequest>({
-      query: ({ userId, adminUserId }) => ({
-        url: `delete/${userId}?id=${adminUserId}`,
+      query: ({ userId}) => ({
+        url: `delete/${userId}`,
         method: "DELETE",
       }),
-      invalidatesTags: ["users"],
+      invalidatesTags: ["users"]
     }),
 
-    allUsers: builder.query<AllUsersResponse, string>({
-      query: (id) => `all?id=${id}`,
+    allUsers: builder.query<AllUsersResponse, void>({
+      query: () => `all`,
       providesTags: ["users"],
     }),
     
     sendOneCustomerEmail: builder.mutation<
       MessageResponse,
-      { email: string; subject: string; message: string; userName: string, id: string }
+      { email: string; subject: string; message: string; userName: string}
     >({
       query: (body) => ({
-        url: `../contact/send/one?id=${body.id}`,
+        url: `../contact/send/one`,
         method: "POST",
         body,
       }),
@@ -61,10 +70,10 @@ export const userAPI = createApi({
     
     sendBulkEmail: builder.mutation<
       MessageResponse,
-      { emails: string[]; subject: string; message: string,id: string }
+      { emails: string[]; subject: string; message: string}
     >({
       query: (body) => ({
-        url: `../contact/send/bulk?id=${body.id}`,
+        url: `../contact/send/bulk`,
         method: "POST",
         body,
       }),
@@ -72,16 +81,19 @@ export const userAPI = createApi({
   }),
 });
 
-export const getUser = async (id: string) => {
-  try {
-    const { data }: { data: UserResponse } = await axios.get(
-      `${import.meta.env.VITE_SERVER}/api/v1/user/${id}`
-    );
+export const getCurrentUser = async () => {
+  const token = await auth.currentUser?.getIdToken();
 
-    return data;
-  } catch (error) {
-    throw error;
-  }
+  const { data } = await axios.get(
+    `${import.meta.env.VITE_SERVER}/api/v1/user/me`,
+    {
+      headers: {
+        Authorization: `Bearer ${token}`,
+      },
+    }
+  );
+
+  return data;
 };
 
 export const {

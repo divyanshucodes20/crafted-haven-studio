@@ -111,27 +111,22 @@ export type LineResponse = {
 export type NewReviewRequest = {
   rating: number;
   comment: string;
-  userId?: string;
   productId: string;
 };
 
 export type DeleteReviewRequest = {
-  userId?: string;
   reviewId: string;
 };
 
 export type NewProductRequest = {
-  id: string;
   formData: FormData;
 };
 
 export type UpdateProductRequest = {
-  userId: string;
   productId: string;
   formData: FormData;
 };
 export type DeleteProductRequest = {
-  userId: string;
   productId: string;
 };
 
@@ -140,13 +135,11 @@ export type NewOrderRequest = {
 };
 
 export type UpdateOrderRequest = {
-  userId: string;
   orderId: string;
 };
 
 export type DeleteUserRequest = {
   userId: string;
-  adminUserId: string;
 };
 
 export type AllDiscountResponse = {
@@ -168,7 +161,6 @@ export type PaymentDetailsResponse={
   payment:UserPayment;
 }
 export type PaymentDetailsRequest={
-  userId:string;
   paymentId:string;
 }
 export interface NewUserReviewRequest {
@@ -189,7 +181,6 @@ export interface AllUserReviewsResponse {
   reviews: (NewUserReviewRequest & { _id: string })[];
 }
 export interface GetReviewRequest{
-  userId: string;
   reviewId: string;
 }
 
@@ -214,7 +205,6 @@ export interface AllCouponsResponse {
 
 // Request body for creating a new coupon
 export interface NewCouponRequest {
-  id: string;
   body: {
     code?: string;
     amount?: number;
@@ -228,10 +218,8 @@ export interface UpdateCouponRequest {
     code?: string;
     amount?: number;
   };
-  userId:string
 }
 export interface getCouponRequest {
-  id: string;
   couponId: string;
 }
 export interface ShippingCostResponse {

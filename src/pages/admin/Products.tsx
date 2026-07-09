@@ -30,7 +30,7 @@ const PRODUCTS_PER_PAGE = 10;
 
 const Products = () => {
   const { user } = useSelector((state: RootState) => state.userReducer);
-  const { data, isLoading, error } = useAllProductsQuery(user?._id || "");
+  const { data, isLoading, error } = useAllProductsQuery();
   const [currentPage, setCurrentPage] = useState(1);
 
   if (isLoading) {

@@ -45,7 +45,7 @@ const USERS_PER_PAGE = 5;
 
 const Customers = () => {
   const { user } = useSelector((state: RootState) => state.userReducer);
-  const { data, isLoading, error } = useAllUsersQuery(user?._id || "");
+  const { data, isLoading, error } = useAllUsersQuery();
   const [currentPage, setCurrentPage] = useState(1);
   
   // Email state
@@ -106,7 +106,6 @@ const Customers = () => {
         email: selectedUser.email,
         userName: selectedUser.name,
         subject,
-        id:user._id,
         message
       }).unwrap();
       
@@ -133,7 +132,6 @@ const Customers = () => {
         emails,
         subject,
         message,
-        id:user._id,
       }).unwrap();
       
       toast.success(`Email sent to ${emails.length} customers`);
@@ -398,7 +396,7 @@ const DeleteUserButton = ({ userId, adminId }: { userId: string; adminId: string
 
   const handleDelete = async () => {
     try {
-      const res=await deleteUser({ userId, adminUserId: adminId }).unwrap();
+      const res=await deleteUser({ userId}).unwrap();
       toast.success(res.message||"User deleted successfully");
       setIsDialogOpen(false);
     } catch (error) {

@@ -82,46 +82,48 @@ const Login = () => {
       
       if (tab === "login") {
         // For sign-in, send only _id to the backend
-        res = await existingUser({
-          _id: user.uid,
-        });
+        res=await existingUser();
       } else {
         // For signup, send all user details
-        res = await login({
-          name: user.displayName!,
-          email: user.email!,
-          photo: user.photoURL!,
+        res=await login({
           gender: gender ?? "",
-          role: "user",
           dob: dob ?? "",
-          _id: user.uid,
           contactNumber: signupForm.getValues("contactNumber")
         });
       }
 
+      // if ("data" in res) {
+        // if (res.data) {
+        //   dispatch(
+        //     userExist({
+        //       name: user.displayName!,
+        //       email: user.email!,
+        //       photo: user.photoURL!,
+        //       gender: gender ?? "",
+        //       role: "user",
+        //       dob: dob ?? "",
+        //       _id: user.uid,
+        //       contactNumber: signupForm.getValues("contactNumber")
+        //     })
+          // );
+          // toast.success(res.data.message)
+          // navigate("/");
+        // }
+      // } else {
+      //   const error = res.error as FetchBaseQueryError;
+      //   const message =
+      //     (error.data as MessageResponse).message || "Google login failed";
+      //   toast.error(message);
+      // }
       if ("data" in res) {
-        if (res.data) {
-          dispatch(
-            userExist({
-              name: user.displayName!,
-              email: user.email!,
-              photo: user.photoURL!,
-              gender: gender ?? "",
-              role: "user",
-              dob: dob ?? "",
-              _id: user.uid,
-              contactNumber: signupForm.getValues("contactNumber")
-            })
-          );
-          toast.success(res.data.message)
-          navigate("/");
-        }
-      } else {
-        const error = res.error as FetchBaseQueryError;
-        const message =
-          (error.data as MessageResponse).message || "Google login failed";
-        toast.error(message);
-      }
+  toast.success(res.data.message);
+  navigate("/");
+} else {
+  const error = res.error as FetchBaseQueryError;
+  toast.error(
+    (error.data as MessageResponse)?.message ?? "Google login failed"
+  );
+}
     } catch (error) {
       toast.error("Google login failed. Please try again.");
     }

@@ -135,7 +135,6 @@ const ProductNew = () => {
 
       const response = await newProduct({
         formData,
-        id: user._id
       }).unwrap();
       
       // Use the backend message if available

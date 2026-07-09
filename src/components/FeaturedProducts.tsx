@@ -26,7 +26,7 @@ const FeaturedProducts = () => {
   const isMobile = useIsMobile();
 
   const { data: categoryData, isLoading: loadingCategories } = useCategoriesQuery("");
-  const { data: latestData, isLoading: loadingLatest } = useLatestProductsQuery("");
+  const { data: latestData, isLoading: loadingLatest } = useLatestProductsQuery();
   const { data: categoryFilteredData, isLoading: loadingFiltered } = useAllCategoryProductsQuery(
     {
       category: activeCategory !== "All" ? activeCategory : "",

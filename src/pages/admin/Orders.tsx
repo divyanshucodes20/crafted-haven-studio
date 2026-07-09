@@ -39,15 +39,19 @@ const Orders = () => {
   const [currentPage, setCurrentPage] = useState(1);
 
   // Using different queries based on the active tab
-  const { data: allOrdersData, isLoading: allOrdersLoading } = useAllOrdersQuery(user?._id || "", {
+// Using different queries based on the active tab
+const { data: allOrdersData, isLoading: allOrdersLoading } =
+  useAllOrdersQuery(undefined, {
     skip: !user || activeTab !== "all",
   });
-  
-  const { data: pendingOrdersData, isLoading: pendingOrdersLoading } = useGetNonPaymentOrdersQuery(user?._id || "", {
+
+const { data: pendingOrdersData, isLoading: pendingOrdersLoading } =
+  useGetNonPaymentOrdersQuery(undefined, {
     skip: !user || activeTab !== "pending",
   });
-  
-  const { data: completedOrdersData, isLoading: completedOrdersLoading } = useGetAdminCompletedOrdersQuery(user?._id || "", {
+
+const { data: completedOrdersData, isLoading: completedOrdersLoading } =
+  useGetAdminCompletedOrdersQuery(undefined, {
     skip: !user || activeTab !== "completed",
   });
 

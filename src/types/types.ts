@@ -9,6 +9,12 @@ export type User = {
   contactNumber: string;
 };
 
+export type UserLoginReq = {
+  gender: string;
+  dob: string;
+  contactNumber: string;
+};
+
 export type Product = {
   name: string;
   price: number;

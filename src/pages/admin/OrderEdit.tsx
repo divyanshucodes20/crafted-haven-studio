@@ -34,7 +34,7 @@ const OrderEdit = () => {
     if (!id || !userId) return;
     
     try {
-      const res=await updateOrder({ userId, orderId: id }).unwrap();
+      const res=await updateOrder({ orderId: id }).unwrap();
       toast.success(res.message||"Order status updated successfully");
     } catch (error) {
       toast.error(error.data.message||"Failed to update order status");
@@ -45,7 +45,7 @@ const OrderEdit = () => {
     if (!id || !userId) return;
     
     try {
-      const res=await confirmPayment({ userId, orderId: id }).unwrap();
+      const res=await confirmPayment({ orderId: id }).unwrap();
       toast.success(res.message||"Payment confirmed successfully");
     } catch (error) {
       toast.error(error.data.message||"Failed to confirm payment");
@@ -56,7 +56,7 @@ const OrderEdit = () => {
     if (!id || !userId) return;
     
     try {
-      const res=await deleteOrder({ userId, orderId: id }).unwrap();
+      const res=await deleteOrder({ orderId: id }).unwrap();
       toast.success(res.message||"Order deleted successfully");
       navigate("/admin/orders");
     } catch (error) {

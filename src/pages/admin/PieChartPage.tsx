@@ -21,7 +21,7 @@ const COLORS = [
 
 const PieChartPage = () => {
   const { user } = useSelector((state: RootState) => state.userReducer);
-  const { data, isLoading, error } = usePieQuery(user?._id || "");
+  const { data, isLoading, error } = usePieQuery();
 
   if (isLoading) {
     return (

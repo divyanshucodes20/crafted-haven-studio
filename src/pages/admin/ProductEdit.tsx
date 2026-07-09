@@ -141,7 +141,6 @@ const ProductEdit = () => {
       });
 
       const response = await updateProduct({
-        userId: user._id,
         productId: id,
         formData
       }).unwrap();

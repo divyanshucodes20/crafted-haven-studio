@@ -8,12 +8,22 @@ import {
   ShippingCostResponse,
   UpdateOrderRequest,
 } from "../../types/api-types";
+import { auth } from "../../../firebase";
 
 export const orderApi = createApi({
   reducerPath: "orderApi",
   baseQuery: fetchBaseQuery({
-    baseUrl: `${import.meta.env.VITE_SERVER}/api/v1/order/`,
-  }),
+  baseUrl: `${import.meta.env.VITE_SERVER}/api/v1/order/`,
+  prepareHeaders: async (headers) => {
+    const token = await auth.currentUser?.getIdToken();
+
+    if (token) {
+      headers.set("Authorization", `Bearer ${token}`);
+    }
+
+    return headers;
+  },
+}),
   tagTypes: ["orders"],
   endpoints: (builder) => ({
     newOrder: builder.mutation<MessageResponse, NewOrderRequest>({
@@ -25,25 +35,25 @@ export const orderApi = createApi({
       invalidatesTags: ["orders"],
     }),
     updateOrder: builder.mutation<MessageResponse, UpdateOrderRequest>({
-      query: ({ userId, orderId }) => ({
-        url: `${orderId}?id=${userId}`,
+      query: ({ orderId }) => ({
+        url: `${orderId}`,
         method: "PUT",
       }),
       invalidatesTags: ["orders"],
     }),
     deleteOrder: builder.mutation<MessageResponse, UpdateOrderRequest>({
-      query: ({ userId, orderId }) => ({
-        url: `${orderId}?id=${userId}`,
+      query: ({ orderId }) => ({
+        url: `${orderId}`,
         method: "DELETE",
       }),
       invalidatesTags: ["orders"],
     }),
-    myOrders: builder.query<AllOrdersResponse, string>({
-      query: (id) => `my?user=${id}`,
+    myOrders: builder.query<AllOrdersResponse, void>({
+      query: () => `my`,
       providesTags: ["orders"],
     }),
-    allOrders: builder.query<AllOrdersResponse, string>({
-      query: (id) => `all?id=${id}`,
+    allOrders: builder.query<AllOrdersResponse, void>({
+      query: () => `all`,
       providesTags: ["orders"],
     }),
     orderDetails: builder.query<OrderDetailsResponse, string>({
@@ -51,26 +61,26 @@ export const orderApi = createApi({
       providesTags: ["orders"],
     }),
     confirmPayment: builder.mutation<MessageResponse, UpdateOrderRequest>({
-      query: ({userId,orderId}) => ({
-        url: `confirm/${orderId}?id=${userId}`,
+      query: ({orderId}) => ({
+        url: `confirm/${orderId}`,
         method: "PUT",
       }),
       invalidatesTags: ["orders"],
     }),
-    getNonPaymentOrders: builder.query<AllOrdersResponse, string>({
-      query: (id) => `pending?id=${id}`,
+    getNonPaymentOrders: builder.query<AllOrdersResponse, void>({
+      query: () => `pending`,
       providesTags: ["orders"],
     }),
-    getMyPendingOrders: builder.query<AllOrdersResponse, string>({
-      query: (id) => `my/pending?user=${id}`,
+    getMyPendingOrders: builder.query<AllOrdersResponse, void>({
+      query: () => `my/pending`,
       providesTags: ["orders"],
     }),
-    getMyCompletedOrders: builder.query<AllOrdersResponse, string>({
-      query: (id) => `my/completed?user=${id}`,
+    getMyCompletedOrders: builder.query<AllOrdersResponse, void>({
+      query: () => `my/completed`,
       providesTags: ["orders"],
     }),
-    getAdminCompletedOrders: builder.query<AllOrdersResponse, string>({
-      query: (id) => `completed?id=${id}`,
+    getAdminCompletedOrders: builder.query<AllOrdersResponse, void>({
+      query: () => `completed`,
       providesTags: ["orders"],
     }),
     getShippingCost: builder.query<ShippingCostResponse, ShippingCostRequest>({

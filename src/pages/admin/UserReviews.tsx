@@ -33,7 +33,7 @@ const ITEMS_PER_PAGE = 7;
 const UserReviews = () => {
   const { user } = useSelector((state: RootState) => state.userReducer);
   const { data: uploadedData, isLoading: isLoadingUploaded } = useGetUploadedReviewsQuery();
-  const { data: nonUploadedData, isLoading: isLoadingNonUploaded } = useGetNonUploadedReviewsQuery(user?._id || "");
+  const { data: nonUploadedData, isLoading: isLoadingNonUploaded } = useGetNonUploadedReviewsQuery();
   
   const [switchUploadedStatus] = useSwitchUploadedStatusMutation();
   const [deleteReview] = useDeleteReviewMutation();
@@ -51,7 +51,6 @@ const UserReviews = () => {
   const handleDelete = async () => {
     try {
       const response = await deleteReview({
-        userId: user?._id || "",
         reviewId: selectedReview._id
       }).unwrap();
       
@@ -66,7 +65,6 @@ const UserReviews = () => {
   const handleToggleVisibility = async (review: any) => {
     try {
       const response = await switchUploadedStatus({
-        userId: user?._id || "",
         reviewId: review._id
       }).unwrap();
       

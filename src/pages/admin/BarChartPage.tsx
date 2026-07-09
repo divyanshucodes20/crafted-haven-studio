@@ -18,7 +18,7 @@ import {
 
 const BarChartPage = () => {
   const { user } = useSelector((state: RootState) => state.userReducer);
-  const { data, isLoading, error } = useBarQuery(user?._id || "");
+  const { data, isLoading, error } = useBarQuery();
 
   if (isLoading) {
     return (
