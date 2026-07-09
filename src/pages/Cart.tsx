@@ -7,45 +7,28 @@ import {
   calculatePrice,
   discountApplied,
   removeCartItem,
-  saveShippingInfo,
   saveCoupon,
-  updateShippingCharges,
 } from "@/redux/reducer/cartReducer"
 import { addToCart } from "@/redux/reducer/cartReducer"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Separator } from "@/components/ui/separator"
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Minus, Plus, ShoppingBag, Trash2 } from "lucide-react"
 import { toast } from "sonner"
 import axios from "axios"
 import { VscError } from "react-icons/vsc"
-// import { useGetShippingCostQuery } from "@/redux/api/orderAPI"
 
 const Cart = () => {
   const dispatch = useDispatch()
   const navigate = useNavigate()
-  const { cartItems, subtotal, discount, total, shippingInfo } = useSelector(
+  const { cartItems, subtotal, discount, total } = useSelector(
     (state: RootState) => state.cartReducer,
   )
   const { user } = useSelector((state: RootState) => state.userReducer)
 
   const [couponCode, setCouponCode] = useState<string>("")
-  const [isShippingOpen, setIsShippingOpen] = useState<boolean>(false)
   const [isValidCouponCode, setIsValidCouponCode] = useState(false)
-  // const [isCalculatingShipping, setIsCalculatingShipping] = useState(false)
-
-  const [address, setAddress] = useState(shippingInfo.address || "")
-  const [city, setCity] = useState(shippingInfo.city || "")
-  const [state, setState] = useState(shippingInfo.state || "")
-  const [country, setCountry] = useState(shippingInfo.country || "")
-  const [pinCode, setPinCode] = useState(shippingInfo.pinCode || "")
-
-  // const totalWeight = cartItems.reduce((acc, item) => {
-  //   return acc + item.weight * item.quantity
-  // }, 0)
 
   useEffect(() => {
     dispatch(calculatePrice())
@@ -79,42 +62,25 @@ const Cart = () => {
   }, [couponCode])
 
   const incrementHandler = (cartItem) => {
-    dispatch(
-      addToCart({
-        ...cartItem,
-        quantity: cartItem.quantity + 1,
-      }),
-    )
+    dispatch(addToCart({ ...cartItem, quantity: cartItem.quantity + 1 }))
   }
 
   const decrementHandler = (cartItem) => {
     if (cartItem.quantity > 1) {
-      dispatch(
-        addToCart({
-          ...cartItem,
-          quantity: cartItem.quantity - 1,
-        }),
-      )
+      dispatch(addToCart({ ...cartItem, quantity: cartItem.quantity - 1 }))
     }
   }
+
   const checkoutHandler = () => {
     if (!user) {
       toast.error("Please login to checkout")
       navigate("/login")
       return
     }
-
-    if (!address || !city || !state || !country || !pinCode) {
-      toast.error("Please add shipping details")
-      setIsShippingOpen(true)
-      return
-    }
-
     if (cartItems.length === 0) {
       toast.error("Your cart is empty")
       return
     }
-
     navigate("/checkout")
   }
 
@@ -123,50 +89,7 @@ const Cart = () => {
     toast.success("Item removed from cart")
   }
 
-  const saveShippingInfoHandler = () => {
-    if (!address || !city || !state || !country || !pinCode) {
-      toast.error("Please fill all shipping details")
-      return
-    }
 
-    if (address.trim().length < 3 || city.trim().length < 2 || pinCode.trim().length < 4) {
-      toast.error("Please enter valid shipping details")
-      return
-    }
-
-    dispatch(
-      saveShippingInfo({
-        address,
-        city,
-        state,
-        country,
-        pinCode,
-      }),
-    )
-
-    // setIsCalculatingShipping(true)
-    setIsShippingOpen(false)
-    // toast.success("Calculating shipping cost...")
-  }
-
-  // const { data: shippingCostData, isLoading: isLoadingShipping } = useGetShippingCostQuery(
-  //   {
-  //     shippingInfo: {
-  //       destination_postal_code: Number(pinCode),
-  //       weight: totalWeight,
-  //     },
-  //   },
-  //   {
-  //     skip: !pinCode || pinCode.length !== 6 || !address || cartItems.length === 0 || totalWeight <= 0,
-  //   },
-  // )
-
-  // useEffect(() => {
-  //   if (shippingCostData) {
-  //     dispatch(updateShippingCharges(shippingCostData.rate))
-  //     setIsCalculatingShipping(false)
-  //   }
-  // }, [shippingCostData, dispatch])
 
   if (cartItems.length === 0) {
     return (
