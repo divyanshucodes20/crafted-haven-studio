@@ -7,45 +7,28 @@ import {
   calculatePrice,
   discountApplied,
   removeCartItem,
-  saveShippingInfo,
   saveCoupon,
-  updateShippingCharges,
 } from "@/redux/reducer/cartReducer"
 import { addToCart } from "@/redux/reducer/cartReducer"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
-import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Separator } from "@/components/ui/separator"
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover"
 import { Minus, Plus, ShoppingBag, Trash2 } from "lucide-react"
 import { toast } from "sonner"
 import axios from "axios"
 import { VscError } from "react-icons/vsc"
-// import { useGetShippingCostQuery } from "@/redux/api/orderAPI"
 
 const Cart = () => {
   const dispatch = useDispatch()
   const navigate = useNavigate()
-  const { cartItems, subtotal, discount, total, shippingInfo } = useSelector(
+  const { cartItems, subtotal, discount, total } = useSelector(
     (state: RootState) => state.cartReducer,
   )
   const { user } = useSelector((state: RootState) => state.userReducer)
 
   const [couponCode, setCouponCode] = useState<string>("")
-  const [isShippingOpen, setIsShippingOpen] = useState<boolean>(false)
   const [isValidCouponCode, setIsValidCouponCode] = useState(false)
-  // const [isCalculatingShipping, setIsCalculatingShipping] = useState(false)
-
-  const [address, setAddress] = useState(shippingInfo.address || "")
-  const [city, setCity] = useState(shippingInfo.city || "")
-  const [state, setState] = useState(shippingInfo.state || "")
-  const [country, setCountry] = useState(shippingInfo.country || "")
-  const [pinCode, setPinCode] = useState(shippingInfo.pinCode || "")
-
-  // const totalWeight = cartItems.reduce((acc, item) => {
-  //   return acc + item.weight * item.quantity
-  // }, 0)
 
   useEffect(() => {
     dispatch(calculatePrice())
@@ -79,42 +62,25 @@ const Cart = () => {
   }, [couponCode])
 
   const incrementHandler = (cartItem) => {
-    dispatch(
-      addToCart({
-        ...cartItem,
-        quantity: cartItem.quantity + 1,
-      }),
-    )
+    dispatch(addToCart({ ...cartItem, quantity: cartItem.quantity + 1 }))
   }
 
   const decrementHandler = (cartItem) => {
     if (cartItem.quantity > 1) {
-      dispatch(
-        addToCart({
-          ...cartItem,
-          quantity: cartItem.quantity - 1,
-        }),
-      )
+      dispatch(addToCart({ ...cartItem, quantity: cartItem.quantity - 1 }))
     }
   }
+
   const checkoutHandler = () => {
     if (!user) {
       toast.error("Please login to checkout")
       navigate("/login")
       return
     }
-
-    if (!address || !city || !state || !country || !pinCode) {
-      toast.error("Please add shipping details")
-      setIsShippingOpen(true)
-      return
-    }
-
     if (cartItems.length === 0) {
       toast.error("Your cart is empty")
       return
     }
-
     navigate("/checkout")
   }
 
@@ -123,50 +89,7 @@ const Cart = () => {
     toast.success("Item removed from cart")
   }
 
-  const saveShippingInfoHandler = () => {
-    if (!address || !city || !state || !country || !pinCode) {
-      toast.error("Please fill all shipping details")
-      return
-    }
 
-    if (address.trim().length < 3 || city.trim().length < 2 || pinCode.trim().length < 4) {
-      toast.error("Please enter valid shipping details")
-      return
-    }
-
-    dispatch(
-      saveShippingInfo({
-        address,
-        city,
-        state,
-        country,
-        pinCode,
-      }),
-    )
-
-    // setIsCalculatingShipping(true)
-    setIsShippingOpen(false)
-    // toast.success("Calculating shipping cost...")
-  }
-
-  // const { data: shippingCostData, isLoading: isLoadingShipping } = useGetShippingCostQuery(
-  //   {
-  //     shippingInfo: {
-  //       destination_postal_code: Number(pinCode),
-  //       weight: totalWeight,
-  //     },
-  //   },
-  //   {
-  //     skip: !pinCode || pinCode.length !== 6 || !address || cartItems.length === 0 || totalWeight <= 0,
-  //   },
-  // )
-
-  // useEffect(() => {
-  //   if (shippingCostData) {
-  //     dispatch(updateShippingCharges(shippingCostData.rate))
-  //     setIsCalculatingShipping(false)
-  //   }
-  // }, [shippingCostData, dispatch])
 
   if (cartItems.length === 0) {
     return (
@@ -313,53 +236,10 @@ const Cart = () => {
                   </div>
                 </div>
 
-                <div className="mt-4">
-                  <Popover open={isShippingOpen} onOpenChange={setIsShippingOpen}>
-                    <PopoverTrigger asChild>
-                      <Button variant="outline" className="w-full">
-                        {address ? "Edit Shipping Address" : "Add Shipping Address"}
-                      </Button>
-                    </PopoverTrigger>
-                    <PopoverContent className="w-80">
-                      <div className="grid gap-4">
-                        <div className="space-y-2">
-                          <h4 className="font-medium">Shipping Address</h4>
-                          <p className="text-sm text-navy/60">Enter your shipping details to continue with checkout.</p>
-                        </div>
-                        <div className="grid gap-2">
-                          <Label htmlFor="address">Address</Label>
-                          <Input
-                            id="address"
-                            value={address}
-                            onChange={(e) => setAddress(e.target.value)}
-                            className="col-span-3"
-                          />
-                        </div>
-                        <div className="grid grid-cols-2 gap-2">
-                          <div>
-                            <Label htmlFor="city">City</Label>
-                            <Input id="city" value={city} onChange={(e) => setCity(e.target.value)} />
-                          </div>
-                          <div>
-                            <Label htmlFor="state">State</Label>
-                            <Input id="state" value={state} onChange={(e) => setState(e.target.value)} />
-                          </div>
-                        </div>
-                        <div className="grid grid-cols-2 gap-2">
-                          <div>
-                            <Label htmlFor="country">Country</Label>
-                            <Input id="country" value={country} onChange={(e) => setCountry(e.target.value)} />
-                          </div>
-                          <div>
-                            <Label htmlFor="pinCode">Pin Code</Label>
-                            <Input id="pinCode" value={pinCode} onChange={(e) => setPinCode(e.target.value)} />
-                          </div>
-                        </div>
-                        <Button onClick={saveShippingInfoHandler}>Save Address</Button>
-                      </div>
-                    </PopoverContent>
-                  </Popover>
-                </div>
+                <p className="mt-4 text-xs text-navy/60">
+                  You'll choose a shipping address at checkout.
+                </p>
+
               </div>
             </CardContent>
             <CardFooter>

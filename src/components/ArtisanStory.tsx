@@ -71,10 +71,11 @@ const ArtisanStory = () => {
               <div className="absolute inset-0 -rotate-3 bg-terracotta/10 rounded-lg"></div>
               <div className="absolute inset-0 rotate-3 bg-coral/10 rounded-lg"></div>
               <img 
-                src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&q=80&w=1000"
-                alt="Flora studio — fabrics and floral sketches" 
+                src="https://images.unsplash.com/photo-1594612173925-5fc55a1a0b1b?auto=format&fit=crop&q=80&w=1000"
+                alt="Flora — woman in a soft hand-block printed kurti" 
                 className="relative z-10 w-full h-auto rounded-lg shadow-lg border-4 border-paper"
               />
+
             </div>
           </div>
         </div>

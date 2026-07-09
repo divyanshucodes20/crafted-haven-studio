@@ -68,14 +68,14 @@ const Navbar: React.FC<NavbarProps> = ({ user }) => {
                   />
                 </button>
                 {dropdownOpen && (
-                  <div className="absolute right-0 mt-2 w-36 bg-white border rounded-md shadow-md z-50">
-                    <Link
-                      to="/orders"
-                      className="block px-4 py-2 text-sm text-navy hover:bg-cream"
-                      onClick={() => setDropdownOpen(false)}
-                    >
+                  <div className="absolute right-0 mt-2 w-40 bg-white border rounded-md shadow-md z-50">
+                    <Link to="/profile" className="block px-4 py-2 text-sm text-navy hover:bg-cream" onClick={() => setDropdownOpen(false)}>
+                      My Profile
+                    </Link>
+                    <Link to="/orders" className="block px-4 py-2 text-sm text-navy hover:bg-cream" onClick={() => setDropdownOpen(false)}>
                       My Orders
                     </Link>
+
                     {user.role === "admin" && (
                       <Link
                         to="/admin/dashboard"
@@ -139,14 +139,14 @@ const Navbar: React.FC<NavbarProps> = ({ user }) => {
                   />
                 </button>
                 {dropdownOpen && (
-                  <div className="absolute right-0 mt-2 w-36 bg-white border rounded-md shadow-md z-50">
-                    <Link
-                      to="/orders"
-                      className="block px-4 py-2 text-sm text-navy hover:bg-cream"
-                      onClick={() => setDropdownOpen(false)}
-                    >
+                  <div className="absolute right-0 mt-2 w-40 bg-white border rounded-md shadow-md z-50">
+                    <Link to="/profile" className="block px-4 py-2 text-sm text-navy hover:bg-cream" onClick={() => setDropdownOpen(false)}>
+                      My Profile
+                    </Link>
+                    <Link to="/orders" className="block px-4 py-2 text-sm text-navy hover:bg-cream" onClick={() => setDropdownOpen(false)}>
                       My Orders
                     </Link>
+
                     {user.role === "admin" && (
                       <Link
                         to="/admin/dashboard"

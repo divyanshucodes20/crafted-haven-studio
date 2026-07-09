@@ -8,8 +8,12 @@ import {
   MessageResponse,
   UserResponse,
 } from "../../types/api-types";
-import { User, UserLoginReq } from "../../types/types";
+import { User, UserLoginReq, ShippingAddress, ShippingAddressInput } from "../../types/types";
 import { auth } from "../../../firebase";
+
+type AddressesResponse = { success: boolean; addresses: ShippingAddress[] };
+type AddressMutationResponse = { success: boolean; message: string; addresses: ShippingAddress[] };
+
 
 export const userAPI = createApi({
   reducerPath: "userAPI",
@@ -25,7 +29,7 @@ export const userAPI = createApi({
     return headers;
   },
 }),
-  tagTypes: ["users"],
+  tagTypes: ["users", "addresses"],
   endpoints: (builder) => ({
     login: builder.mutation<MessageResponse, UserLoginReq>({
       query: (user) => ({
@@ -78,8 +82,44 @@ export const userAPI = createApi({
         body,
       }),
     }),
+
+    getMyAddresses: builder.query<AddressesResponse, void>({
+      query: () => `me/addresses`,
+      providesTags: ["addresses"],
+    }),
+    addAddress: builder.mutation<AddressMutationResponse, ShippingAddressInput>({
+      query: (body) => ({
+        url: `me/addresses`,
+        method: "POST",
+        body,
+      }),
+      invalidatesTags: ["addresses"],
+    }),
+    editAddress: builder.mutation<AddressMutationResponse, { addressId: string; body: Partial<ShippingAddressInput> }>({
+      query: ({ addressId, body }) => ({
+        url: `me/addresses/${addressId}`,
+        method: "PUT",
+        body,
+      }),
+      invalidatesTags: ["addresses"],
+    }),
+    deleteAddress: builder.mutation<AddressMutationResponse, { addressId: string }>({
+      query: ({ addressId }) => ({
+        url: `me/addresses/${addressId}`,
+        method: "DELETE",
+      }),
+      invalidatesTags: ["addresses"],
+    }),
+    setDefaultAddress: builder.mutation<AddressMutationResponse, { addressId: string }>({
+      query: ({ addressId }) => ({
+        url: `me/addresses/${addressId}/default`,
+        method: "PATCH",
+      }),
+      invalidatesTags: ["addresses"],
+    }),
   }),
 });
+
 
 export const getCurrentUser = async () => {
   const token = await auth.currentUser?.getIdToken();
@@ -103,4 +143,10 @@ export const {
   useDeleteUserMutation,
   useSendOneCustomerEmailMutation,
   useSendBulkEmailMutation,
+  useGetMyAddressesQuery,
+  useAddAddressMutation,
+  useEditAddressMutation,
+  useDeleteAddressMutation,
+  useSetDefaultAddressMutation,
 } = userAPI;
+

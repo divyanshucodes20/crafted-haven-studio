@@ -56,10 +56,11 @@ const Hero = () => {
               <div className="absolute -top-4 -left-4 w-full h-full bg-gradient-to-br from-coral to-terracotta rounded-full opacity-20"></div>
               <div className="absolute inset-0 rounded-full overflow-hidden border-4 border-paper shadow-xl hero-image">
                 <img 
-                  src="https://images.unsplash.com/photo-1618375569909-3c8616cf7733?auto=format&fit=crop&q=80&w=1000"
-                  alt="Flora — woman in a soft floral cotton kurti" 
+                  src="https://images.unsplash.com/photo-1610030006870-7ded49f74d40?auto=format&fit=crop&q=80&w=1000"
+                  alt="Woman in a hand-block printed cotton suit set from Flora" 
                   className="w-full h-full object-cover"
                 />
+
               </div>
             </div>
           </div>

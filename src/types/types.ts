@@ -1,3 +1,22 @@
+export type ShippingAddress = {
+  _id: string;
+  fullName: string;
+  contactNumber: string;
+  addressLine1: string;
+  addressLine2?: string;
+  landmark?: string;
+  city: string;
+  state: string;
+  country: string;
+  pinCode: string;
+  addressType: "Home" | "Office" | "Other";
+  isDefault: boolean;
+};
+
+export type ShippingAddressInput = Omit<ShippingAddress, "_id" | "isDefault"> & {
+  isDefault?: boolean;
+};
+
 export type User = {
   name: string;
   email: string;
@@ -7,7 +26,9 @@ export type User = {
   dob: string;
   _id: string;
   contactNumber: string;
+  shippingAddresses?: ShippingAddress[];
 };
+
 
 export type UserLoginReq = {
   gender: string;
