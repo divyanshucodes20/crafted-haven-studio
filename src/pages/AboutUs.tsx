@@ -56,7 +56,7 @@ const AboutUs = () => {
             <h2 className="text-3xl md:text-4xl font-serif font-bold text-terracotta mb-6">Our Journey</h2>
             <p className="text-lg mb-6 text-navy/80">
               Flora began in 2018 as a small studio full of fabric swatches and pressed flowers.
-              Astha started stitching kurtis for friends — botanical prints, easy silhouettes, the kind of clothes
+              Sakshi started stitching kurtis for friends — botanical prints, easy silhouettes, the kind of clothes
               you actually reach for on a Sunday morning.
             </p>
             <p className="text-lg mb-6 text-navy/80">
@@ -154,14 +154,14 @@ const AboutUs = () => {
               <div className="absolute inset-0 -rotate-6 bg-terracotta/10 rounded-full"></div>
               <img 
                 src="https://images.unsplash.com/photo-1580489944761-15a19d654956?auto=format&fit=crop&q=80&w=500"
-                alt="Astha Patel, Founder" 
+                alt="Sakshi Patel, Founder" 
                 className="w-48 h-48 object-cover rounded-full mx-auto relative border-4 border-white shadow-lg"
               />
             </div>
-            <h3 className="text-2xl font-serif font-medium text-terracotta">Astha Patel</h3>
+            <h3 className="text-2xl font-serif font-medium text-terracotta">Sakshi Patel</h3>
             <p className="text-navy/70 mb-4">Founder & Creative Director</p>
             <p className="text-navy/80 max-w-sm mx-auto">
-              Astha designs every Flora collection — from the first sketch to the final button.
+              Sakshi designs every Flora collection — from the first sketch to the final button.
               Her love of gardens, textiles and quiet, wearable clothes runs through every piece.
             </p>
           </div>

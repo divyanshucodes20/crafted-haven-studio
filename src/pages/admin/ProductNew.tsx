@@ -34,7 +34,7 @@ const productSchema = z.object({
   name: z.string().min(3, "Product name must be at least 3 characters"),
   description: z.string().min(10, "Description must be at least 10 characters"),
   price: z.coerce.number().min(0.01, "Price must be greater than 0"),
-  weightInKg: z.coerce.number().min(0.1, "Weight must be greater than 0"),
+  // weightInKg: z.coerce.number().min(0.1, "Weight must be greater than 0"),
   isCustomized: z.boolean().default(false),
   categories: z.array(z.string()).min(1, "Select at least one category"),
 });
@@ -59,7 +59,7 @@ const ProductNew = () => {
       name: "",
       description: "",
       price: 0,
-      weightInKg: 0,
+      // weightInKg: 0,
       isCustomized: false,
       categories: [],
     },
@@ -121,7 +121,7 @@ const ProductNew = () => {
       formData.append("name", values.name);
       formData.append("description", values.description);
       formData.append("price", values.price.toString());
-      formData.append("weight", values.weightInKg.toString());
+      // formData.append("weight", values.weightInKg.toString());
       formData.append("isCustomized", values.isCustomized.toString());
       
       // Append each category separately
@@ -248,7 +248,7 @@ const ProductNew = () => {
                       </FormItem>
                     )}
                   />
-                  <FormField
+                  {/* <FormField
                     control={form.control}
                     name="weightInKg"
                     render={({ field }) => (
@@ -260,7 +260,7 @@ const ProductNew = () => {
                         <FormMessage />
                       </FormItem>
                     )}
-                  />
+                  /> */}
                 </div>
                 
                 <FormField

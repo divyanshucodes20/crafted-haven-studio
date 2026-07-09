@@ -89,7 +89,7 @@ const ProductDetails = () => {
         price: product.price,
         quantity,
         photo: product.photos[0].url,
-        weight: product.weight,
+        // weight: product.weight,
         isCustomized: product.isCustomized,
       })
     );

@@ -14,7 +14,7 @@ const ArtisanStory = () => {
             
             <div className="space-y-5 text-navy/80">
               <p>
-                Hello — I'm Astha, the founder and designer behind Flora. What began as sketches of vines and 
+                Hello — I'm Sakshi, the founder and designer behind Flora. What began as sketches of vines and 
                 pressed flowers has grown into a small, slow clothing label rooted in botanical calm.
               </p>
               

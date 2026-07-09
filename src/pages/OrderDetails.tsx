@@ -178,7 +178,7 @@ const OrderDetails = () => {
                 </p>
               </div>
               
-              {order.paymentRefId && (
+              {/* {order.paymentRefId && (
                 <div>
                   <h3 className="font-medium mb-3">Payment Details</h3>
                   <p className="text-navy/70">
@@ -190,7 +190,7 @@ const OrderDetails = () => {
                     </Badge>
                   )}
                 </div>
-              )}
+              )} */}
             </div>
 
             <Separator />

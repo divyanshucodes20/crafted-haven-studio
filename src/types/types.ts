@@ -40,7 +40,7 @@ export type Product = {
   name: string;
   price: number;
   categories: string[];
-  weight: number;
+  // weight: number;
   description: string;
   isCustomized: boolean;
   photos: {
@@ -67,7 +67,7 @@ export type ShippingInfo = {
   city: string;
   state: string;
   country: string;
-  pinCode: string;
+  pinCode: number;
 };
 
 export type CartItem = {
@@ -76,7 +76,7 @@ export type CartItem = {
   name: string;
   price: number;
   quantity: number;
-  weight: number;
+  // weight: number;
   isCustomized?: boolean;
   customizedUserName?: string;
   customizedUserDescription?: string;
@@ -98,8 +98,10 @@ export type Order = {
   };
   _id: string;
   paymentStatus: "Pending" | "Completed";
-  paymentScreenShot: string;
-  paymentRefId: string;
+  // paymentScreenShot: string;
+  // paymentRefId: string;
+createdAt: string;
+updatedAt: string;
 };
 
 export type CategoryCount = {

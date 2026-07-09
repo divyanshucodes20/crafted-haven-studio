@@ -205,11 +205,13 @@ const OrdersTable = ({
             <TableHead>Quantity</TableHead>
             <TableHead>Status</TableHead>
             <TableHead>Payment</TableHead>
+            <TableHead>Order Date</TableHead>
             <TableHead className="w-24">Actions</TableHead>
           </TableRow>
         </TableHeader>
         <TableBody>
           {orders.map((order) => (
+            console.log("Rendering order:", order),  // Debugging line to check order data
             <TableRow key={order._id}>
               <TableCell className="font-medium">
                 {order._id.substring(0, 8)}...
@@ -242,6 +244,7 @@ const OrdersTable = ({
                   {order.paymentStatus}
                 </Badge>
               </TableCell>
+              <TableCell>{new Date(order.createdAt).toLocaleDateString()}</TableCell>
               <TableCell>
                 <Link to={`/admin/orders/${order._id}`}>
                   <Button variant="outline" size="sm">

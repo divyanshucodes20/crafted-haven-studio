@@ -145,7 +145,7 @@ const OrderEdit = () => {
               </div>
             ))}
 
-            {/* Payment Screenshot if available */}
+            {/* Payment Screenshot if available
             {order.paymentScreenShot && (
               <div className="mt-6">
                 <h3 className="font-medium mb-2">Payment Screenshot</h3>
@@ -160,7 +160,7 @@ const OrderEdit = () => {
                   <p className="mt-2 text-sm">Reference ID: {order.paymentRefId}</p>
                 )}
               </div>
-            )}
+            )} */}
           </CardContent>
         </Card>
 

@@ -7,7 +7,7 @@ import {
   useGetMyPendingOrdersQuery, 
   useGetMyCompletedOrdersQuery 
 } from "@/redux/api/orderAPI";
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
@@ -111,13 +111,9 @@ const OrderCard = ({ order }: { order: any }) => (
       </div>
     </CardContent>
     <CardFooter className="bg-gray-50 flex justify-end">
-      <Button
-        variant="outline"
-        className="border-terracotta text-terracotta"
-        onClick={() => window.location.href = `/orders/${order._id}`}
-      >
-        View Details
-      </Button>
+      <Link to={`/orders/${order._id}`}>
+  <Button>View Details</Button>
+</Link>
     </CardFooter>
   </Card>
 );

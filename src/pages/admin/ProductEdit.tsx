@@ -35,7 +35,7 @@ const productSchema = z.object({
   name: z.string().min(3, "Product name must be at least 3 characters"),
   description: z.string().min(10, "Description must be at least 10 characters"),
   price: z.coerce.number().min(0.01, "Price must be greater than 0"),
-  weightInKg: z.coerce.number().min(0.01, "Weight must be greater than 0"),
+  // weightInKg: z.coerce.number().min(0.01, "Weight must be greater than 0"),
   isCustomized: z.boolean().default(false),
   categories: z.array(z.string()).min(1, "Select at least one category"),
 });
@@ -63,7 +63,7 @@ const ProductEdit = () => {
       name: "",
       description: "",
       price: 0,
-      weightInKg: 0,
+      // weightInKg: 0,
       isCustomized: false,
       categories: [],
     },
@@ -71,7 +71,7 @@ const ProductEdit = () => {
       name: productData.product.name || "",
       description: productData.product.description || "",
       price: productData.product.price || 0,
-      weightInKg: productData.product.weight || 0,
+      // weightInKg: productData.product.weight || 0,
       isCustomized: productData.product.isCustomized || false,
       categories: productData.product.categories || [],
     } : undefined
@@ -128,7 +128,7 @@ const ProductEdit = () => {
       formData.append("name", values.name);
       formData.append("description", values.description);
       formData.append("price", values.price.toString());
-      formData.append("weight", values.weightInKg.toString());
+      // formData.append("weight", values.weightInKg.toString());
       formData.append("isCustomized", values.isCustomized.toString());
       
       // Append each category separately
@@ -271,7 +271,7 @@ const ProductEdit = () => {
                       </FormItem>
                     )}
                   />
-                  <FormField
+                  {/* <FormField
                     control={form.control}
                     name="weightInKg"
                     render={({ field }) => (
@@ -283,7 +283,7 @@ const ProductEdit = () => {
                         <FormMessage />
                       </FormItem>
                     )}
-                  />
+                  /> */}
                 </div>
 
                 <FormField
