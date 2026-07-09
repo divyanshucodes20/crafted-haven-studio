@@ -143,4 +143,10 @@ export const {
   useDeleteUserMutation,
   useSendOneCustomerEmailMutation,
   useSendBulkEmailMutation,
+  useGetMyAddressesQuery,
+  useAddAddressMutation,
+  useEditAddressMutation,
+  useDeleteAddressMutation,
+  useSetDefaultAddressMutation,
 } = userAPI;
+
