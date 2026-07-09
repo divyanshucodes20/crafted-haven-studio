@@ -122,6 +122,15 @@ const App = () => {
             }
           />
           <Route
+            path="/profile"
+            element={
+              <ProtectedRoute isAuthenticated={!!user}>
+                <Profile />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
             path="/checkout"
             element={
               <ProtectedRoute isAuthenticated={!!user}>
