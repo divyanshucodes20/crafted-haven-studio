@@ -9,18 +9,18 @@ import { Heart, ShoppingBag, ArrowLeft, ArrowRight } from "lucide-react";
 import { addToCart, calculatePrice } from "@/redux/reducer/cartReducer";
 import { toast } from "sonner";
 import { useIsMobile } from "@/hooks/use-mobile";
-import { 
-  Carousel, 
-  CarouselContent, 
-  CarouselItem, 
-  CarouselPrevious, 
-  CarouselNext 
+import {
+  Carousel,
+  CarouselContent,
+  CarouselItem,
+  CarouselPrevious,
+  CarouselNext,
+  type CarouselApi,
 } from "@/components/ui/carousel";
 import { Product } from "@/types/types";
 
 const FeaturedProducts = () => {
   const [activeCategory, setActiveCategory] = useState("All");
-  const [currentProductIndex, setCurrentProductIndex] = useState(0);
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const isMobile = useIsMobile();
@@ -44,25 +44,18 @@ const FeaturedProducts = () => {
   const maxCategories = isMobile ? 4 : 6;
   const allCategories = ["All", ...(categoryData?.categories || [])];
   const categories = allCategories.slice(0, maxCategories);
-  const carouselRef = useRef(null);
+  const [api, setApi] = useState<CarouselApi>();
 
   // Auto-scroll for mobile carousel
   useEffect(() => {
-    if (isMobile && products.length > 1) {
-      const interval = setInterval(() => {
-        setCurrentProductIndex((prev) => {
-          const newIndex = (prev + 1) % products.length;
-          if (carouselRef.current) {
-            const items = carouselRef.current.querySelectorAll('[data-carousel-item]');
-            items[newIndex]?.scrollIntoView({ behavior: "smooth", inline: "center" });
-          }
-          return newIndex;
-        });
-      }, 2000);
-  
-      return () => clearInterval(interval);
-    }
-  }, [isMobile, products.length]);
+  if (!api || !isMobile || products.length <= 1) return;
+
+  const interval = setInterval(() => {
+    api.scrollNext();
+  }, 3000);
+
+  return () => clearInterval(interval);
+}, [api, isMobile, products.length]);
 
   const addToCartHandler = (product:Product) => {
     dispatch(
@@ -115,10 +108,10 @@ const FeaturedProducts = () => {
             {/* Mobile View - Carousel with single item visible */}
             {isMobile ? (
               <div className="md:hidden">
-                <Carousel>
-                  <CarouselContent ref={carouselRef}>
+                <Carousel setApi={setApi}>
+                  <CarouselContent>
                     {products.map((product) => (
-                      <CarouselItem key={product._id}data-carousel-item>
+                      <CarouselItem key={product._id}>
                         <Card className="border-sage/20 overflow-hidden card-hover">
                           <div className="relative h-64 overflow-hidden">
                             <img 

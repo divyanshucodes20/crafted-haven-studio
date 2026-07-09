@@ -27,7 +27,7 @@ const Shop = () => {
   const dispatch = useDispatch();
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState<string>("");
-  const [price, setPrice] = useState<number>(500);
+  const [price, setPrice] = useState<number>(3500);
   const [sort, setSort] = useState<string>("none");
   const [page, setPage] = useState(1);
 
@@ -166,7 +166,7 @@ const Shop = () => {
                 onClick={() => {
                   setSearch("");
                   setCategory("");
-                  setPrice(500);
+                  setPrice(3500);
                   setSort("none");
                 }}
                 className="bg-terracotta hover:bg-terracotta/90"
