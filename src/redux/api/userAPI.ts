@@ -8,8 +8,12 @@ import {
   MessageResponse,
   UserResponse,
 } from "../../types/api-types";
-import { User, UserLoginReq } from "../../types/types";
+import { User, UserLoginReq, ShippingAddress, ShippingAddressInput } from "../../types/types";
 import { auth } from "../../../firebase";
+
+type AddressesResponse = { success: boolean; addresses: ShippingAddress[] };
+type AddressMutationResponse = { success: boolean; message: string; addresses: ShippingAddress[] };
+
 
 export const userAPI = createApi({
   reducerPath: "userAPI",
