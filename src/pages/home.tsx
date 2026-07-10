@@ -1,7 +1,7 @@
 
 import React, { useEffect, useRef } from "react";
 import Hero from "@/components/Hero";
-import FeaturedProducts from "@/components/FeaturedProducts";
+import CategoryShowcase from "@/components/CategoryShowcase";
 import ArtisanStory from "@/components/ArtisanStory";
 import Testimonials from "@/components/Testimonials";
 
@@ -190,7 +190,7 @@ const Home = () => {
       </div>
       
       <div ref={featuredRef} className="animate-section">
-        <FeaturedProducts />
+        <CategoryShowcase />
       </div>
       
       {/* <div ref={storyRef} className="animate-section">
