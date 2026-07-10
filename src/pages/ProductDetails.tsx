@@ -125,7 +125,8 @@ const ProductDetails = () => {
             <img
               src={product.photos[currentImageIndex].url}
               alt={product.name}
-              className="w-full h-full object-cover"
+              onClick={() => setLightboxOpen(true)}
+              className="w-full h-full object-cover cursor-zoom-in"
             />
 
             {product.photos.length > 1 && (
