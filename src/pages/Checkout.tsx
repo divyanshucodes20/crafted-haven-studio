@@ -152,7 +152,7 @@ const Checkout = () => {
         const orderId = response.data.orderId;
         setPlacedOrderId(orderId);
         setSuccessOpen(true);
-        dispatch(resetCart());
+        // dispatch(resetCart());
       } else {
         const error = response.error as FetchBaseQueryError;
         const msg = error.data as MessageResponse;
@@ -370,12 +370,28 @@ const Checkout = () => {
         onSaved={handleAddressSaved}
       />
 
-      <OrderSuccessDialog
-        open={successOpen}
-        onOpenChange={setSuccessOpen}
-        orderId={placedOrderId}
-        onClose={() => navigate("/orders")}
-      />
+    <OrderSuccessDialog
+  open={successOpen}
+  onOpenChange={setSuccessOpen}
+  orderId={placedOrderId}
+  onViewOrders={() => {
+    dispatch(resetCart());
+    setSuccessOpen(false);
+  }}
+  onViewThisOrder={() => {
+    dispatch(resetCart());
+    setSuccessOpen(false);
+  }}
+  onContinueShopping={() => {
+    dispatch(resetCart());
+    setSuccessOpen(false);
+  }}
+  onClose={() => {
+    dispatch(resetCart());
+    setSuccessOpen(false);
+    navigate("/products");
+  }}
+/>
     </div>
   );
 };
