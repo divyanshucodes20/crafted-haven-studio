@@ -33,7 +33,7 @@ const RecentOrdersTable: React.FC<RecentOrdersTableProps> = ({ transactions }) =
             transactions.map((transaction) => (
               <tr key={transaction._id}>
                 <td className="px-4 py-3 font-medium">
-                  #{transaction._id.substring(0, 8)}...
+                  #{transaction._id}
                 </td>
                 <td className="px-4 py-3">
                 ₹{transaction.amount.toFixed(2)}

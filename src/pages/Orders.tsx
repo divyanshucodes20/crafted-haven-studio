@@ -42,7 +42,7 @@ const OrderCard = ({ order }: { order: any }) => (
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
           <CardTitle className="text-lg">
-            Order #{order._id.substring(order._id.length - 8)}
+            Order #{order._id}
           </CardTitle>
           <CardDescription>
             Placed by {order.user.name}
