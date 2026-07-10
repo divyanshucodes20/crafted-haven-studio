@@ -237,6 +237,14 @@ const ProductDetails = () => {
           </div>
         </div>
       </div>
+
+      <ImageLightbox
+        open={lightboxOpen}
+        onClose={() => setLightboxOpen(false)}
+        photos={product.photos}
+        startIndex={currentImageIndex}
+        alt={product.name}
+      />
     </div>
   );
 };
