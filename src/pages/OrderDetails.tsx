@@ -127,7 +127,7 @@ const OrderDetails = () => {
                       <AlertCircle className="h-4 w-4" />
                     )}
                     <span className="font-medium">
-                      Payment: {order.paymentStatus === "Completed" ? "Verified" : "Pending Verification"}
+                      Payment: {order.paymentStatus === "Completed" ? "Completed" : "Pending"}
                     </span>
                   </div>
                 )}

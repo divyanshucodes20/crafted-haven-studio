@@ -56,7 +56,7 @@ const Shop = () => {
   // Read filters from URL
   const search = searchParams.get("search") || "";
   const category = searchParams.get("category") || "";
-  const price = Number(searchParams.get("price") || 3500);
+  const price = Number(searchParams.get("price") || 10000);
   const sort = searchParams.get("sort") || "none";
   const page = Number(searchParams.get("page") || 1);
 
