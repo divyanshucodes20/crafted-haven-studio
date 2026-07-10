@@ -27,6 +27,7 @@ import {
 } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
 import { Loader } from "lucide-react";
+import ImageLightbox from "@/components/ImageLightbox";
 
 const ProductDetails = () => {
   const { id } = useParams<{ id: string }>();
@@ -36,6 +37,7 @@ const ProductDetails = () => {
 
   const [quantity, setQuantity] = useState(1);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
 
   const { data, isLoading, error } = useProductDetailsQuery(id || "");
 
