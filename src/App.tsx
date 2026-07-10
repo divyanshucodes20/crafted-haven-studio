@@ -5,6 +5,7 @@ import { useDispatch, useSelector } from "react-redux";
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
+import ScrollToTop from "./components/ScrollToTop";
 import ProtectedRoute from "./components/protected-route";
 import { getCurrentUser } from "./redux/api/userAPI";
 import { userExist, userNotExist } from "./redux/reducer/userReducer";
@@ -78,6 +79,7 @@ const App = () => {
     </div>
   ) : (
     <Router>
+      <ScrollToTop />
       <Navbar user={user} />
       <Toaster richColors/>
       <Suspense fallback={

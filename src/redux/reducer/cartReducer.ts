@@ -16,7 +16,7 @@ const initialState: CartReducerInitialState = {
     city: "",
     state: "",
     country: "",
-    pinCode: "",
+    pinCode: "" as unknown as number,
   },
 };
 

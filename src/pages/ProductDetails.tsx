@@ -27,6 +27,7 @@ import {
 } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
 import { Loader } from "lucide-react";
+import ImageLightbox from "@/components/ImageLightbox";
 
 const ProductDetails = () => {
   const { id } = useParams<{ id: string }>();
@@ -36,6 +37,7 @@ const ProductDetails = () => {
 
   const [quantity, setQuantity] = useState(1);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [lightboxOpen, setLightboxOpen] = useState(false);
 
   const { data, isLoading, error } = useProductDetailsQuery(id || "");
 
@@ -123,7 +125,8 @@ const ProductDetails = () => {
             <img
               src={product.photos[currentImageIndex].url}
               alt={product.name}
-              className="w-full h-full object-cover"
+              onClick={() => setLightboxOpen(true)}
+              className="w-full h-full object-cover cursor-zoom-in"
             />
 
             {product.photos.length > 1 && (
@@ -234,6 +237,14 @@ const ProductDetails = () => {
           </div>
         </div>
       </div>
+
+      <ImageLightbox
+        open={lightboxOpen}
+        onClose={() => setLightboxOpen(false)}
+        photos={product.photos}
+        startIndex={currentImageIndex}
+        alt={product.name}
+      />
     </div>
   );
 };
