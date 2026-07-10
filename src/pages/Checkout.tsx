@@ -148,10 +148,8 @@ const Checkout = () => {
 
       const response = await newOrder({ formData });
 
-      if ("data" in response) {
-        const anyData = response.data as any;
-        const orderId: string | undefined =
-          anyData?.orderId || anyData?.order?._id || anyData?.order?.id || undefined;
+      if (response.data?.success) {
+        const orderId = response.data.orderId;
         setPlacedOrderId(orderId);
         setSuccessOpen(true);
         dispatch(resetCart());

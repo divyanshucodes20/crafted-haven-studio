@@ -7,8 +7,12 @@ import { ArrowRight, Loader } from "lucide-react";
 // Curated botanical / clothing imagery per category (case-insensitive match on keywords).
 const CATEGORY_IMAGES: { match: string[]; url: string }[] = [
   {
-    match: ["kurti", "kurta"],
-    url: "https://images.unsplash.com/photo-1610030469668-8e13be6a1d67?w=800&auto=format&fit=crop&q=70",
+    match: ["kurti", "kurta", "suit"],
+    url: "https://images.unsplash.com/photo-1763559046515-1b98e82bc6d4?w=800&auto=format&fit=crop&q=70",
+  },
+  {
+      match: ["shirt"],
+    url: "https://res.cloudinary.com/dmwfyn2op/image/upload/v1783660256/Gemini_Generated_Image_73osot73osot73os_abqcmd.png",
   },
   {
     match: ["co-ord", "coord", "set"],
@@ -19,8 +23,8 @@ const CATEGORY_IMAGES: { match: string[]; url: string }[] = [
     url: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=800&auto=format&fit=crop&q=70",
   },
   {
-    match: ["shirt", "top", "blouse"],
-    url: "https://images.unsplash.com/photo-1602573991155-21f0143bb45c?w=800&auto=format&fit=crop&q=70",
+    match: ["top", "blouse"],
+    url: "https://images.unsplash.com/photo-1609505848912-b7c3b8b4beda?w=800&auto=format&fit=crop&q=70",
   },
   {
     match: ["saree", "sari"],

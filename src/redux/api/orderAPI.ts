@@ -26,7 +26,7 @@ export const orderApi = createApi({
 }),
   tagTypes: ["orders"],
   endpoints: (builder) => ({
-    newOrder: builder.mutation<MessageResponse, NewOrderRequest>({
+    newOrder: builder.mutation<{ success: boolean, message: string, orderId: string }, NewOrderRequest>({
       query: ({formData}) => ({
         url: "new",
         method: "POST",
