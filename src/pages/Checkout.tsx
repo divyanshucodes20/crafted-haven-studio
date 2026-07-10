@@ -1,21 +1,29 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { RootState } from "@/redux/store";
 import { resetCart, saveShippingInfo } from "@/redux/reducer/cartReducer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardFooter,
+} from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { useNewOrderMutation } from "@/redux/api/orderAPI";
 import { useGetMyAddressesQuery } from "@/redux/api/userAPI";
 import { toast } from "sonner";
-import { MapPin, Loader, Plus } from "lucide-react";
+import { MapPin, Loader, Plus, MapPinPlus } from "lucide-react";
 import { FetchBaseQueryError } from "@reduxjs/toolkit/query";
 import { MessageResponse, OrderItemWithCustomization } from "@/types/api-types";
 import { Badge } from "@/components/ui/badge";
 import { ShippingAddress } from "@/types/types";
+import AddressFormDialog from "@/components/AddressFormDialog";
+import OrderSuccessDialog from "@/components/OrderSuccessDialog";
 
 const Checkout = () => {
   const navigate = useNavigate();
@@ -24,6 +32,10 @@ const Checkout = () => {
   const [customizedItems, setCustomizedItems] = useState<
     Record<string, { name?: string; description?: string }>
   >({});
+  const [addressDialogOpen, setAddressDialogOpen] = useState(false);
+  const [editingAddress, setEditingAddress] = useState<ShippingAddress | null>(null);
+  const [successOpen, setSuccessOpen] = useState(false);
+  const [placedOrderId, setPlacedOrderId] = useState<string | undefined>();
 
   const { cartItems, subtotal, discount, total } = useSelector(
     (state: RootState) => state.cartReducer
@@ -37,8 +49,8 @@ const Checkout = () => {
 
   useEffect(() => {
     if (!user) navigate("/login");
-    else if (cartItems.length === 0) navigate("/cart");
-  }, [user, cartItems.length, navigate]);
+    else if (cartItems.length === 0 && !successOpen) navigate("/cart");
+  }, [user, cartItems.length, navigate, successOpen]);
 
   useEffect(() => {
     if (addresses.length && !selectedAddressId) {
@@ -91,6 +103,17 @@ const Checkout = () => {
     contactNumber: a.contactNumber,
   });
 
+  const openAddAddress = () => {
+    setEditingAddress(null);
+    setAddressDialogOpen(true);
+  };
+
+  const handleAddressSaved = (list: ShippingAddress[]) => {
+    // Auto-select newly added / default address
+    const def = list.find((a) => a.isDefault) || list[list.length - 1];
+    if (def) setSelectedAddressId(def._id);
+  };
+
   const handlePlaceOrder = async () => {
     const selected = addresses.find((a) => a._id === selectedAddressId);
     if (!selected) {
@@ -123,21 +146,15 @@ const Checkout = () => {
       formData.append("total", String(total));
       formData.append("user", user!._id);
 
-      // NOTE: Payment step is temporarily disabled per business decision.
-      // Order is placed without payment; team will reach out to the customer to collect payment.
-      // formData.append("paymentRefId", paymentRefId);
-      // formData.append("paymentStatus", "Pending");
-      // formData.append("photo", photos.file);
-
       const response = await newOrder({ formData });
 
       if ("data" in response) {
-        toast.success(
-          response.data.message ||
-            "Order placed! Our team will reach out shortly to collect payment."
-        );
+        const anyData = response.data as any;
+        const orderId: string | undefined =
+          anyData?.orderId || anyData?.order?._id || anyData?.order?.id || undefined;
+        setPlacedOrderId(orderId);
+        setSuccessOpen(true);
         dispatch(resetCart());
-        navigate("/orders");
       } else {
         const error = response.error as FetchBaseQueryError;
         const msg = error.data as MessageResponse;
@@ -148,43 +165,50 @@ const Checkout = () => {
     }
   };
 
-  if (!user || cartItems.length === 0) return null;
+  if (!user) return null;
+  if (cartItems.length === 0 && !successOpen) return null;
 
   return (
-    <div className="container mx-auto px-4 md:px-6 py-10">
-      <h1 className="font-serif text-3xl md:text-4xl font-semibold mb-8 text-center">Checkout</h1>
+    <div className="container mx-auto px-4 md:px-6 py-8 md:py-10">
+      <h1 className="font-serif text-2xl md:text-4xl font-semibold mb-6 md:mb-8 text-center">
+        Checkout
+      </h1>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 lg:gap-8">
         <div className="lg:col-span-2 space-y-6">
           <Card>
-            <CardHeader className="flex flex-row items-center justify-between">
-              <CardTitle className="flex items-center gap-2">
+            <CardHeader className="flex flex-row items-center justify-between gap-2 flex-wrap">
+              <CardTitle className="flex items-center gap-2 text-base md:text-lg">
                 <MapPin size={18} /> Delivery Address
               </CardTitle>
-              <Link to="/profile">
-                <Button size="sm" variant="outline">
-                  <Plus size={14} className="mr-1" /> Manage Addresses
+              {addresses.length > 0 && (
+                <Button size="sm" variant="outline" onClick={openAddAddress}>
+                  <Plus size={14} className="mr-1" /> Add New
                 </Button>
-              </Link>
+              )}
             </CardHeader>
             <CardContent>
               {loadingAddresses ? (
-                <div className="flex justify-center py-8"><Loader className="animate-spin" /></div>
+                <div className="flex justify-center py-8">
+                  <Loader className="animate-spin" />
+                </div>
               ) : addresses.length === 0 ? (
-                <div className="text-center py-8">
-                  <p className="text-navy/70 mb-4">You have no saved addresses yet.</p>
-                  <Link to="/profile">
-                    <Button className="bg-terracotta hover:bg-terracotta/90">
-                      Add Shipping Address
-                    </Button>
-                  </Link>
+                <div className="text-center py-8 flex flex-col items-center gap-3">
+                  <MapPinPlus size={40} className="text-terracotta/70" />
+                  <p className="text-navy/70">You have no saved addresses yet.</p>
+                  <Button
+                    onClick={openAddAddress}
+                    className="bg-terracotta hover:bg-terracotta/90"
+                  >
+                    <Plus size={16} className="mr-1" /> Add Shipping Address
+                  </Button>
                 </div>
               ) : (
                 <div className="space-y-3">
                   {addresses.map((a) => (
                     <label
                       key={a._id}
-                      className={`flex gap-3 border rounded-lg p-4 cursor-pointer transition-colors ${
+                      className={`flex gap-3 border rounded-lg p-3 md:p-4 cursor-pointer transition-colors ${
                         selectedAddressId === a._id
                           ? "border-terracotta bg-terracotta/5"
                           : "hover:border-sage"
@@ -197,17 +221,21 @@ const Checkout = () => {
                         onChange={() => setSelectedAddressId(a._id)}
                         className="mt-1 accent-terracotta"
                       />
-                      <div className="flex-1">
+                      <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
                           <span className="font-medium">{a.fullName}</span>
-                          <Badge variant="outline" className="text-xs">{a.addressType}</Badge>
+                          <Badge variant="outline" className="text-xs">
+                            {a.addressType}
+                          </Badge>
                           {a.isDefault && (
                             <Badge className="text-xs bg-sage hover:bg-sage">Default</Badge>
                           )}
                         </div>
-                        <p className="text-sm text-navy/70 mt-1">
-                          {a.addressLine1}{a.addressLine2 ? `, ${a.addressLine2}` : ""}
-                          {a.landmark ? `, near ${a.landmark}` : ""}, {a.city}, {a.state} - {a.pinCode}
+                        <p className="text-sm text-navy/70 mt-1 break-words">
+                          {a.addressLine1}
+                          {a.addressLine2 ? `, ${a.addressLine2}` : ""}
+                          {a.landmark ? `, near ${a.landmark}` : ""}, {a.city}, {a.state} -{" "}
+                          {a.pinCode}
                         </p>
                         <p className="text-sm text-navy/60 mt-1">Phone: {a.contactNumber}</p>
                       </div>
@@ -221,74 +249,82 @@ const Checkout = () => {
           {hasCustomizedItems && (
             <Card>
               <CardHeader>
-                <CardTitle>Customization Details</CardTitle>
+                <CardTitle className="text-base md:text-lg">Customization Details</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
-                {cartItems.filter((i) => i.isCustomized).map((item) => (
-                  <div key={item.productId} className="border p-4 rounded-md">
-                    <div className="flex gap-4 items-center mb-4">
-                      <img src={item.photo} alt={item.name} className="w-16 h-16 rounded object-cover" />
-                      <div>
-                        <h4 className="font-medium">{item.name}</h4>
-                        <p className="text-sm text-gray-500">Qty: {item.quantity}</p>
+                {cartItems
+                  .filter((i) => i.isCustomized)
+                  .map((item) => (
+                    <div key={item.productId} className="border p-4 rounded-md">
+                      <div className="flex gap-4 items-center mb-4">
+                        <img
+                          src={item.photo}
+                          alt={item.name}
+                          className="w-16 h-16 rounded object-cover"
+                        />
+                        <div>
+                          <h4 className="font-medium">{item.name}</h4>
+                          <p className="text-sm text-gray-500">Qty: {item.quantity}</p>
+                        </div>
+                      </div>
+                      <div className="space-y-3">
+                        <div>
+                          <Label className="text-sm">
+                            Custom Name / Text <span className="text-red-500">*</span>
+                          </Label>
+                          <Input
+                            placeholder="Enter name / text for this piece"
+                            value={customizedItems[item.productId]?.name || ""}
+                            onChange={(e) =>
+                              handleCustomizedItemChange(item.productId, "name", e.target.value)
+                            }
+                            className="mt-1"
+                          />
+                        </div>
+                        <div>
+                          <Label className="text-sm">Instructions (Optional)</Label>
+                          <textarea
+                            placeholder="Any additional details..."
+                            value={customizedItems[item.productId]?.description || ""}
+                            onChange={(e) =>
+                              handleCustomizedItemChange(
+                                item.productId,
+                                "description",
+                                e.target.value
+                              )
+                            }
+                            className="flex min-h-20 w-full rounded-md border border-input bg-background px-3 py-2 text-sm mt-1"
+                          />
+                        </div>
                       </div>
                     </div>
-                    <div className="space-y-3">
-                      <div>
-                        <Label className="text-sm">
-                          Custom Name / Text <span className="text-red-500">*</span>
-                        </Label>
-                        <Input
-                          placeholder="Enter name / text for this piece"
-                          value={customizedItems[item.productId]?.name || ""}
-                          onChange={(e) =>
-                            handleCustomizedItemChange(item.productId, "name", e.target.value)
-                          }
-                          className="mt-1"
-                        />
-                      </div>
-                      <div>
-                        <Label className="text-sm">Instructions (Optional)</Label>
-                        <textarea
-                          placeholder="Any additional details..."
-                          value={customizedItems[item.productId]?.description || ""}
-                          onChange={(e) =>
-                            handleCustomizedItemChange(item.productId, "description", e.target.value)
-                          }
-                          className="flex min-h-20 w-full rounded-md border border-input bg-background px-3 py-2 text-sm mt-1"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                ))}
+                  ))}
               </CardContent>
             </Card>
           )}
-
-          {/*
-            Payment step is temporarily disabled. We will contact the customer
-            after the order is placed to collect payment.
-
-            <Card> ... UPI / Bank details / screenshot upload ... </Card>
-          */}
         </div>
 
         <div>
-          <Card className="sticky top-24">
+          <Card className="lg:sticky lg:top-24">
             <CardHeader>
-              <CardTitle>Order Summary</CardTitle>
+              <CardTitle className="text-base md:text-lg">Order Summary</CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-2 mb-4">
                 {cartItems.map((item) => (
-                  <div key={item.productId} className="flex justify-between text-sm">
-                    <div>
-                      <span>{item.name} × {item.quantity}</span>
+                  <div
+                    key={item.productId}
+                    className="flex justify-between text-sm gap-2"
+                  >
+                    <div className="min-w-0 truncate">
+                      <span className="truncate">{item.name} × {item.quantity}</span>
                       {item.isCustomized && (
                         <Badge className="ml-1 text-xs bg-terracotta">Customized</Badge>
                       )}
                     </div>
-                    <span>₹{(item.price * item.quantity).toFixed(2)}</span>
+                    <span className="whitespace-nowrap">
+                      ₹{(item.price * item.quantity).toFixed(2)}
+                    </span>
                   </div>
                 ))}
               </div>
@@ -310,10 +346,6 @@ const Checkout = () => {
                   <span>₹{total.toFixed(2)}</span>
                 </div>
               </div>
-
-              <div className="mt-4 rounded-md bg-cream/60 border border-sage/30 p-3 text-xs text-navy/70">
-                Our team will reach out to you shortly after order confirmation to arrange the payment.
-              </div>
             </CardContent>
             <CardFooter>
               <Button
@@ -327,6 +359,25 @@ const Checkout = () => {
           </Card>
         </div>
       </div>
+
+      <AddressFormDialog
+        open={addressDialogOpen}
+        onOpenChange={setAddressDialogOpen}
+        editing={editingAddress}
+        defaults={{
+          fullName: user?.name || "",
+          contactNumber: user?.contactNumber || "",
+          isDefault: addresses.length === 0,
+        }}
+        onSaved={handleAddressSaved}
+      />
+
+      <OrderSuccessDialog
+        open={successOpen}
+        onOpenChange={setSuccessOpen}
+        orderId={placedOrderId}
+        onClose={() => navigate("/orders")}
+      />
     </div>
   );
 };
