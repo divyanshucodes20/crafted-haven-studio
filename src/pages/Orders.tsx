@@ -243,12 +243,29 @@ const { data: completedOrdersData, isLoading: completedOrdersLoading } =
         onValueChange={handleTabChange}
       >
         <div className="flex justify-center">
-          <TabsList className="grid grid-cols-3 w-full max-w-md">
-            <TabsTrigger value="all">All Orders</TabsTrigger>
-            <TabsTrigger value="pending">Payment Pending</TabsTrigger>
-            <TabsTrigger value="completed">Delivered</TabsTrigger>
-          </TabsList>
-        </div>
+  <TabsList className="grid w-full max-w-md grid-cols-1 sm:grid-cols-3 h-auto sm:h-10 gap-1 sm:gap-0">
+    <TabsTrigger
+      value="all"
+      className="text-xs sm:text-sm whitespace-nowrap"
+    >
+      All Orders
+    </TabsTrigger>
+
+    <TabsTrigger
+      value="pending"
+      className="text-xs sm:text-sm whitespace-nowrap"
+    >
+      Payment Pending
+    </TabsTrigger>
+
+    <TabsTrigger
+      value="completed"
+      className="text-xs sm:text-sm whitespace-nowrap"
+    >
+      Delivered
+    </TabsTrigger>
+  </TabsList>
+</div>
         
         <TabsContent value="all" className="mt-6">
           <div className="grid grid-cols-1 gap-6">
