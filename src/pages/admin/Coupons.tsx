@@ -1,57 +1,25 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
-import { 
-  Table, 
-  TableBody, 
-  TableCell, 
-  TableHead, 
-  TableHeader, 
-  TableRow 
-} from "@/components/ui/table";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Loader, Pencil, Plus, Trash } from "lucide-react";
+import { Loader, Pencil, Plus, Trash, Search, X } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
-import { 
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
-import { 
-  Pagination, 
-  PaginationContent, 
-  PaginationItem, 
-  PaginationLink, 
-  PaginationNext, 
-  PaginationPrevious 
-} from "@/components/ui/pagination";
-import { 
-  useNewCouponMutation, 
-  useGetAllCouponsQuery, 
-  useUpdateCouponMutation, 
-  useDeleteCouponMutation 
-} from "@/redux/api/couponAPI";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
+import { useNewCouponMutation, useGetAllCouponsQuery, useUpdateCouponMutation, useDeleteCouponMutation } from "@/redux/api/couponAPI";
+import { SortableHead, SortState, compareValues, toggleSort } from "@/components/admin/SortableHead";
+import { TablePagination } from "@/components/admin/TablePagination";
 
 const ITEMS_PER_PAGE = 7;
+type SortKey = "_id" | "code" | "amount" | "createdAt";
+const fmtDate = (d?: string) => (d ? new Date(d).toLocaleDateString() : "-");
 
 const formSchema = z.object({
   code: z.string().min(3, "Code must be at least 3 characters"),
