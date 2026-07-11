@@ -141,7 +141,7 @@ const AboutUs = () => {
       </section>
 
       {/* Meet Our Team */}
-      <section className="py-16 container mx-auto px-4">
+      {/* <section className="py-16 container mx-auto px-4">
         <div className="text-center mb-12 animate-on-scroll opacity-0">
           <h2 className="text-3xl md:text-4xl font-serif font-bold text-terracotta mb-4">Meet Our Team</h2>
           <p className="text-lg text-navy/80 max-w-2xl mx-auto">
@@ -181,8 +181,8 @@ const AboutUs = () => {
               ensuring our digital presence reflects the same quality and attention to detail as our products.
             </p>
           </div> */}
-        </div>
-      </section>
+        {/* </div> */}
+      {/* </section> */} 
 
       {/* Call to Action */}
       <section className="py-16 bg-gradient-to-b from-white to-cream/50">
