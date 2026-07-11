@@ -121,11 +121,23 @@ const Coupons = () => {
     setIsDeleteDialogOpen(true);
   };
 
-  // Calculate pagination
-  const coupons = data?.coupons || [];
-  const totalPages = Math.ceil(coupons.length / ITEMS_PER_PAGE);
+  // Filter, sort & paginate
+  const allCoupons = data?.coupons || [];
+  const filteredCoupons = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    let list = allCoupons.filter((c) =>
+      !q || c.code.toLowerCase().includes(q) || c._id.toLowerCase().includes(q)
+    );
+    if (sort) {
+      const dir = sort.dir === "asc" ? 1 : -1;
+      list = [...list].sort((a: any, b: any) => compareValues(a[sort.key], b[sort.key]) * dir);
+    }
+    return list;
+  }, [allCoupons, search, sort]);
+  const totalPages = Math.ceil(filteredCoupons.length / ITEMS_PER_PAGE);
   const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
-  const paginatedCoupons = coupons.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+  const paginatedCoupons = filteredCoupons.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+  const onSort = (k: SortKey) => { setSort((s) => toggleSort(s, k)); setCurrentPage(1); };
 
   if (isLoadingCoupons) {
     return (
