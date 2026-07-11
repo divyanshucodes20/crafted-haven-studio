@@ -153,51 +153,53 @@ const Coupons = () => {
       <p className="text-gray-500">Create and manage discount coupons</p>
       
       <Card>
-        <CardHeader className="flex flex-row items-center justify-between">
+        <CardHeader className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <CardTitle>All Coupons</CardTitle>
           <Button onClick={() => setIsAddDialogOpen(true)}>
             <Plus className="mr-2 h-4 w-4" /> Add New Coupon
           </Button>
         </CardHeader>
         <CardContent>
-          <div className="overflow-x-auto">
-            <Table>
+          <div className="flex flex-col md:flex-row md:items-center gap-3 mb-4">
+            <div className="relative flex-1">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <Input placeholder="Search by code or ID..." value={search} onChange={(e) => { setSearch(e.target.value); setCurrentPage(1); }} className="pl-9" />
+            </div>
+            {search && (
+              <Button variant="ghost" size="sm" onClick={() => { setSearch(""); setCurrentPage(1); }}>
+                <X className="h-4 w-4 mr-1" />Clear
+              </Button>
+            )}
+          </div>
+          <div className="w-full overflow-x-auto rounded-md border">
+            <Table className="min-w-[700px]">
               <TableHeader>
                 <TableRow>
-                  <TableHead>Coupon ID</TableHead>
-                  <TableHead>Code</TableHead>
-                  <TableHead>Amount</TableHead>
+                  <SortableHead sortKey="_id" label="Coupon ID" sort={sort} onSort={onSort} />
+                  <SortableHead sortKey="code" label="Code" sort={sort} onSort={onSort} />
+                  <SortableHead sortKey="amount" label="Amount" sort={sort} onSort={onSort} />
+                  <SortableHead sortKey="createdAt" label="Created" sort={sort} onSort={onSort} />
                   <TableHead className="w-28">Actions</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {paginatedCoupons.length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={4} className="text-center py-8 text-gray-500">
-                      No coupons found
-                    </TableCell>
+                    <TableCell colSpan={5} className="text-center py-8 text-gray-500">No coupons found</TableCell>
                   </TableRow>
                 ) : (
                   paginatedCoupons.map((coupon) => (
                     <TableRow key={coupon._id}>
-                      <TableCell className="font-mono text-xs">{coupon._id}</TableCell>
-                      <TableCell className="font-medium">{coupon.code}</TableCell>
+                      <TableCell className="font-mono text-xs whitespace-nowrap">{coupon._id}</TableCell>
+                      <TableCell className="font-medium whitespace-nowrap">{coupon.code}</TableCell>
                       <TableCell>{coupon.amount}</TableCell>
+                      <TableCell className="whitespace-nowrap text-xs">{fmtDate((coupon as any).createdAt)}</TableCell>
                       <TableCell>
                         <div className="flex space-x-2">
-                          <Button 
-                            variant="outline" 
-                            size="sm"
-                            onClick={() => handleEditClick(coupon)}
-                          >
+                          <Button variant="outline" size="sm" onClick={() => handleEditClick(coupon)}>
                             <Pencil className="h-4 w-4" />
                           </Button>
-                          <Button 
-                            variant="outline" 
-                            size="sm" 
-                            className="text-red-500 hover:bg-red-50"
-                            onClick={() => handleDeleteClick(coupon)}
-                          >
+                          <Button variant="outline" size="sm" className="text-red-500 hover:bg-red-50" onClick={() => handleDeleteClick(coupon)}>
                             <Trash className="h-4 w-4" />
                           </Button>
                         </div>
@@ -208,40 +210,10 @@ const Coupons = () => {
               </TableBody>
             </Table>
           </div>
-
-          {/* Pagination */}
-          {totalPages > 1 && (
-            <Pagination className="mt-4">
-              <PaginationContent>
-                <PaginationItem>
-                  <PaginationPrevious
-                    onClick={() => currentPage > 1 && setCurrentPage(currentPage - 1)}
-                    className={currentPage === 1 ? "pointer-events-none opacity-50" : "cursor-pointer"}
-                  />
-                </PaginationItem>
-                
-                {[...Array(totalPages)].map((_, i) => (
-                  <PaginationItem key={i}>
-                    <PaginationLink
-                      onClick={() => setCurrentPage(i + 1)} 
-                      isActive={currentPage === i + 1}
-                    >
-                      {i + 1}
-                    </PaginationLink>
-                  </PaginationItem>
-                ))}
-                
-                <PaginationItem>
-                  <PaginationNext
-                    onClick={() => currentPage < totalPages && setCurrentPage(currentPage + 1)}
-                    className={currentPage === totalPages ? "pointer-events-none opacity-50" : "cursor-pointer"}
-                  />
-                </PaginationItem>
-              </PaginationContent>
-            </Pagination>
-          )}
+          <TablePagination current={currentPage} total={totalPages} onChange={setCurrentPage} />
         </CardContent>
       </Card>
+      
       
       {/* Add Coupon Dialog */}
       <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
