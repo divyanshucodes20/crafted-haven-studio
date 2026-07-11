@@ -48,6 +48,8 @@ export type Product = {
     public_id: string;
   }[];
   _id: string;
+  createdAt?: string;
+  updatedAt?: string;
 };
 
 export type Review = {
@@ -187,6 +189,8 @@ export type CouponType = {
   code: string;
   amount: number;
   _id: string;
+  createdAt?: string;
+  updatedAt?: string;
 };
 export type Notifications = {
   _id:string;

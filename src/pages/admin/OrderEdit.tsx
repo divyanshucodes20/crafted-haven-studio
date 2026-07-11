@@ -16,6 +16,7 @@ import { Loader } from "lucide-react";
 import { toast } from "sonner";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import { Badge } from "@/components/ui/badge";
+import { orderTimelineEntries } from "@/utils/formatDate";
 
 const OrderEdit = () => {
   const { id } = useParams<{ id: string }>();
@@ -86,8 +87,13 @@ const OrderEdit = () => {
     <div className="space-y-6">
       <div className="flex flex-wrap justify-between items-center gap-4">
         <div>
-          <h1 className="text-3xl font-bold">Order Details</h1>
-          <p className="text-gray-500">Order ID: {order._id}</p>
+          <h1 className="text-2xl sm:text-3xl font-bold">Order Details</h1>
+          <p className="text-gray-500 break-all">Order ID: {order._id}</p>
+          <div className="mt-2 space-y-0.5 text-sm text-gray-500">
+            {orderTimelineEntries(order).map(({ label, date }) => (
+              <p key={label}>{label}: {date}</p>
+            ))}
+          </div>
         </div>
         <div className="flex flex-wrap gap-3">
           <Button variant="outline" onClick={() => navigate("/admin/orders")}>

@@ -29,6 +29,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import DeleteProductDialog from "@/components/admin/DeleteProductDialog";
+import { fmtDate } from "@/utils/formatDate";
 
 // Form validation schema
 const productSchema = z.object({
@@ -172,9 +173,9 @@ const ProductEdit = () => {
 
   return (
     <div className="space-y-6">
-      <div className="flex justify-between items-center">
+      <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4">
         <div>
-          <h1 className="text-3xl font-bold">Edit Product</h1>
+          <h1 className="text-2xl sm:text-3xl font-bold">Edit Product</h1>
           <p className="text-gray-500">Update your product information</p>
         </div>
         <div className="flex gap-3">
@@ -195,6 +196,12 @@ const ProductEdit = () => {
             <CardDescription>ID: {product._id}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
+            {(product.createdAt || product.updatedAt) && (
+              <div className="text-sm text-muted-foreground space-y-0.5">
+                {product.createdAt && <p>Added on: {fmtDate(product.createdAt)}</p>}
+                {product.updatedAt && <p>Last updated: {fmtDate(product.updatedAt)}</p>}
+              </div>
+            )}
             <div className="aspect-square overflow-hidden rounded-md">
               <img 
                 src={product.photos[0]?.url} 

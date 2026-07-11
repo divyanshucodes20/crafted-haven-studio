@@ -25,6 +25,7 @@ import {
   AlertTriangle
 } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
+import { fmtDate, orderTimelineEntries } from '@/utils/formatDate';
 
 const statusIcons = {
   "Processing": <Clock className="text-amber-500" />,
@@ -85,7 +86,7 @@ const OrderDetails = () => {
   const order = data.order;
 
   return (
-    <div className="container mx-auto px-6 py-12">
+    <div className="container mx-auto px-4 sm:px-6 py-12">
       <div className="max-w-3xl mx-auto">
         <Button
           variant="outline"
@@ -101,16 +102,18 @@ const OrderDetails = () => {
         
         <Card>
           <CardHeader className="border-b">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <div>
-                <CardTitle className="text-lg">
+            <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
+              <div className="min-w-0">
+                <CardTitle className="text-lg break-all">
                   Order #{order._id}
                 </CardTitle>
-                <CardDescription>
-                  Placed by {order.user.name}
-                </CardDescription>
+                <div className="mt-2 space-y-1 text-sm text-muted-foreground">
+                  {orderTimelineEntries(order).map(({ label, date }) => (
+                    <p key={label}>{label}: {date}</p>
+                  ))}
+                </div>
               </div>
-              <div className="space-y-2">
+              <div className="space-y-2 flex-shrink-0">
                 <div className="flex items-center gap-2 bg-gray-100 px-3 py-1 rounded-full text-sm">
                   {statusIcons[order.status as keyof typeof statusIcons] || <Package />}
                   <span className="font-medium">Status: {order.status}</span>
@@ -149,8 +152,8 @@ const OrderDetails = () => {
                         className="w-full h-full object-cover"
                       />
                     </div>
-                    <div className="flex-grow">
-                      <h4 className="font-medium">{item.name}</h4>
+                    <div className="flex-grow min-w-0">
+                      <h4 className="font-medium truncate">{item.name}</h4>
                       <p className="text-sm text-navy/60">
                       ₹{item.price} × {item.quantity}
                       </p>

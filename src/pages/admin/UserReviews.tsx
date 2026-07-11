@@ -27,6 +27,7 @@ import {
   PaginationNext, 
   PaginationPrevious 
 } from "@/components/ui/pagination";
+import { fmtDate } from "@/utils/formatDate";
 
 const ITEMS_PER_PAGE = 7;
 
@@ -226,6 +227,9 @@ const ReviewCard = ({ review, onDelete, onToggleVisibility, isUploaded }: Review
             <div className="min-w-0">
               <CardTitle className="text-base truncate">{review.userName}</CardTitle>
               <p className="text-sm text-gray-500 truncate">{review.userEmail}</p>
+              {review.createdAt && (
+                <p className="text-xs text-gray-400 mt-0.5">Submitted on {fmtDate(review.createdAt)}</p>
+              )}
             </div>
           </div>
           <div className="flex space-x-1 flex-shrink-0">

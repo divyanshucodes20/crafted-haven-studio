@@ -169,6 +169,8 @@ export interface NewUserReviewRequest {
   userEmail: string;
   userPicture: string;
   uploaded?: boolean;
+  createdAt?: string;
+  updatedAt?: string;
 }
 
 export interface UserReviewResponse {

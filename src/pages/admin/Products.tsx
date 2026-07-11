@@ -15,7 +15,7 @@ import { SortableHead, SortState, compareValues, toggleSort } from "@/components
 import { TablePagination } from "@/components/admin/TablePagination";
 
 const PRODUCTS_PER_PAGE = 7;
-type SortKey = "_id" | "name" | "price" | "isCustomized" | "createdAt";
+type SortKey = "_id" | "name" | "price" | "isCustomized" | "createdAt" | "updatedAt";
 const fmtDate = (d?: string) => (d ? new Date(d).toLocaleDateString() : "-");
 
 const Products = () => {
@@ -96,7 +96,7 @@ const Products = () => {
           </div>
 
           <div className="w-full overflow-x-auto rounded-md border">
-            <Table className="min-w-[900px]">
+            <Table className="min-w-[1000px]">
               <TableHeader>
                 <TableRow>
                   <TableHead className="w-16">Image</TableHead>
@@ -106,12 +106,13 @@ const Products = () => {
                   <TableHead>Categories</TableHead>
                   <SortableHead sortKey="isCustomized" label="Type" sort={sort} onSort={onSort} />
                   <SortableHead sortKey="createdAt" label="Added" sort={sort} onSort={onSort} />
+                  <SortableHead sortKey="updatedAt" label="Updated" sort={sort} onSort={onSort} />
                   <TableHead className="w-24">Actions</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {currentProducts.length === 0 ? (
-                  <TableRow><TableCell colSpan={8} className="text-center py-8 text-muted-foreground">No products match.</TableCell></TableRow>
+                  <TableRow><TableCell colSpan={9} className="text-center py-8 text-muted-foreground">No products match.</TableCell></TableRow>
                 ) : currentProducts.map((product) => (
                   <TableRow key={product._id}>
                     <TableCell>
@@ -128,7 +129,8 @@ const Products = () => {
                     <TableCell>
                       {product.isCustomized ? <Badge className="bg-terracotta">Customizable</Badge> : <Badge variant="outline">Standard</Badge>}
                     </TableCell>
-                    <TableCell className="whitespace-nowrap text-xs">{fmtDate((product as any).createdAt)}</TableCell>
+                    <TableCell className="whitespace-nowrap text-xs">{fmtDate(product.createdAt)}</TableCell>
+                    <TableCell className="whitespace-nowrap text-xs">{fmtDate(product.updatedAt)}</TableCell>
                     <TableCell>
                       <div className="flex space-x-2">
                         <Link to={`/admin/products/${product._id}`}>

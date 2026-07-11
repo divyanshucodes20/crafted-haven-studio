@@ -18,7 +18,7 @@ import { SortableHead, SortState, compareValues, toggleSort } from "@/components
 import { TablePagination } from "@/components/admin/TablePagination";
 
 const ITEMS_PER_PAGE = 7;
-type SortKey = "_id" | "code" | "amount" | "createdAt";
+type SortKey = "_id" | "code" | "amount" | "createdAt" | "updatedAt";
 const fmtDate = (d?: string) => (d ? new Date(d).toLocaleDateString() : "-");
 
 const formSchema = z.object({
@@ -172,20 +172,21 @@ const Coupons = () => {
             )}
           </div>
           <div className="w-full overflow-x-auto rounded-md border">
-            <Table className="min-w-[700px]">
+            <Table className="min-w-[800px]">
               <TableHeader>
                 <TableRow>
                   <SortableHead sortKey="_id" label="Coupon ID" sort={sort} onSort={onSort} />
                   <SortableHead sortKey="code" label="Code" sort={sort} onSort={onSort} />
                   <SortableHead sortKey="amount" label="Amount" sort={sort} onSort={onSort} />
                   <SortableHead sortKey="createdAt" label="Created" sort={sort} onSort={onSort} />
+                  <SortableHead sortKey="updatedAt" label="Updated" sort={sort} onSort={onSort} />
                   <TableHead className="w-28">Actions</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {paginatedCoupons.length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={5} className="text-center py-8 text-gray-500">No coupons found</TableCell>
+                    <TableCell colSpan={6} className="text-center py-8 text-gray-500">No coupons found</TableCell>
                   </TableRow>
                 ) : (
                   paginatedCoupons.map((coupon) => (
@@ -193,7 +194,8 @@ const Coupons = () => {
                       <TableCell className="font-mono text-xs whitespace-nowrap">{coupon._id}</TableCell>
                       <TableCell className="font-medium whitespace-nowrap">{coupon.code}</TableCell>
                       <TableCell>{coupon.amount}</TableCell>
-                      <TableCell className="whitespace-nowrap text-xs">{fmtDate((coupon as any).createdAt)}</TableCell>
+                      <TableCell className="whitespace-nowrap text-xs">{fmtDate(coupon.createdAt)}</TableCell>
+                      <TableCell className="whitespace-nowrap text-xs">{fmtDate(coupon.updatedAt)}</TableCell>
                       <TableCell>
                         <div className="flex space-x-2">
                           <Button variant="outline" size="sm" onClick={() => handleEditClick(coupon)}>
