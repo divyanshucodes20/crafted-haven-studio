@@ -1,57 +1,25 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
-import { 
-  Table, 
-  TableBody, 
-  TableCell, 
-  TableHead, 
-  TableHeader, 
-  TableRow 
-} from "@/components/ui/table";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Loader, Pencil, Plus, Trash } from "lucide-react";
+import { Loader, Pencil, Plus, Trash, Search, X } from "lucide-react";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
-import {
-  Form,
-  FormControl,
-  FormField,
-  FormItem,
-  FormLabel,
-  FormMessage,
-} from "@/components/ui/form";
-import { 
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-} from "@/components/ui/alert-dialog";
-import { 
-  Pagination, 
-  PaginationContent, 
-  PaginationItem, 
-  PaginationLink, 
-  PaginationNext, 
-  PaginationPrevious 
-} from "@/components/ui/pagination";
-import { 
-  useNewCouponMutation, 
-  useGetAllCouponsQuery, 
-  useUpdateCouponMutation, 
-  useDeleteCouponMutation 
-} from "@/redux/api/couponAPI";
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
+import { useNewCouponMutation, useGetAllCouponsQuery, useUpdateCouponMutation, useDeleteCouponMutation } from "@/redux/api/couponAPI";
+import { SortableHead, SortState, compareValues, toggleSort } from "@/components/admin/SortableHead";
+import { TablePagination } from "@/components/admin/TablePagination";
 
 const ITEMS_PER_PAGE = 7;
+type SortKey = "_id" | "code" | "amount" | "createdAt";
+const fmtDate = (d?: string) => (d ? new Date(d).toLocaleDateString() : "-");
 
 const formSchema = z.object({
   code: z.string().min(3, "Code must be at least 3 characters"),
@@ -70,6 +38,8 @@ const Coupons = () => {
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
   const [selectedCoupon, setSelectedCoupon] = useState<any>(null);
   const [currentPage, setCurrentPage] = useState(1);
+  const [search, setSearch] = useState("");
+  const [sort, setSort] = useState<SortState<SortKey>>({ key: "createdAt", dir: "desc" });
   
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -151,11 +121,23 @@ const Coupons = () => {
     setIsDeleteDialogOpen(true);
   };
 
-  // Calculate pagination
-  const coupons = data?.coupons || [];
-  const totalPages = Math.ceil(coupons.length / ITEMS_PER_PAGE);
+  // Filter, sort & paginate
+  const allCoupons = data?.coupons || [];
+  const filteredCoupons = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    let list = allCoupons.filter((c) =>
+      !q || c.code.toLowerCase().includes(q) || c._id.toLowerCase().includes(q)
+    );
+    if (sort) {
+      const dir = sort.dir === "asc" ? 1 : -1;
+      list = [...list].sort((a: any, b: any) => compareValues(a[sort.key], b[sort.key]) * dir);
+    }
+    return list;
+  }, [allCoupons, search, sort]);
+  const totalPages = Math.ceil(filteredCoupons.length / ITEMS_PER_PAGE);
   const startIndex = (currentPage - 1) * ITEMS_PER_PAGE;
-  const paginatedCoupons = coupons.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+  const paginatedCoupons = filteredCoupons.slice(startIndex, startIndex + ITEMS_PER_PAGE);
+  const onSort = (k: SortKey) => { setSort((s) => toggleSort(s, k)); setCurrentPage(1); };
 
   if (isLoadingCoupons) {
     return (
@@ -171,51 +153,53 @@ const Coupons = () => {
       <p className="text-gray-500">Create and manage discount coupons</p>
       
       <Card>
-        <CardHeader className="flex flex-row items-center justify-between">
+        <CardHeader className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <CardTitle>All Coupons</CardTitle>
           <Button onClick={() => setIsAddDialogOpen(true)}>
             <Plus className="mr-2 h-4 w-4" /> Add New Coupon
           </Button>
         </CardHeader>
         <CardContent>
-          <div className="overflow-x-auto">
-            <Table>
+          <div className="flex flex-col md:flex-row md:items-center gap-3 mb-4">
+            <div className="relative flex-1">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <Input placeholder="Search by code or ID..." value={search} onChange={(e) => { setSearch(e.target.value); setCurrentPage(1); }} className="pl-9" />
+            </div>
+            {search && (
+              <Button variant="ghost" size="sm" onClick={() => { setSearch(""); setCurrentPage(1); }}>
+                <X className="h-4 w-4 mr-1" />Clear
+              </Button>
+            )}
+          </div>
+          <div className="w-full overflow-x-auto rounded-md border">
+            <Table className="min-w-[700px]">
               <TableHeader>
                 <TableRow>
-                  <TableHead>Coupon ID</TableHead>
-                  <TableHead>Code</TableHead>
-                  <TableHead>Amount</TableHead>
+                  <SortableHead sortKey="_id" label="Coupon ID" sort={sort} onSort={onSort} />
+                  <SortableHead sortKey="code" label="Code" sort={sort} onSort={onSort} />
+                  <SortableHead sortKey="amount" label="Amount" sort={sort} onSort={onSort} />
+                  <SortableHead sortKey="createdAt" label="Created" sort={sort} onSort={onSort} />
                   <TableHead className="w-28">Actions</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
                 {paginatedCoupons.length === 0 ? (
                   <TableRow>
-                    <TableCell colSpan={4} className="text-center py-8 text-gray-500">
-                      No coupons found
-                    </TableCell>
+                    <TableCell colSpan={5} className="text-center py-8 text-gray-500">No coupons found</TableCell>
                   </TableRow>
                 ) : (
                   paginatedCoupons.map((coupon) => (
                     <TableRow key={coupon._id}>
-                      <TableCell className="font-mono text-xs">{coupon._id}</TableCell>
-                      <TableCell className="font-medium">{coupon.code}</TableCell>
+                      <TableCell className="font-mono text-xs whitespace-nowrap">{coupon._id}</TableCell>
+                      <TableCell className="font-medium whitespace-nowrap">{coupon.code}</TableCell>
                       <TableCell>{coupon.amount}</TableCell>
+                      <TableCell className="whitespace-nowrap text-xs">{fmtDate((coupon as any).createdAt)}</TableCell>
                       <TableCell>
                         <div className="flex space-x-2">
-                          <Button 
-                            variant="outline" 
-                            size="sm"
-                            onClick={() => handleEditClick(coupon)}
-                          >
+                          <Button variant="outline" size="sm" onClick={() => handleEditClick(coupon)}>
                             <Pencil className="h-4 w-4" />
                           </Button>
-                          <Button 
-                            variant="outline" 
-                            size="sm" 
-                            className="text-red-500 hover:bg-red-50"
-                            onClick={() => handleDeleteClick(coupon)}
-                          >
+                          <Button variant="outline" size="sm" className="text-red-500 hover:bg-red-50" onClick={() => handleDeleteClick(coupon)}>
                             <Trash className="h-4 w-4" />
                           </Button>
                         </div>
@@ -226,40 +210,10 @@ const Coupons = () => {
               </TableBody>
             </Table>
           </div>
-
-          {/* Pagination */}
-          {totalPages > 1 && (
-            <Pagination className="mt-4">
-              <PaginationContent>
-                <PaginationItem>
-                  <PaginationPrevious
-                    onClick={() => currentPage > 1 && setCurrentPage(currentPage - 1)}
-                    className={currentPage === 1 ? "pointer-events-none opacity-50" : "cursor-pointer"}
-                  />
-                </PaginationItem>
-                
-                {[...Array(totalPages)].map((_, i) => (
-                  <PaginationItem key={i}>
-                    <PaginationLink
-                      onClick={() => setCurrentPage(i + 1)} 
-                      isActive={currentPage === i + 1}
-                    >
-                      {i + 1}
-                    </PaginationLink>
-                  </PaginationItem>
-                ))}
-                
-                <PaginationItem>
-                  <PaginationNext
-                    onClick={() => currentPage < totalPages && setCurrentPage(currentPage + 1)}
-                    className={currentPage === totalPages ? "pointer-events-none opacity-50" : "cursor-pointer"}
-                  />
-                </PaginationItem>
-              </PaginationContent>
-            </Pagination>
-          )}
+          <TablePagination current={currentPage} total={totalPages} onChange={setCurrentPage} />
         </CardContent>
       </Card>
+      
       
       {/* Add Coupon Dialog */}
       <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>

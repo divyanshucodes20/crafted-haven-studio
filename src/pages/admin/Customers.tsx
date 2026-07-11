@@ -1,53 +1,37 @@
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { useSelector } from "react-redux";
 import { useAllUsersQuery, useDeleteUserMutation, useSendOneCustomerEmailMutation, useSendBulkEmailMutation } from "@/redux/api/userAPI";
 import { RootState } from "@/redux/store";
-import { 
-  Table, 
-  TableBody, 
-  TableCell, 
-  TableHead, 
-  TableHeader, 
-  TableRow 
-} from "@/components/ui/table";
-import { 
-  Pagination, 
-  PaginationContent, 
-  PaginationItem, 
-  PaginationLink, 
-  PaginationNext, 
-  PaginationPrevious 
-} from "@/components/ui/pagination";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Loader, Mail, Trash, CheckCircle, Users } from "lucide-react";
-import { 
-  AlertDialog,
-  AlertDialogAction, 
-  AlertDialogCancel, 
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle
-} from "@/components/ui/alert-dialog";
+import { Loader, Mail, Trash, Users, Search, X } from "lucide-react";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogDescription } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { User } from "@/types/types";
+import { SortableHead, SortState, compareValues, toggleSort } from "@/components/admin/SortableHead";
+import { TablePagination } from "@/components/admin/TablePagination";
 
-const USERS_PER_PAGE = 5;
+const USERS_PER_PAGE = 7;
+type SortKey = "_id" | "name" | "email" | "contactNumber" | "gender" | "createdAt";
+const fmtDate = (d?: string) => (d ? new Date(d).toLocaleDateString() : "-");
 
 const Customers = () => {
   const { user } = useSelector((state: RootState) => state.userReducer);
   const { data, isLoading, error } = useAllUsersQuery();
   const [currentPage, setCurrentPage] = useState(1);
-  
+  const [search, setSearch] = useState("");
+  const [genderFilter, setGenderFilter] = useState<string>("all");
+  const [sort, setSort] = useState<SortState<SortKey>>({ key: "createdAt", dir: "desc" });
+
   // Email state
   const [isEmailDialogOpen, setIsEmailDialogOpen] = useState(false);
   const [isBulkEmailDialogOpen, setIsBulkEmailDialogOpen] = useState(false);
@@ -56,163 +40,146 @@ const Customers = () => {
   const [message, setMessage] = useState("");
   const [selectedUsers, setSelectedUsers] = useState<string[]>([]);
   const [selectAll, setSelectAll] = useState(false);
-  
+
   const [sendOneEmail, { isLoading: isSendingEmail }] = useSendOneCustomerEmailMutation();
   const [sendBulkEmail, { isLoading: isSendingBulkEmail }] = useSendBulkEmailMutation();
-  
-  if (isLoading) {
-    return (
-      <div className="flex items-center justify-center h-96">
-        <Loader className="animate-spin h-8 w-8 text-terracotta" />
-      </div>
-    );
-  }
 
-  if (!data || error) {
-    return (
-      <div className="text-red-500 p-4 bg-red-50 rounded-md">
-        Error loading user data. Please try again later.
-      </div>
-    );
-  }
+  const customers = useMemo(
+    () => (data?.users || []).filter((u) => u.role !== "admin"),
+    [data]
+  );
 
-  // Filter out admin users, show only customers
-  const customers = data.users.filter(u => u.role !== "admin");
-  
-  const totalPages = Math.ceil(customers.length / USERS_PER_PAGE);
-  
-  // Get current page users
-  const indexOfLastUser = currentPage * USERS_PER_PAGE;
-  const indexOfFirstUser = indexOfLastUser - USERS_PER_PAGE;
-  const currentUsers = customers.slice(indexOfFirstUser, indexOfFirstUser + USERS_PER_PAGE);
+  const filtered = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    let list = customers.filter((c) => {
+      if (genderFilter !== "all" && c.gender !== genderFilter) return false;
+      if (!q) return true;
+      return (
+        c.name?.toLowerCase().includes(q) ||
+        c.email?.toLowerCase().includes(q) ||
+        c._id.toLowerCase().includes(q) ||
+        c.contactNumber?.toLowerCase().includes(q)
+      );
+    });
+    if (sort) {
+      const dir = sort.dir === "asc" ? 1 : -1;
+      list = [...list].sort((a: any, b: any) => compareValues(a[sort.key], b[sort.key]) * dir);
+    }
+    return list;
+  }, [customers, search, genderFilter, sort]);
 
-  const handlePageChange = (page: number) => {
-    setCurrentPage(page);
-  };
-  
-  const handleEmailClick = (user: any) => {
-    setSelectedUser(user);
-    setIsEmailDialogOpen(true);
-  };
-  
+  const totalPages = Math.ceil(filtered.length / USERS_PER_PAGE);
+  const currentUsers = filtered.slice((currentPage - 1) * USERS_PER_PAGE, currentPage * USERS_PER_PAGE);
+
+  const onSort = (k: SortKey) => { setSort((s) => toggleSort(s, k)); setCurrentPage(1); };
+  const resetFilters = () => { setSearch(""); setGenderFilter("all"); setCurrentPage(1); };
+
+  const handleEmailClick = (u: any) => { setSelectedUser(u); setIsEmailDialogOpen(true); };
+
   const handleSendEmail = async () => {
-    if (!subject.trim() || !message.trim()) {
-      toast.error("Please complete all fields");
-      return;
-    }
-    
+    if (!subject.trim() || !message.trim()) { toast.error("Please complete all fields"); return; }
     try {
-      await sendOneEmail({
-        email: selectedUser.email,
-        userName: selectedUser.name,
-        subject,
-        message
-      }).unwrap();
-      
+      await sendOneEmail({ email: selectedUser.email, userName: selectedUser.name, subject, message }).unwrap();
       toast.success(`Email sent to ${selectedUser.name}`);
-      setIsEmailDialogOpen(false);
-      resetEmailForm();
-    } catch (error) {
-      toast.error("Failed to send email");
-    }
+      setIsEmailDialogOpen(false); resetEmailForm();
+    } catch { toast.error("Failed to send email"); }
   };
-  
+
   const handleSendBulkEmail = async () => {
     if (!subject.trim() || !message.trim() || selectedUsers.length === 0) {
-      toast.error("Please complete all fields and select at least one user");
-      return;
+      toast.error("Please complete all fields and select at least one user"); return;
     }
-    
     try {
-      const emails = selectAll 
-        ? customers.map(c => c.email) 
-        : customers.filter(c => selectedUsers.includes(c._id)).map(c => c.email);
-      
-      await sendBulkEmail({
-        emails,
-        subject,
-        message,
-      }).unwrap();
-      
+      const emails = selectAll
+        ? customers.map((c) => c.email)
+        : customers.filter((c) => selectedUsers.includes(c._id)).map((c) => c.email);
+      await sendBulkEmail({ emails, subject, message }).unwrap();
       toast.success(`Email sent to ${emails.length} customers`);
-      setIsBulkEmailDialogOpen(false);
-      resetEmailForm();
-    } catch (error) {
-      toast.error("Failed to send emails");
-    }
+      setIsBulkEmailDialogOpen(false); resetEmailForm();
+    } catch { toast.error("Failed to send emails"); }
   };
-  
-  const resetEmailForm = () => {
-    setSubject("");
-    setMessage("");
-    setSelectedUsers([]);
-    setSelectAll(false);
-  };
-  
-  const handleUserCheckboxChange = (userId: string) => {
-    setSelectedUsers(prev => 
-      prev.includes(userId)
-        ? prev.filter(id => id !== userId)
-        : [...prev, userId]
-    );
-  };
-  
+
+  const resetEmailForm = () => { setSubject(""); setMessage(""); setSelectedUsers([]); setSelectAll(false); };
+  const handleUserCheckboxChange = (userId: string) =>
+    setSelectedUsers((prev) => prev.includes(userId) ? prev.filter((id) => id !== userId) : [...prev, userId]);
   const handleSelectAllChange = () => {
     setSelectAll(!selectAll);
-    setSelectedUsers(selectAll ? [] : customers.map(c => c._id));
+    setSelectedUsers(selectAll ? [] : customers.map((c) => c._id));
   };
-  
-  const openBulkEmailDialog = () => {
-    setIsBulkEmailDialogOpen(true);
-  };
+
+  if (isLoading) {
+    return <div className="flex items-center justify-center h-96"><Loader className="animate-spin h-8 w-8 text-terracotta" /></div>;
+  }
+  if (!data || error) {
+    return <div className="text-red-500 p-4 bg-red-50 rounded-md">Error loading user data. Please try again later.</div>;
+  }
 
   return (
     <div className="space-y-4">
       <h1 className="text-3xl font-bold">Customer Management</h1>
       <p className="text-gray-500">Manage customer accounts</p>
-      
+
       <Card>
-        <CardHeader className="flex flex-row items-center justify-between">
+        <CardHeader className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <CardTitle>All Customers</CardTitle>
-          <Button onClick={openBulkEmailDialog} className="flex items-center gap-2">
-            <Mail className="h-4 w-4" />
-            <span>Bulk Email</span>
+          <Button onClick={() => setIsBulkEmailDialogOpen(true)} className="flex items-center gap-2">
+            <Mail className="h-4 w-4" /><span>Bulk Email</span>
           </Button>
         </CardHeader>
         <CardContent>
-          <div className="overflow-x-auto">
-            <Table>
+          <div className="flex flex-col md:flex-row md:items-center gap-3 mb-4">
+            <div className="relative flex-1">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
+              <Input placeholder="Search by name, email, ID or phone..." value={search} onChange={(e) => { setSearch(e.target.value); setCurrentPage(1); }} className="pl-9" />
+            </div>
+            <Select value={genderFilter} onValueChange={(v) => { setGenderFilter(v); setCurrentPage(1); }}>
+              <SelectTrigger className="md:w-40"><SelectValue placeholder="Gender" /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All genders</SelectItem>
+                <SelectItem value="male">Male</SelectItem>
+                <SelectItem value="female">Female</SelectItem>
+                <SelectItem value="other">Other</SelectItem>
+              </SelectContent>
+            </Select>
+            {(search || genderFilter !== "all") && (
+              <Button variant="ghost" size="sm" onClick={resetFilters}><X className="h-4 w-4 mr-1" />Clear</Button>
+            )}
+          </div>
+
+          <div className="w-full overflow-x-auto rounded-md border">
+            <Table className="min-w-[900px]">
               <TableHeader>
                 <TableRow>
-                  <TableHead>Avatar</TableHead>
-                  <TableHead>Name</TableHead>
-                  <TableHead>Email</TableHead>
-                  <TableHead>Contact Number</TableHead>
-                  <TableHead>Gender</TableHead>
+                  <TableHead className="w-16">Avatar</TableHead>
+                  <SortableHead sortKey="_id" label="User ID" sort={sort} onSort={onSort} />
+                  <SortableHead sortKey="name" label="Name" sort={sort} onSort={onSort} />
+                  <SortableHead sortKey="email" label="Email" sort={sort} onSort={onSort} />
+                  <SortableHead sortKey="contactNumber" label="Contact" sort={sort} onSort={onSort} />
+                  <SortableHead sortKey="gender" label="Gender" sort={sort} onSort={onSort} />
+                  <SortableHead sortKey="createdAt" label="Joined" sort={sort} onSort={onSort} />
                   <TableHead className="w-28">Actions</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {currentUsers.map((cust) => (
-                  <TableRow key={user._id}>
+                {currentUsers.length === 0 ? (
+                  <TableRow><TableCell colSpan={8} className="text-center py-8 text-muted-foreground">No customers match.</TableCell></TableRow>
+                ) : currentUsers.map((cust) => (
+                  <TableRow key={cust._id}>
                     <TableCell>
                       <Avatar>
                         <AvatarImage src={cust.photo} />
                         <AvatarFallback>{cust.name.charAt(0)}</AvatarFallback>
                       </Avatar>
                     </TableCell>
-                    <TableCell className="font-medium">{cust.name}</TableCell>
-                    <TableCell>{cust.email}</TableCell>
-                    <TableCell>{cust.contactNumber}</TableCell>
+                    <TableCell className="font-mono text-xs whitespace-nowrap">{cust._id}</TableCell>
+                    <TableCell className="font-medium whitespace-nowrap">{cust.name}</TableCell>
+                    <TableCell className="whitespace-nowrap">{cust.email}</TableCell>
+                    <TableCell className="whitespace-nowrap">{cust.contactNumber}</TableCell>
                     <TableCell className="capitalize">{cust.gender}</TableCell>
+                    <TableCell className="whitespace-nowrap text-xs">{fmtDate((cust as any).createdAt)}</TableCell>
                     <TableCell>
                       <div className="flex space-x-2">
-                        <Button 
-                          variant="outline" 
-                          size="sm" 
-                          title="Send Email"
-                          onClick={() => handleEmailClick(cust)}
-                        >
+                        <Button variant="outline" size="sm" title="Send Email" onClick={() => handleEmailClick(cust)}>
                           <Mail className="h-4 w-4" />
                         </Button>
                         <DeleteUserButton userId={cust._id} adminId={user?._id || ""} />
@@ -224,39 +191,10 @@ const Customers = () => {
             </Table>
           </div>
 
-          {/* Pagination */}
-          {totalPages > 1 && (
-            <Pagination className="mt-4">
-              <PaginationContent>
-                <PaginationItem>
-                  <PaginationPrevious
-                    onClick={() => currentPage > 1 && handlePageChange(currentPage - 1)}
-                    className={currentPage === 1 ? "pointer-events-none opacity-50" : "cursor-pointer"}
-                  />
-                </PaginationItem>
-
-                {[...Array(totalPages)].map((_, i) => (
-                  <PaginationItem key={i}>
-                    <PaginationLink
-                      onClick={() => handlePageChange(i + 1)} 
-                      isActive={currentPage === i + 1}
-                    >
-                      {i + 1}
-                    </PaginationLink>
-                  </PaginationItem>
-                ))}
-
-                <PaginationItem>
-                  <PaginationNext
-                    onClick={() => currentPage < totalPages && handlePageChange(currentPage + 1)}
-                    className={currentPage === totalPages ? "pointer-events-none opacity-50" : "cursor-pointer"}
-                  />
-                </PaginationItem>
-              </PaginationContent>
-            </Pagination>
-          )}
+          <TablePagination current={currentPage} total={totalPages} onChange={setCurrentPage} />
         </CardContent>
       </Card>
+
       
       {/* Single Email Dialog */}
       <Dialog open={isEmailDialogOpen} onOpenChange={setIsEmailDialogOpen}>
