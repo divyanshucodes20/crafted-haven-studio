@@ -31,7 +31,7 @@ const OrderCard = ({ order }: { order: any }) => (
     <CardHeader className="bg-gray-50">
       <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-3">
         <div className="min-w-0 flex-1">
-          <CardTitle className="text-base sm:text-lg break-all">Order #{order._id}</CardTitle>
+          <CardTitle className="text-base sm:text-lg break-all">Order #{order._id.substring(order._id.length - 8)}</CardTitle>
           <CardDescription className="mt-1 space-y-0.5">
             <span className="block">Placed on {fmtDate(order.createdAt)}</span>
             <span className="block">{orderMilestoneLabel(order)}</span>
@@ -177,7 +177,7 @@ const Orders = () => {
         )}
       </div>
 
-      <div className={cn("space-y-3", !filtersOpen && "hidden md:block")}>
+      {/* <div className={cn("space-y-3", !filtersOpen && "hidden md:block")}>
         <div className="relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input
@@ -244,7 +244,7 @@ const Orders = () => {
             </Button>
           </div>
         )}
-      </div>
+      </div> */}
     </div>
   );
 

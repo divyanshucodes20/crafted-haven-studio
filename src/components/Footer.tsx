@@ -24,28 +24,34 @@ const Footer = () => {
               Clothing that grows with you. Kurtis, co-ords, shirts and dresses — added to the collection as they bloom.
             </p>
             <div className="flex space-x-4">
-              <a href="https://www.instagram.com/flora.clothing" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-terracotta transition-colors">
+              <a href="https://www.instagram.com/wear.flora_" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-terracotta transition-colors">
                 <Instagram size={18} />
               </a>
-              <a href="https://www.instagram.com/flora.clothing" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-terracotta transition-colors">
+              {/* <a href="https://www.instagram.com/flora.clothing" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-terracotta transition-colors">
                 <Facebook size={18} />
-              </a>
-              <a href="https://www.instagram.com/flora.clothing" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-terracotta transition-colors">
+              </a> */}
+              {/* <a href="https://www.instagram.com/flora.clothing" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-terracotta transition-colors">
                 <Twitter size={18} />
-              </a>
+              </a> */}
             </div>
           </div>
           
           <div>
             <h3 className="text-lg font-serif font-medium mb-4">Quick Links</h3>
+            { /* add about us link too and shop all to /products rest remove all*/ }
             <ul className="space-y-3">
-              {["Shop All", "About Us", "FAQs", "Shipping & Returns", "Privacy Policy", "Terms of Service"].map((link) => (
-                <li key={link}>
-                  <a href="/products" className="text-white/70 hover:text-terracotta transition-colors">
-                    {link}
-                  </a>
-                </li>
-              ))}
+              <li>
+                <a href="/products" className="hover:text-terracotta transition-colors">Shop All</a>
+              </li>
+              <li>
+                <a href="/about" className="hover:text-terracotta transition-colors">About Us</a>
+              </li>
+              <li>
+                <a href="/profile" className="hover:text-terracotta transition-colors">Profile and Settings</a>
+              </li>
+              <li>
+                <a href="/orders" className="hover:text-terracotta transition-colors">Orders</a>
+              </li>
             </ul>
           </div>
           
@@ -58,7 +64,7 @@ const Footer = () => {
               </li>
               <li className="flex items-center gap-3 text-white/70">
                 <Mail size={18} className="flex-shrink-0" />
-                <span>hello@flora.shop</span>
+                <span>patel1302sakshi@gmail.com</span>
               </li>
             </ul>
           </div>

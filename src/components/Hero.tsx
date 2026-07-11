@@ -68,9 +68,9 @@ const Hero = () => {
         
         <div className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-6 text-center">
           {[
-            { number: "60+", text: "Pieces in Bloom" },
-            { number: "100%", text: "Small-batch" },
-            { number: "500+", text: "Happy Wearers" },
+            { number: "200+", text: "Pieces" },
+            { number: "5+", text: "Categories" },
+            { number: "50+", text: "Happy Customers" },
             { number: "4", text: "Seasonal Drops" }
           ].map((stat, index) => (
             <div 

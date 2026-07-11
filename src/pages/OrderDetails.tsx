@@ -105,7 +105,7 @@ const OrderDetails = () => {
             <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-4">
               <div className="min-w-0">
                 <CardTitle className="text-lg break-all">
-                  Order #{order._id}
+                  Order #{order._id.substring(order._id.length - 8)}
                 </CardTitle>
                 <div className="mt-2 space-y-1 text-sm text-muted-foreground">
                   {orderTimelineEntries(order).map(({ label, date }) => (

@@ -274,9 +274,9 @@ const Shop = () => {
                         alt={product.name}
                         className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
                       />
-                      <button className="absolute top-2 right-2 sm:top-3 sm:right-3 w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-full bg-white/80 backdrop-blur-sm hover:bg-white transition-colors">
+                      {/* <button className="absolute top-2 right-2 sm:top-3 sm:right-3 w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-full bg-white/80 backdrop-blur-sm hover:bg-white transition-colors">
                         <Heart size={16} className="text-navy hover:text-coral transition-colors" />
-                      </button>
+                      </button> */}
                     </div>
                     <CardContent className="p-3 sm:p-5">
                       <div className="flex justify-between items-start gap-2">

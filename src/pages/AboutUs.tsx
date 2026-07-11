@@ -55,7 +55,7 @@ const AboutUs = () => {
           <div className="lg:w-1/2 animate-on-scroll opacity-0">
             <h2 className="text-3xl md:text-4xl font-serif font-bold text-terracotta mb-6">Our Journey</h2>
             <p className="text-lg mb-6 text-navy/80">
-              Flora began in 2018 as a small studio full of fabric swatches and pressed flowers.
+              Flora began in early 2026 as a small studio full of fabric swatches and pressed flowers.
               Sakshi started stitching kurtis for friends — botanical prints, easy silhouettes, the kind of clothes
               you actually reach for on a Sunday morning.
             </p>
