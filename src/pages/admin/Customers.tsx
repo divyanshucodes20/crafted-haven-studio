@@ -1,47 +1,28 @@
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
 import { useSelector } from "react-redux";
 import { useAllUsersQuery, useDeleteUserMutation, useSendOneCustomerEmailMutation, useSendBulkEmailMutation } from "@/redux/api/userAPI";
 import { RootState } from "@/redux/store";
-import { 
-  Table, 
-  TableBody, 
-  TableCell, 
-  TableHead, 
-  TableHeader, 
-  TableRow 
-} from "@/components/ui/table";
-import { 
-  Pagination, 
-  PaginationContent, 
-  PaginationItem, 
-  PaginationLink, 
-  PaginationNext, 
-  PaginationPrevious 
-} from "@/components/ui/pagination";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Loader, Mail, Trash, CheckCircle, Users } from "lucide-react";
-import { 
-  AlertDialog,
-  AlertDialogAction, 
-  AlertDialogCancel, 
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle
-} from "@/components/ui/alert-dialog";
+import { Loader, Mail, Trash, Users, Search, X } from "lucide-react";
+import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter, DialogDescription } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { User } from "@/types/types";
+import { SortableHead, SortState, compareValues, toggleSort } from "@/components/admin/SortableHead";
+import { TablePagination } from "@/components/admin/TablePagination";
 
-const USERS_PER_PAGE = 5;
+const USERS_PER_PAGE = 7;
+type SortKey = "_id" | "name" | "email" | "contactNumber" | "gender" | "createdAt";
+const fmtDate = (d?: string) => (d ? new Date(d).toLocaleDateString() : "-");
 
 const Customers = () => {
   const { user } = useSelector((state: RootState) => state.userReducer);
