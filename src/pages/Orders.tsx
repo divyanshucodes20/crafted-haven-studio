@@ -157,7 +157,7 @@ const Orders = () => {
 
   const filterBar = (
     <div className="mb-6">
-      <div className="flex items-center justify-between gap-2 mb-3 md:hidden">
+      {/* <div className="flex items-center justify-between gap-2 mb-3 md:hidden">
         <Button
           variant="outline"
           size="sm"
@@ -175,7 +175,7 @@ const Orders = () => {
             <X className="h-4 w-4" />
           </Button>
         )}
-      </div>
+      </div> */}
 
       {/* <div className={cn("space-y-3", !filtersOpen && "hidden md:block")}>
         <div className="relative">

@@ -2,7 +2,8 @@
 import React,{useState} from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Instagram, Facebook, Mail, MapPin, Phone, Twitter } from "lucide-react";
+import { Instagram, Facebook, Mail, MapPin, Phone, Twitter} from "lucide-react";
+import { Link } from "react-router-dom";
 import { toast } from "sonner";
 
 const Footer = () => {
@@ -47,10 +48,14 @@ const Footer = () => {
                 <a href="/about" className="hover:text-terracotta transition-colors">About Us</a>
               </li>
               <li>
-                <a href="/profile" className="hover:text-terracotta transition-colors">Profile and Settings</a>
+               <Link to="/profile" className="hover:text-terracotta transition-colors">
+  Profile and Settings
+</Link>
               </li>
               <li>
-                <a href="/orders" className="hover:text-terracotta transition-colors">Orders</a>
+                <Link to="/orders" className="hover:text-terracotta transition-colors">
+  Orders
+</Link>
               </li>
             </ul>
           </div>
