@@ -140,11 +140,11 @@ const Checkout = () => {
       const formData = new FormData();
       formData.append("shippingInfo", JSON.stringify(shippingInfo));
       formData.append("orderItems", JSON.stringify(enhancedOrderItems));
-      formData.append("subtotal", String(subtotal));
-      formData.append("shippingCharges", "0");
-      formData.append("discount", String(discount));
-      formData.append("total", String(total));
-      formData.append("user", user!._id);
+      // formData.append("subtotal", String(subtotal));
+      // formData.append("shippingCharges", "0");
+      // formData.append("discount", String(discount));
+      // formData.append("total", String(total));
+      // formData.append("user", user!._id);
 
       const response = await newOrder({ formData });
 
