@@ -28,7 +28,7 @@ import { FetchBaseQueryError } from "@reduxjs/toolkit/query";
 import { MessageResponse } from "@/types/api-types";
 import { GoogleAuthProvider, signInWithPopup } from "firebase/auth";
 import { auth } from "../../firebase";
-import { useLoginMutation, useExistingUserMutation } from "@/redux/api/userAPI";
+import { useLoginMutation, useExistingUserMutation, getCurrentUser } from "@/redux/api/userAPI";
 
 // Zod validation schema for Signup (DOB & Gender)
 const signupSchema = z.object({
@@ -116,6 +116,8 @@ const Login = () => {
       //   toast.error(message);
       // }
       if ("data" in res) {
+        const currentUser = await getCurrentUser();
+        dispatch(userExist(currentUser.user));
   toast.success(res.data.message);
   navigate("/");
 } else {
@@ -249,7 +251,10 @@ const Login = () => {
                                   type="radio"
                                   value="male"
                                   checked={gender === "male"}
-                                  onChange={handleGenderChange}
+                                onChange={(e) => {
+  field.onChange(e.target.value);
+  setGender(e.target.value);
+}}
                                 />
                                 Male
                               </label>
@@ -258,7 +263,10 @@ const Login = () => {
                                   type="radio"
                                   value="female"
                                   checked={gender === "female"}
-                                  onChange={handleGenderChange}
+                                  onChange={(e) => {
+  field.onChange(e.target.value);
+  setGender(e.target.value);
+}}
                                 />
                                 Female
                               </label>
@@ -267,7 +275,10 @@ const Login = () => {
                                   type="radio"
                                   value="other"
                                   checked={gender === "other"}
-                                  onChange={handleGenderChange}
+                                  onChange={(e) => {
+  field.onChange(e.target.value);
+  setGender(e.target.value);
+}}
                                 />
                                 Other
                               </label>
@@ -287,7 +298,10 @@ const Login = () => {
                             <Input
                               type="date"
                               value={dob ?? ""}
-                              onChange={handleDobChange}
+                              onChange={(e) => {
+  field.onChange(e.target.value);
+  setDob(e.target.value);
+}}
                             />
                           </FormControl>
                           <FormMessage />
@@ -295,9 +309,9 @@ const Login = () => {
                       )}
                     />
                     <Button
+                    type="submit"
                       variant="outline"
                       className="w-full border-sage/30"
-                      onClick={handleGoogleLogin}
                       disabled={isLoadingNew}
                     >
                       {isLoadingNew ? (
