@@ -56,7 +56,7 @@ const OrderSuccessDialog: React.FC<Props> = ({
           {orderId && (
             <div className="mt-2 rounded-md bg-cream/60 border border-sage/30 px-4 py-2 text-sm">
               <span className="text-navy/60">Order ID:</span>{" "}
-              <span className="font-medium break-all">{orderId.substring(orderId.length - 8)}</span>
+              <span className="font-medium break-all">#{orderId.substring(orderId.length - 8)}</span>
             </div>
           )}
 
