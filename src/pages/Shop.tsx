@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import {
@@ -17,48 +17,22 @@ import {
 import { Input } from "@/components/ui/input";
 import { Slider } from "@/components/ui/slider";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import {
-  ChevronLeft,
-  ChevronRight,
-  Heart,
-  Search,
-  ShoppingBag,
-  SlidersHorizontal,
-} from "lucide-react";
+import { Search, ShoppingBag, SlidersHorizontal } from "lucide-react";
 import { addToCart, calculatePrice } from "@/redux/reducer/cartReducer";
 import { toast } from "sonner";
 import { Product } from "@/types/types";
-
-/** Build a compact page list with ellipses, sized per device. */
-const buildPageList = (
-  current: number,
-  total: number,
-  siblings: number = 1
-): (number | "…")[] => {
-  const pages: (number | "…")[] = [];
-  const first = 1;
-  const last = total;
-  const start = Math.max(current - siblings, first + 1);
-  const end = Math.min(current + siblings, last - 1);
-  pages.push(first);
-  if (start > first + 1) pages.push("…");
-  for (let i = start; i <= end; i++) pages.push(i);
-  if (end < last - 1) pages.push("…");
-  if (last > first) pages.push(last);
-  return pages;
-};
 
 const Shop = () => {
   const navigate = useNavigate();
   const dispatch = useDispatch();
   const [searchParams, setSearchParams] = useSearchParams();
 
-  // Read filters from URL
+  // Read filters from URL (page is no longer part of the URL — it's driven
+  // internally by the infinite scroll)
   const search = searchParams.get("search") || "";
   const category = searchParams.get("category") || "";
   const price = Number(searchParams.get("price") || 10000);
   const sort = searchParams.get("sort") || "none";
-  const page = Number(searchParams.get("page") || 1);
 
   // Local search input (debounced -> URL)
   const [searchInput, setSearchInput] = useState(search);
@@ -67,7 +41,7 @@ const Shop = () => {
   useEffect(() => {
     const t = setTimeout(() => {
       if (searchInput === search) return;
-      updateParams({ search: searchInput || null, page: "1" });
+      updateParams({ search: searchInput || null });
     }, 400);
     return () => clearTimeout(t);
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -82,19 +56,29 @@ const Shop = () => {
     setSearchParams(next, { replace: false });
   };
 
-  const setCategory = (c: string) =>
-    updateParams({ category: c || null, page: "1" });
-  const setPrice = (p: number) =>
-    updateParams({ price: String(p), page: "1" });
-  const setSort = (s: string) =>
-    updateParams({ sort: s === "none" ? null : s, page: "1" });
-  const setPage = (p: number) => updateParams({ page: String(p) });
+  const setCategory = (c: string) => updateParams({ category: c || null });
+  const setPrice = (p: number) => updateParams({ price: String(p) });
+  const setSort = (s: string) => updateParams({ sort: s === "none" ? null : s });
 
   const resetFilters = () =>
     setSearchParams(new URLSearchParams(), { replace: false });
 
   const { data: categoryData } = useCategoriesQuery("");
-  const { data, isLoading } = useSearchProductsQuery({
+
+  // ---- Infinite scroll state ----
+  const [page, setPage] = useState(1);
+  const [products, setProducts] = useState<Product[]>([]);
+  const [hasMore, setHasMore] = useState(true);
+
+  // Whenever a filter changes, start over from page 1
+  useEffect(() => {
+    setPage(1);
+    setProducts([]);
+    setHasMore(true);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [search, category, price, sort]);
+
+  const { data, isLoading, isFetching } = useSearchProductsQuery({
     search,
     page,
     category: category && category !== "all" ? category : "",
@@ -102,8 +86,45 @@ const Shop = () => {
     sort: sort !== "none" ? sort : "",
   });
 
-  const products = data?.products || [];
-  const totalPages = data?.totalPage || 1;
+  // Append newly fetched page onto the running list
+  useEffect(() => {
+    if (!data) return;
+    setProducts((prev) => {
+      if (page === 1) return data.products;
+      const seen = new Set(prev.map((p) => p._id));
+      const merged = [...prev, ...data.products.filter((p) => !seen.has(p._id))];
+      return merged;
+    });
+    setHasMore(page < (data.totalPage || 1));
+  }, [data, page]);
+
+  // Sentinel element that triggers loading the next page when it scrolls into view
+  const sentinelRef = useRef<HTMLDivElement | null>(null);
+  const observerRef = useRef<IntersectionObserver | null>(null);
+
+  const handleSentinel = useCallback(
+    (node: HTMLDivElement | null) => {
+      sentinelRef.current = node;
+      if (observerRef.current) observerRef.current.disconnect();
+      if (!node) return;
+
+      observerRef.current = new IntersectionObserver(
+        (entries) => {
+          const entry = entries[0];
+          if (entry.isIntersecting && hasMore && !isFetching && !isLoading) {
+            setPage((p) => p + 1);
+          }
+        },
+        { rootMargin: "400px" } // start loading a bit before the user hits bottom
+      );
+      observerRef.current.observe(node);
+    },
+    [hasMore, isFetching, isLoading]
+  );
+
+  useEffect(() => {
+    return () => observerRef.current?.disconnect();
+  }, []);
 
   const addToCartHandler = (product: Product) => {
     dispatch(
@@ -119,19 +140,6 @@ const Shop = () => {
     dispatch(calculatePrice());
     toast.success(`${product.name} added to cart!`);
   };
-
-  const [siblings, setSiblings] = useState(1);
-  useEffect(() => {
-    const onResize = () => setSiblings(window.innerWidth < 640 ? 0 : 1);
-    onResize();
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
-  }, []);
-
-  const pageList = useMemo(
-    () => buildPageList(page, totalPages, siblings),
-    [page, totalPages, siblings]
-  );
 
   const Filters = (
     <div className="space-y-8">
@@ -184,14 +192,16 @@ const Shop = () => {
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="none">Default</SelectItem>
-            <SelectItem value="price">Price (Low to High)</SelectItem>
-            <SelectItem value="-price">Price (High to Low)</SelectItem>
-            <SelectItem value="-ratings">Top Rated</SelectItem>
+            <SelectItem value="asc">Price (Low to High)</SelectItem>
+            <SelectItem value="desc">Price (High to Low)</SelectItem>
+            {/* <SelectItem value="-ratings">Top Rated</SelectItem> */}
           </SelectContent>
         </Select>
       </div>
     </div>
   );
+
+  const initialLoading = isLoading && page === 1;
 
   return (
     <div className="container mx-auto px-4 md:px-6 py-8 md:py-12">
@@ -242,7 +252,7 @@ const Shop = () => {
         <div className="hidden lg:block">{Filters}</div>
 
         <div className="lg:col-span-3">
-          {isLoading ? (
+          {initialLoading ? (
             <div className="text-center py-12">
               <div className="inline-block animate-spin rounded-full h-8 w-8 border-4 border-solid border-terracotta border-r-transparent"></div>
               <p className="mt-2 text-navy/70">Loading products...</p>
@@ -273,10 +283,8 @@ const Shop = () => {
                         src={product.photos[0]?.url || "/placeholder.jpg"}
                         alt={product.name}
                         className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+                        loading="lazy"
                       />
-                      {/* <button className="absolute top-2 right-2 sm:top-3 sm:right-3 w-8 h-8 sm:w-9 sm:h-9 flex items-center justify-center rounded-full bg-white/80 backdrop-blur-sm hover:bg-white transition-colors">
-                        <Heart size={16} className="text-navy hover:text-coral transition-colors" />
-                      </button> */}
                     </div>
                     <CardContent className="p-3 sm:p-5">
                       <div className="flex justify-between items-start gap-2">
@@ -311,50 +319,22 @@ const Shop = () => {
                 ))}
               </div>
 
-              {totalPages > 1 && (
-                <div className="flex justify-center items-center mt-10 gap-1 flex-wrap">
-                  <Button
-                    variant="outline"
-                    size="icon"
-                    onClick={() => setPage(Math.max(page - 1, 1))}
-                    disabled={page === 1}
-                    aria-label="Previous page"
-                  >
-                    <ChevronLeft size={16} />
-                  </Button>
-                  {pageList.map((p, i) =>
-                    p === "…" ? (
-                      <span
-                        key={`e-${i}`}
-                        className="px-2 text-navy/50 select-none"
-                      >
-                        …
-                      </span>
-                    ) : (
-                      <Button
-                        key={p}
-                        variant={p === page ? "default" : "outline"}
-                        size="icon"
-                        className={
-                          p === page ? "bg-terracotta hover:bg-terracotta/90" : ""
-                        }
-                        onClick={() => setPage(p)}
-                      >
-                        {p}
-                      </Button>
-                    )
-                  )}
-                  <Button
-                    variant="outline"
-                    size="icon"
-                    onClick={() => setPage(Math.min(page + 1, totalPages))}
-                    disabled={page === totalPages}
-                    aria-label="Next page"
-                  >
-                    <ChevronRight size={16} />
-                  </Button>
-                </div>
-              )}
+              {/* Sentinel + status row for infinite scroll */}
+              <div ref={handleSentinel} className="h-1 w-full" />
+
+              <div className="flex justify-center items-center mt-8">
+                {isFetching && page > 1 && (
+                  <div className="flex items-center gap-2 text-navy/70 text-sm">
+                    <div className="inline-block animate-spin rounded-full h-5 w-5 border-2 border-solid border-terracotta border-r-transparent"></div>
+                    Loading more...
+                  </div>
+                )}
+                {!hasMore && products.length > 0 && (
+                  <p className="text-navy/50 text-sm">
+                    You've reached the end — that's every piece in bloom right now.
+                  </p>
+                )}
+              </div>
             </>
           )}
         </div>
