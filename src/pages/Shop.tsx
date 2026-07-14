@@ -114,7 +114,7 @@ const Shop = () => {
             setPage((p) => p + 1);
           }
         },
-        { rootMargin: "400px" } // start loading a bit before the user hits bottom
+        { rootMargin: "400px" } 
       );
       observerRef.current.observe(node);
     },
