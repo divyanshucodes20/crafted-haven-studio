@@ -98,7 +98,6 @@ const Shop = () => {
     setHasMore(page < (data.totalPage || 1));
   }, [data, page]);
 
-  // Sentinel element that triggers loading the next page when it scrolls into view
   const sentinelRef = useRef<HTMLDivElement | null>(null);
   const observerRef = useRef<IntersectionObserver | null>(null);
 
