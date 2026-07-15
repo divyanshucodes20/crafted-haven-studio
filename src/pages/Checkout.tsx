@@ -311,15 +311,17 @@ const Checkout = () => {
               <div className="space-y-2 mb-4">
                 {cartItems.map((item) => (
                   <div
-                    key={item.productId}
+                    key={`${item.productId}-${item.size}`}
                     className="flex justify-between text-sm gap-2"
                   >
                     <div className="min-w-0 truncate">
                       <span className="truncate">{item.name} × {item.quantity}</span>
+                      {item.size && <span className="ml-1 text-navy/60">({item.size})</span>}
                       {item.isCustomized && (
                         <Badge className="ml-1 text-xs bg-terracotta">Customized</Badge>
                       )}
                     </div>
+
                     <span className="whitespace-nowrap">
                       ₹{(item.price * item.quantity).toFixed(2)}
                     </span>
