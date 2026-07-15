@@ -198,7 +198,13 @@ const FeaturedProducts = () => {
           </Button>
         </div>
       </div>
+      <SizeSelectDialog
+        product={sizeDialogProduct}
+        open={!!sizeDialogProduct}
+        onOpenChange={(o) => !o && setSizeDialogProduct(null)}
+      />
     </section>
+
   );
 };
 
