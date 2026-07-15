@@ -268,6 +268,7 @@ const Shop = () => {
                     key={product._id}
                     className="border-sage/20 overflow-hidden card-hover"
                   >
+                    <Link to={`/products/${product._id}`} className="absolute inset-0 z-10">
                     <div className="relative aspect-[3/4] sm:h-64 sm:aspect-auto overflow-hidden">
                       <img
                         src={product.photos[0]?.url || "/placeholder.jpg"}
@@ -276,9 +277,9 @@ const Shop = () => {
                         loading="lazy"
                       />
                     </div>
+                    </Link>
                     <CardContent className="p-3 sm:p-5">
                       <div className="flex justify-between items-start gap-2">
-                        <Link to={`/products/${product._id}`}>
                           <div className="min-w-0">
                             <h3 className="font-serif font-medium text-sm sm:text-lg mb-1 truncate">
                               {product.name}
@@ -287,7 +288,6 @@ const Shop = () => {
                               {product.categories.join(", ")}
                             </p>
                           </div>
-                        </Link>
                         <span className="font-serif font-semibold text-terracotta text-sm sm:text-base whitespace-nowrap">
                           ₹{product.price}
                         </span>
