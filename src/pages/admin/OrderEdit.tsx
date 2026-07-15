@@ -135,8 +135,10 @@ const OrderEdit = () => {
                   <div className="text-sm text-gray-500 mt-1">
                     <p>Price: ₹{item.price}</p>
                     <p>Quantity: {item.quantity}</p>
+                    {'size' in item && item.size && <p>Size: <span className="font-medium">{item.size}</span></p>}
                     <p className="font-medium mt-1">Subtotal: ₹{(item.price * item.quantity).toFixed(2)}</p>
                   </div>
+
                   
                   {/* Customization details */}
                   {'customizedUserName' in item && item.customizedUserName && (
