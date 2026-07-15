@@ -1,5 +1,4 @@
-
-import React, { useState, useEffect,useRef } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { useAllCategoryProductsQuery, useCategoriesQuery, useLatestProductsQuery, useSearchProductsQuery } from "@/redux/api/productAPI";
@@ -9,6 +8,8 @@ import { Heart, ShoppingBag, ArrowLeft, ArrowRight } from "lucide-react";
 import { addToCart, calculatePrice } from "@/redux/reducer/cartReducer";
 import { toast } from "sonner";
 import { useIsMobile } from "@/hooks/use-mobile";
+import SizeSelectDialog from "@/components/SizeSelectDialog";
+
 import {
   Carousel,
   CarouselContent,
@@ -57,21 +58,10 @@ const FeaturedProducts = () => {
   return () => clearInterval(interval);
 }, [api, isMobile, products.length]);
 
-  const addToCartHandler = (product:Product) => {
-    dispatch(
-      addToCart({
-        productId: product._id,
-        name: product.name,
-        price: product.price,
-        quantity: 1,
-        photo: product.photos[0]?.url || "/placeholder.jpg",
-        // weight: product.weight,
-        isCustomized: product.isCustomized,
-      })
-    );
-    dispatch(calculatePrice());
-    toast.success(`${product.name} added to cart!`);
-  };
+  const [sizeDialogProduct, setSizeDialogProduct] = useState<Product | null>(null);
+
+  const openSizeDialog = (product: Product) => setSizeDialogProduct(product);
+
 
   return (
     <section id="products" className="section bg-cream relative">
@@ -133,7 +123,7 @@ const FeaturedProducts = () => {
                             </div>
                             <Button 
                               className="w-full mt-4 gap-2 bg-sage hover:bg-sage/90 text-white"
-                              onClick={() => addToCartHandler(product)}
+                              onClick={() => openSizeDialog(product)}
                             >
                               <ShoppingBag size={16} />
                               Add to Cart
@@ -179,7 +169,7 @@ const FeaturedProducts = () => {
                       </div>
                       <Button 
                         className="w-full mt-4 gap-2 bg-sage hover:bg-sage/90 text-white"
-                        onClick={() => addToCartHandler(product)}
+                        onClick={() => openSizeDialog(product)}
                       >
                         <ShoppingBag size={16} />
                         Add to Cart
@@ -208,7 +198,13 @@ const FeaturedProducts = () => {
           </Button>
         </div>
       </div>
+      <SizeSelectDialog
+        product={sizeDialogProduct}
+        open={!!sizeDialogProduct}
+        onOpenChange={(o) => !o && setSizeDialogProduct(null)}
+      />
     </section>
+
   );
 };
 

@@ -72,17 +72,22 @@ export type ShippingInfo = {
   pinCode: number;
 };
 
+export const SIZE_OPTIONS = ["XS", "S", "M", "L", "XL", "XXL"] as const;
+export type ProductSize = typeof SIZE_OPTIONS[number];
+
 export type CartItem = {
   productId: string;
   photo: string;
   name: string;
   price: number;
   quantity: number;
+  size: ProductSize;
   // weight: number;
   isCustomized?: boolean;
   customizedUserName?: string;
   customizedUserDescription?: string;
 };
+
 export type OrderItem = Omit<CartItem, '_id'>;
 
 export type Order = {

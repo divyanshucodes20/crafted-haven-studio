@@ -84,10 +84,11 @@ const Cart = () => {
     navigate("/checkout")
   }
 
-  const removeHandler = (productId: string) => {
-    dispatch(removeCartItem(productId))
+  const removeHandler = (productId: string, size: string) => {
+    dispatch(removeCartItem({ productId, size }))
     toast.success("Item removed from cart")
   }
+
 
 
 
@@ -119,7 +120,7 @@ const Cart = () => {
             <CardContent className="space-y-4">
               {cartItems.map((item) => (
              <div
-             key={item.productId}
+             key={`${item.productId}-${item.size}`}
              className="flex flex-col sm:flex-row sm:items-center justify-between border-b border-gray-100 py-4 gap-4"
            >
              <div className="flex items-center gap-4">
@@ -131,6 +132,7 @@ const Cart = () => {
                <div>
                  <h3 className="font-medium">{item.name}</h3>
                  <p className="text-sm text-navy/60">₹{item.price}</p>
+                 <p className="text-xs text-navy/60 mt-1">Size: <span className="font-medium">{item.size}</span></p>
                </div>
              </div>
            
@@ -158,13 +160,14 @@ const Cart = () => {
                <Button
                  variant="ghost"
                  size="icon"
-                 onClick={() => removeHandler(item.productId)}
+                 onClick={() => removeHandler(item.productId, item.size)}
                  className="text-red-500 hover:text-red-600"
                >
                  <Trash2 size={18} />
                </Button>
              </div>
            </div>
+
            
               ))}
             </CardContent>

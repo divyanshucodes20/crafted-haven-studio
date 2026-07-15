@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
@@ -6,6 +5,7 @@ import { useProductDetailsQuery } from "@/redux/api/productAPI";
 import { toast } from "sonner";
 import { addToCart, calculatePrice } from "@/redux/reducer/cartReducer";
 import { RootState } from "@/redux/store";
+import { ProductSize, SIZE_OPTIONS } from "@/types/types";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -29,6 +29,7 @@ import { Separator } from "@/components/ui/separator";
 import { Loader } from "lucide-react";
 import ImageLightbox from "@/components/ImageLightbox";
 
+
 const ProductDetails = () => {
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
@@ -38,6 +39,8 @@ const ProductDetails = () => {
   const [quantity, setQuantity] = useState(1);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [selectedSize, setSelectedSize] = useState<ProductSize | "">("");
+
 
   const { data, isLoading, error } = useProductDetailsQuery(id || "");
 
@@ -71,11 +74,13 @@ const ProductDetails = () => {
   }
 
   const product = data.product;
-  const isInCart = cartItems.some((item) => item.productId === product._id);
+  const isInCart = cartItems.some(
+    (item) => item.productId === product._id && item.size === selectedSize
+  );
 
   const incrementQuantity = () => {
-      setQuantity(quantity + 1);
-    }
+    setQuantity(quantity + 1);
+  };
 
   const decrementQuantity = () => {
     if (quantity > 1) {
@@ -84,6 +89,10 @@ const ProductDetails = () => {
   };
 
   const addToCartHandler = () => {
+    if (!selectedSize) {
+      toast.error("Please select a size");
+      return;
+    }
     dispatch(
       addToCart({
         productId: product._id,
@@ -91,12 +100,13 @@ const ProductDetails = () => {
         price: product.price,
         quantity,
         photo: product.photos[0].url,
-        // weight: product.weight,
         isCustomized: product.isCustomized,
+        size: selectedSize,
       })
     );
     dispatch(calculatePrice());
-    toast.success(`${product.name} added to cart!`);
+    toast.success(`${product.name} (Size ${selectedSize}) added to cart!`);
+
   };
 
   const nextImage = () => {
@@ -192,7 +202,28 @@ const ProductDetails = () => {
 
           <Separator />
 
+          <div className="space-y-2">
+            <p className="text-sm font-medium">Select Size:</p>
+            <div className="flex flex-wrap gap-2">
+              {SIZE_OPTIONS.map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  onClick={() => setSelectedSize(s)}
+                  className={`min-w-12 h-10 px-3 rounded-md border text-sm font-medium transition-colors ${
+                    selectedSize === s
+                      ? "bg-terracotta text-white border-terracotta"
+                      : "bg-white text-navy border-gray-300 hover:border-terracotta"
+                  }`}
+                >
+                  {s}
+                </button>
+              ))}
+            </div>
+          </div>
+
           {/* Quantity Selector */}
+
           <div className="space-y-2">
             <p className="text-sm font-medium">Quantity:</p>
             <div className="flex items-center border rounded-md w-fit">
