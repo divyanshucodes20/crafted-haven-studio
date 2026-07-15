@@ -74,11 +74,13 @@ const ProductDetails = () => {
   }
 
   const product = data.product;
-  const isInCart = cartItems.some((item) => item.productId === product._id);
+  const isInCart = cartItems.some(
+    (item) => item.productId === product._id && item.size === selectedSize
+  );
 
   const incrementQuantity = () => {
-      setQuantity(quantity + 1);
-    }
+    setQuantity(quantity + 1);
+  };
 
   const decrementQuantity = () => {
     if (quantity > 1) {
@@ -87,6 +89,10 @@ const ProductDetails = () => {
   };
 
   const addToCartHandler = () => {
+    if (!selectedSize) {
+      toast.error("Please select a size");
+      return;
+    }
     dispatch(
       addToCart({
         productId: product._id,
@@ -94,12 +100,13 @@ const ProductDetails = () => {
         price: product.price,
         quantity,
         photo: product.photos[0].url,
-        // weight: product.weight,
         isCustomized: product.isCustomized,
+        size: selectedSize,
       })
     );
     dispatch(calculatePrice());
-    toast.success(`${product.name} added to cart!`);
+    toast.success(`${product.name} (Size ${selectedSize}) added to cart!`);
+
   };
 
   const nextImage = () => {
