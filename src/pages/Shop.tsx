@@ -273,48 +273,54 @@ const Shop = () => {
             <>
               <div className="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
                 {products.map((product) => (
-                  <Card
-                    key={product._id}
-                    className="border-sage/20 overflow-hidden card-hover"
-                  >
-                    <div className="relative aspect-[3/4] sm:h-64 sm:aspect-auto overflow-hidden">
-                      <img
-                        src={product.photos[0]?.url || "/placeholder.jpg"}
-                        alt={product.name}
-                        className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
-                        loading="lazy"
-                      />
-                    </div>
-                    <CardContent className="p-3 sm:p-5">
-                      <div className="flex justify-between items-start gap-2">
-                        <div className="min-w-0">
-                          <h3 className="font-serif font-medium text-sm sm:text-lg mb-1 truncate">
-                            {product.name}
-                          </h3>
-                          <p className="text-xs sm:text-sm text-navy/60 truncate capitalize">
-                            {product.categories.join(", ")}
-                          </p>
-                        </div>
-                        <span className="font-serif font-semibold text-terracotta text-sm sm:text-base whitespace-nowrap">
-                          ₹{product.price}
-                        </span>
-                      </div>
-                      <Button
-                        className="w-full mt-3 gap-2 bg-sage hover:bg-sage/90 text-white text-xs sm:text-sm h-9"
-                        onClick={() => addToCartHandler(product)}
-                      >
-                        <ShoppingBag size={14} />
-                        Add to Cart
-                      </Button>
-                      <Button
-                        variant="outline"
-                        className="w-full mt-2 border-terracotta text-terracotta hover:bg-terracotta/5 text-xs sm:text-sm h-9"
-                        onClick={() => navigate(`/products/${product._id}`)}
-                      >
-                        View Details
-                      </Button>
-                    </CardContent>
-                  </Card>
+                 <Card
+  key={product._id}
+  className="border-sage/20 overflow-hidden card-hover"
+>
+  {/* Clickable area */}
+  <div
+    onClick={() => navigate(`/products/${product._id}`)}
+    className="cursor-pointer"
+  >
+    <div className="relative aspect-[3/4] sm:h-64 sm:aspect-auto overflow-hidden">
+      <img
+        src={product.photos[0]?.url || "/placeholder.jpg"}
+        alt={product.name}
+        className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+        loading="lazy"
+      />
+    </div>
+
+    <CardContent className="p-3 sm:p-5 pb-0">
+      <div className="flex justify-between items-start gap-2">
+        <div className="min-w-0">
+          <h3 className="font-serif font-medium text-sm sm:text-lg mb-1 truncate">
+            {product.name}
+          </h3>
+
+          <p className="text-xs sm:text-sm text-navy/60 truncate capitalize">
+            {product.categories.join(", ")}
+          </p>
+        </div>
+
+        <span className="font-serif font-semibold text-terracotta text-sm sm:text-base whitespace-nowrap">
+          ₹{product.price}
+        </span>
+      </div>
+    </CardContent>
+  </div>
+
+  {/* Non-clickable buttons */}
+  <CardContent className="px-3 sm:px-5 pt-3 pb-5">
+    <Button
+      className="w-full gap-2 bg-sage hover:bg-sage/90 text-white text-xs sm:text-sm h-9"
+      onClick={() => addToCartHandler(product)}
+    >
+      <ShoppingBag size={14} />
+      Add to Cart
+    </Button>
+  </CardContent>
+</Card>
                 ))}
               </div>
 
