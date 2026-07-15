@@ -39,6 +39,8 @@ const ProductDetails = () => {
   const [quantity, setQuantity] = useState(1);
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+  const [selectedSize, setSelectedSize] = useState<ProductSize | "">("");
+
 
   const { data, isLoading, error } = useProductDetailsQuery(id || "");
 
