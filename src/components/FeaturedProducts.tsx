@@ -58,21 +58,10 @@ const FeaturedProducts = () => {
   return () => clearInterval(interval);
 }, [api, isMobile, products.length]);
 
-  const addToCartHandler = (product:Product) => {
-    dispatch(
-      addToCart({
-        productId: product._id,
-        name: product.name,
-        price: product.price,
-        quantity: 1,
-        photo: product.photos[0]?.url || "/placeholder.jpg",
-        // weight: product.weight,
-        isCustomized: product.isCustomized,
-      })
-    );
-    dispatch(calculatePrice());
-    toast.success(`${product.name} added to cart!`);
-  };
+  const [sizeDialogProduct, setSizeDialogProduct] = useState<Product | null>(null);
+
+  const openSizeDialog = (product: Product) => setSizeDialogProduct(product);
+
 
   return (
     <section id="products" className="section bg-cream relative">
