@@ -290,7 +290,7 @@ const Shop = () => {
                       </div>
                       <Button
                         className="w-full mt-3 gap-2 bg-sage hover:bg-sage/90 text-white text-xs sm:text-sm h-9"
-                        onClick={() => addToCartHandler(product)}
+                        onClick={() => openSizeDialog(product)}
                       >
                         <ShoppingBag size={14} />
                         Add to Cart
