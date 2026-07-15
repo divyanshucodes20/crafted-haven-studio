@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
@@ -6,6 +5,7 @@ import { useProductDetailsQuery } from "@/redux/api/productAPI";
 import { toast } from "sonner";
 import { addToCart, calculatePrice } from "@/redux/reducer/cartReducer";
 import { RootState } from "@/redux/store";
+import { ProductSize, SIZE_OPTIONS } from "@/types/types";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -28,6 +28,7 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { Loader } from "lucide-react";
 import ImageLightbox from "@/components/ImageLightbox";
+
 
 const ProductDetails = () => {
   const { id } = useParams<{ id: string }>();
