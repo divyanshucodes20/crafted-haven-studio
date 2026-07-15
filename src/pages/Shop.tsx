@@ -21,6 +21,8 @@ import { Search, ShoppingBag, SlidersHorizontal } from "lucide-react";
 import { addToCart, calculatePrice } from "@/redux/reducer/cartReducer";
 import { toast } from "sonner";
 import { Product } from "@/types/types";
+import SizeSelectDialog from "@/components/SizeSelectDialog";
+
 
 const Shop = () => {
   const navigate = useNavigate();
