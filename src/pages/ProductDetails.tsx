@@ -202,7 +202,28 @@ const ProductDetails = () => {
 
           <Separator />
 
+          <div className="space-y-2">
+            <p className="text-sm font-medium">Select Size:</p>
+            <div className="flex flex-wrap gap-2">
+              {SIZE_OPTIONS.map((s) => (
+                <button
+                  key={s}
+                  type="button"
+                  onClick={() => setSelectedSize(s)}
+                  className={`min-w-12 h-10 px-3 rounded-md border text-sm font-medium transition-colors ${
+                    selectedSize === s
+                      ? "bg-terracotta text-white border-terracotta"
+                      : "bg-white text-navy border-gray-300 hover:border-terracotta"
+                  }`}
+                >
+                  {s}
+                </button>
+              ))}
+            </div>
+          </div>
+
           {/* Quantity Selector */}
+
           <div className="space-y-2">
             <p className="text-sm font-medium">Quantity:</p>
             <div className="flex items-center border rounded-md w-fit">
