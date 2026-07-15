@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import {
   useCategoriesQuery,
@@ -21,8 +21,6 @@ import { Search, ShoppingBag, SlidersHorizontal } from "lucide-react";
 import { addToCart, calculatePrice } from "@/redux/reducer/cartReducer";
 import { toast } from "sonner";
 import { Product } from "@/types/types";
-import SizeSelectDialog from "@/components/SizeSelectDialog";
-
 
 const Shop = () => {
   const navigate = useNavigate();
@@ -127,9 +125,20 @@ const Shop = () => {
     return () => observerRef.current?.disconnect();
   }, []);
 
-  const [sizeDialogProduct, setSizeDialogProduct] = useState<Product | null>(null);
-  const openSizeDialog = (product: Product) => setSizeDialogProduct(product);
-
+  const addToCartHandler = (product: Product) => {
+    dispatch(
+      addToCart({
+        productId: product._id,
+        name: product.name,
+        price: product.price,
+        quantity: 1,
+        photo: product.photos[0]?.url || "/placeholder.jpg",
+        isCustomized: product.isCustomized,
+      })
+    );
+    dispatch(calculatePrice());
+    toast.success(`${product.name} added to cart!`);
+  };
 
   const Filters = (
     <div className="space-y-8">
@@ -268,7 +277,6 @@ const Shop = () => {
                     key={product._id}
                     className="border-sage/20 overflow-hidden card-hover"
                   >
-                    <Link to={`/products/${product._id}`} className="absolute inset-0 z-10">
                     <div className="relative aspect-[3/4] sm:h-64 sm:aspect-auto overflow-hidden">
                       <img
                         src={product.photos[0]?.url || "/placeholder.jpg"}
@@ -277,24 +285,23 @@ const Shop = () => {
                         loading="lazy"
                       />
                     </div>
-                    </Link>
                     <CardContent className="p-3 sm:p-5">
                       <div className="flex justify-between items-start gap-2">
-                          <div className="min-w-0">
-                            <h3 className="font-serif font-medium text-sm sm:text-lg mb-1 truncate">
-                              {product.name}
-                            </h3>
-                            <p className="text-xs sm:text-sm text-navy/60 truncate capitalize">
-                              {product.categories.join(", ")}
-                            </p>
-                          </div>
+                        <div className="min-w-0">
+                          <h3 className="font-serif font-medium text-sm sm:text-lg mb-1 truncate">
+                            {product.name}
+                          </h3>
+                          <p className="text-xs sm:text-sm text-navy/60 truncate capitalize">
+                            {product.categories.join(", ")}
+                          </p>
+                        </div>
                         <span className="font-serif font-semibold text-terracotta text-sm sm:text-base whitespace-nowrap">
                           ₹{product.price}
                         </span>
                       </div>
                       <Button
                         className="w-full mt-3 gap-2 bg-sage hover:bg-sage/90 text-white text-xs sm:text-sm h-9"
-                        onClick={() => openSizeDialog(product)}
+                        onClick={() => addToCartHandler(product)}
                       >
                         <ShoppingBag size={14} />
                         Add to Cart
@@ -331,13 +338,7 @@ const Shop = () => {
           )}
         </div>
       </div>
-      <SizeSelectDialog
-        product={sizeDialogProduct}
-        open={!!sizeDialogProduct}
-        onOpenChange={(o) => !o && setSizeDialogProduct(null)}
-      />
     </div>
-
   );
 };
 
