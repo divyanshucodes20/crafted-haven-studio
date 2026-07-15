@@ -84,10 +84,11 @@ const Cart = () => {
     navigate("/checkout")
   }
 
-  const removeHandler = (productId: string) => {
-    dispatch(removeCartItem(productId))
+  const removeHandler = (productId: string, size: string) => {
+    dispatch(removeCartItem({ productId, size }))
     toast.success("Item removed from cart")
   }
+
 
 
 
