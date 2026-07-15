@@ -1,5 +1,4 @@
-
-import React, { useState, useEffect,useRef } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import { useAllCategoryProductsQuery, useCategoriesQuery, useLatestProductsQuery, useSearchProductsQuery } from "@/redux/api/productAPI";
@@ -9,6 +8,8 @@ import { Heart, ShoppingBag, ArrowLeft, ArrowRight } from "lucide-react";
 import { addToCart, calculatePrice } from "@/redux/reducer/cartReducer";
 import { toast } from "sonner";
 import { useIsMobile } from "@/hooks/use-mobile";
+import SizeSelectDialog from "@/components/SizeSelectDialog";
+
 import {
   Carousel,
   CarouselContent,
