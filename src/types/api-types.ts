@@ -191,7 +191,10 @@ export interface Coupon {
   _id: string;
   code: string;
   amount: number;
+  createdAt?: string;
+  updatedAt?: string;
 }
+
 
 // Response from GET /coupon/:id
 export interface CouponResponse {
