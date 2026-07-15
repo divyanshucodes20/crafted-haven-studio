@@ -154,10 +154,12 @@ const OrderDetails = () => {
                     </div>
                     <div className="flex-grow min-w-0">
                       <h4 className="font-medium truncate">{item.name}</h4>
+                      {item.size && <p className="text-xs text-navy/60">Size: {item.size}</p>}
                       <p className="text-sm text-navy/60">
                       ₹{item.price} × {item.quantity}
                       </p>
                     </div>
+
                     <div className="text-right">
                       <p className="font-medium">
                       ₹{(item.price * item.quantity).toFixed(2)}
