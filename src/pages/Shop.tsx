@@ -21,6 +21,7 @@ import { Search, ShoppingBag, SlidersHorizontal } from "lucide-react";
 import { addToCart, calculatePrice } from "@/redux/reducer/cartReducer";
 import { toast } from "sonner";
 import { Product } from "@/types/types";
+import SizeSelectDialog from "@/components/SizeSelectDialog";
 
 const Shop = () => {
   const navigate = useNavigate();
@@ -125,20 +126,9 @@ const Shop = () => {
     return () => observerRef.current?.disconnect();
   }, []);
 
-  const addToCartHandler = (product: Product) => {
-    dispatch(
-      addToCart({
-        productId: product._id,
-        name: product.name,
-        price: product.price,
-        quantity: 1,
-        photo: product.photos[0]?.url || "/placeholder.jpg",
-        isCustomized: product.isCustomized,
-      })
-    );
-    dispatch(calculatePrice());
-    toast.success(`${product.name} added to cart!`);
-  };
+const [sizeDialogProduct, setSizeDialogProduct] = useState<Product | null>(null);
+  const openSizeDialog = (product: Product) => setSizeDialogProduct(product);
+
 
   const Filters = (
     <div className="space-y-8">
@@ -314,7 +304,7 @@ const Shop = () => {
   <CardContent className="px-3 sm:px-5 pt-3 pb-5">
     <Button
       className="w-full gap-2 bg-sage hover:bg-sage/90 text-white text-xs sm:text-sm h-9"
-      onClick={() => addToCartHandler(product)}
+      onClick={() => openSizeDialog(product)}
     >
       <ShoppingBag size={14} />
       Add to Cart
@@ -344,6 +334,11 @@ const Shop = () => {
           )}
         </div>
       </div>
+      <SizeSelectDialog
+        product={sizeDialogProduct}
+        open={!!sizeDialogProduct}
+        onOpenChange={(o) => !o && setSizeDialogProduct(null)}
+      />
     </div>
   );
 };
