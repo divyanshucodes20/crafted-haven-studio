@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { useNavigate, useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useDispatch } from "react-redux";
 import {
   useCategoriesQuery,
@@ -278,14 +278,16 @@ const Shop = () => {
                     </div>
                     <CardContent className="p-3 sm:p-5">
                       <div className="flex justify-between items-start gap-2">
-                        <div className="min-w-0">
-                          <h3 className="font-serif font-medium text-sm sm:text-lg mb-1 truncate">
-                            {product.name}
-                          </h3>
-                          <p className="text-xs sm:text-sm text-navy/60 truncate capitalize">
-                            {product.categories.join(", ")}
-                          </p>
-                        </div>
+                        <Link to={`/products/${product._id}`}>
+                          <div className="min-w-0">
+                            <h3 className="font-serif font-medium text-sm sm:text-lg mb-1 truncate">
+                              {product.name}
+                            </h3>
+                            <p className="text-xs sm:text-sm text-navy/60 truncate capitalize">
+                              {product.categories.join(", ")}
+                            </p>
+                          </div>
+                        </Link>
                         <span className="font-serif font-semibold text-terracotta text-sm sm:text-base whitespace-nowrap">
                           ₹{product.price}
                         </span>
