@@ -125,20 +125,9 @@ const Shop = () => {
     return () => observerRef.current?.disconnect();
   }, []);
 
-  const addToCartHandler = (product: Product) => {
-    dispatch(
-      addToCart({
-        productId: product._id,
-        name: product.name,
-        price: product.price,
-        quantity: 1,
-        photo: product.photos[0]?.url || "/placeholder.jpg",
-        isCustomized: product.isCustomized,
-      })
-    );
-    dispatch(calculatePrice());
-    toast.success(`${product.name} added to cart!`);
-  };
+  const [sizeDialogProduct, setSizeDialogProduct] = useState<Product | null>(null);
+  const openSizeDialog = (product: Product) => setSizeDialogProduct(product);
+
 
   const Filters = (
     <div className="space-y-8">
