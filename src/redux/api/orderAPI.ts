@@ -35,9 +35,10 @@ export const orderApi = createApi({
       invalidatesTags: ["orders"],
     }),
     updateOrder: builder.mutation<MessageResponse, UpdateOrderRequest>({
-      query: ({ orderId }) => ({
+      query: ({ orderId, trackingId, deliveryPartner }) => ({
         url: `${orderId}`,
         method: "PUT",
+        body: { trackingId, deliveryPartner },
       }),
       invalidatesTags: ["orders"],
     }),
