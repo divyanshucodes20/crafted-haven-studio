@@ -2,7 +2,7 @@
 import { onAuthStateChanged } from "firebase/auth";
 import { Suspense, lazy, useEffect } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { BrowserRouter as Router, Routes, Route, useLocation } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import ScrollToTop from "./components/ScrollToTop";
@@ -45,6 +45,43 @@ const BarChartPage = lazy(() => import("./pages/admin/BarChartPage"));
 const PieChartPage = lazy(() => import("./pages/admin/PieChartPage"));
 const LineChartPage = lazy(() => import("./pages/admin/LineChartPage"));
 
+const publicPageMetadata: Record<string, { title: string; description: string }> = {
+  "/": {
+    title: "We Flora | Small-Batch Botanical Clothing",
+    description: "Shop We Flora's small-batch kurtis, co-ords, shirts and dresses made from breathable natural fabrics and inspired by botanical calm.",
+  },
+  "/products": {
+    title: "Shop Kurtis, Co-ords, Shirts and Dresses | We Flora",
+    description: "Browse We Flora's small-batch clothing collection, made with breathable cotton, linen and mulmul fabrics.",
+  },
+  "/about": {
+    title: "About We Flora | Small-Batch Clothing",
+    description: "Meet We Flora, a small clothing label creating botanical-inspired kurtis, co-ords and dresses in natural fabrics.",
+  },
+  "/contact": {
+    title: "Contact We Flora",
+    description: "Get in touch with We Flora about orders, sizing, products and our small-batch clothing collections.",
+  },
+};
+
+const RouteMetadata = () => {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    const metadata = publicPageMetadata[pathname] ?? {
+      title: "We Flora | Small-Batch Botanical Clothing",
+      description: "Small-batch kurtis, co-ords, shirts and dresses made from breathable natural fabrics.",
+    };
+    const canonicalUrl = `https://weflora.in${pathname === "/" ? "/" : pathname}`;
+
+    document.title = metadata.title;
+    document.querySelector('meta[name="description"]')?.setAttribute("content", metadata.description);
+    document.querySelector('link[rel="canonical"]')?.setAttribute("href", canonicalUrl);
+  }, [pathname]);
+
+  return null;
+};
+
 const App = () => {
   const { user, loading } = useSelector((state: RootState) => state.userReducer);
   const dispatch = useDispatch();
@@ -80,6 +117,7 @@ const App = () => {
   ) : (
     <Router>
       <ScrollToTop />
+      <RouteMetadata />
       <Navbar user={user} />
       <Toaster richColors/>
       <Suspense fallback={

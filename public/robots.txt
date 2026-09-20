@@ -12,3 +12,13 @@ Allow: /
 
 User-agent: *
 Allow: /
+
+Disallow: /admin
+Disallow: /cart
+Disallow: /checkout
+Disallow: /login
+Disallow: /orders
+Disallow: /profile
+Disallow: /write-review
+
+Sitemap: https://weflora.in/sitemap.xml
