@@ -306,7 +306,7 @@ const OrderEdit = () => {
                   </div>
                 )}
 
-                {order.trackingId && order.deliveryPartner && (
+                {order.status !== "Cancelled" && order.trackingId && order.deliveryPartner && (
                   <div className="rounded-md bg-blue-50 p-3 text-sm text-blue-900">
                     <p className="font-medium">Shipment tracking</p>
                     <p className="mt-1">{order.deliveryPartner} · {order.trackingId}</p>
@@ -383,7 +383,8 @@ const OrderEdit = () => {
         </AlertDialogContent>
       </AlertDialog>
 
-      <Dialog open={isShippingDialogOpen} onOpenChange={setIsShippingDialogOpen}>
+      {order.status !== "Cancelled" && (
+        <Dialog open={isShippingDialogOpen} onOpenChange={setIsShippingDialogOpen}>
         <DialogContent className="w-[calc(100%-2rem)] max-w-md">
           <DialogHeader>
             <DialogTitle>Ship this order</DialogTitle>
@@ -414,7 +415,8 @@ const OrderEdit = () => {
             </Button>
           </DialogFooter>
         </DialogContent>
-      </Dialog>
+        </Dialog>
+      )}
     </div>
   );
 };
