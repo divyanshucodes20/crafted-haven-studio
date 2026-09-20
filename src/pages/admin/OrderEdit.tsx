@@ -135,9 +135,11 @@ const OrderEdit = () => {
           <Button variant="outline" onClick={() => navigate("/admin/orders")}>
             Back to Orders
           </Button>
-          <Button variant="destructive" onClick={() => setIsDeleteDialogOpen(true)}>
-            Cancel Order
-          </Button>
+          {order.status !== "Cancelled" && (
+            <Button variant="destructive" onClick={() => setIsDeleteDialogOpen(true)}>
+              Cancel Order
+            </Button>
+          )}
         </div>
       </div>
 
@@ -306,7 +308,7 @@ const OrderEdit = () => {
                   </div>
                 )}
 
-                {order.status !== "Cancelled" && order.trackingId && order.deliveryPartner && (
+                {order.status === "Shipped" && order.trackingId && order.deliveryPartner && (
                   <div className="rounded-md bg-blue-50 p-3 text-sm text-blue-900">
                     <p className="font-medium">Shipment tracking</p>
                     <p className="mt-1">{order.deliveryPartner} · {order.trackingId}</p>

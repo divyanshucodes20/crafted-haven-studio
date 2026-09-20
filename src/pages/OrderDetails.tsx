@@ -203,7 +203,7 @@ const OrderDetails = () => {
                 </p>
               </div>
 
-              {(order.trackingId && order.deliveryPartner) && (
+              {order.status === "Shipped" && order.trackingId && order.deliveryPartner && (
                 <div className="sm:col-span-2 rounded-lg border border-blue-200 bg-blue-50/70 p-4 sm:p-5">
                   <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
                     <div className="min-w-0">
