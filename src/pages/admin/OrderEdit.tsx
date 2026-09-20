@@ -20,6 +20,7 @@ import { orderTimelineEntries } from "@/utils/formatDate";
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 type DeliveryPartner = "shiprocket" | "indiapost" | "delhivery";
@@ -54,6 +55,7 @@ const OrderEdit = () => {
   const [isShippingDialogOpen, setIsShippingDialogOpen] = useState(false);
   const [trackingId, setTrackingId] = useState("");
   const [deliveryPartner, setDeliveryPartner] = useState<DeliveryPartner>("shiprocket");
+  const [cancellationReason, setCancellationReason] = useState("");
 
   const handleProcessOrder = async () => {
     if (!id || !userId) return;
@@ -81,15 +83,18 @@ const OrderEdit = () => {
     }
   };
 
-  const handleDeleteOrder = async () => {
+  const handleCancelOrder = async () => {
     if (!id || !userId) return;
-    
+
     try {
-      const res=await deleteOrder({ orderId: id }).unwrap();
-      toast.success(res.message||"Order deleted successfully");
+      const res = await deleteOrder({
+        orderId: id,
+        cancellationReason: cancellationReason.trim(),
+      }).unwrap();
+      toast.success(res.message || "Order cancelled successfully");
       navigate("/admin/orders");
     } catch (error) {
-      toast.error(error.data.message||"Failed to delete order");
+      toast.error(error.data.message || "Failed to cancel order");
     }
   };
 
@@ -131,7 +136,7 @@ const OrderEdit = () => {
             Back to Orders
           </Button>
           <Button variant="destructive" onClick={() => setIsDeleteDialogOpen(true)}>
-            Delete Order
+            Cancel Order
           </Button>
         </div>
       </div>
@@ -347,21 +352,32 @@ const OrderEdit = () => {
           <AlertDialogHeader>
             <AlertDialogTitle>Delete Order</AlertDialogTitle>
             <AlertDialogDescription>
-              Are you sure you want to delete this order? This action cannot be undone.
+              Please provide a reason for cancelling this order. The reason will be saved with the order and sent to the customer.
             </AlertDialogDescription>
           </AlertDialogHeader>
+          <div className="space-y-2 py-2">
+            <Label htmlFor="cancellation-reason">Cancellation reason</Label>
+            <Textarea
+              id="cancellation-reason"
+              value={cancellationReason}
+              onChange={(event) => setCancellationReason(event.target.value)}
+              placeholder="Enter the reason for cancelling this order"
+              rows={4}
+              autoFocus
+            />
+          </div>
           <AlertDialogFooter>
             <AlertDialogCancel>Cancel</AlertDialogCancel>
             <AlertDialogAction
               onClick={(e) => {
                 e.preventDefault();
-                handleDeleteOrder();
+                handleCancelOrder();
               }}
               className="bg-red-500 hover:bg-red-600"
-              disabled={isDeleting}
+              disabled={isDeleting || !cancellationReason.trim()}
             >
               {isDeleting && <Loader className="h-4 w-4 animate-spin mr-2" />}
-              Delete
+              Cancel Order
             </AlertDialogAction>
           </AlertDialogFooter>
         </AlertDialogContent>

@@ -138,6 +138,7 @@ export type UpdateOrderRequest = {
   orderId: string;
   trackingId?: string;
   deliveryPartner?: "shiprocket" | "indiapost" | "delhivery";
+  cancellationReason?: string;
 };
 
 export type DeleteUserRequest = {

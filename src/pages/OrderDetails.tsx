@@ -18,6 +18,7 @@ import {
   AlertCircle,
   ArrowLeft,
   CheckCircle,
+  ExternalLink,
   Loader,
   Package,
   Truck,
@@ -203,22 +204,33 @@ const OrderDetails = () => {
               </div>
 
               {(order.trackingId && order.deliveryPartner) && (
-                <div>
-                  <h3 className="font-medium mb-3">Shipment Tracking</h3>
-                  <p className="text-navy/70">
-                    <span className="font-medium">Partner:</span> {deliveryPartnerLabels[order.deliveryPartner]}
-                  </p>
-                  <p className="text-navy/70 break-all">
-                    <span className="font-medium">Tracking ID:</span> {order.trackingId}
-                  </p>
-                  <a
-                    href={getTrackingUrl(order.deliveryPartner, order.trackingId)}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="mt-2 inline-flex items-center text-sm font-medium text-terracotta hover:underline"
-                  >
-                    Track shipment <Truck className="ml-1 h-4 w-4" />
-                  </a>
+                <div className="sm:col-span-2 rounded-lg border border-blue-200 bg-blue-50/70 p-4 sm:p-5">
+                  <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                    <div className="min-w-0">
+                      <div className="mb-3 flex items-center gap-2 text-blue-950">
+                        <Truck className="h-5 w-5" />
+                        <h3 className="font-semibold">Shipment Tracking</h3>
+                      </div>
+                      <div className="space-y-2 text-sm">
+                        <p className="text-blue-900/80">
+                          Delivery partner: <span className="font-semibold text-blue-950">{deliveryPartnerLabels[order.deliveryPartner]}</span>
+                        </p>
+                        <div>
+                          <p className="text-xs font-medium uppercase tracking-wide text-blue-900/60">Tracking ID</p>
+                          <p className="mt-1 break-all font-mono text-sm font-semibold text-blue-950">{order.trackingId}</p>
+                        </div>
+                      </div>
+                    </div>
+                    <a
+                      href={getTrackingUrl(order.deliveryPartner, order.trackingId)}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="inline-flex shrink-0 items-center justify-center gap-2 rounded-md bg-blue-700 px-4 py-2 text-sm font-semibold text-white transition-colors hover:bg-blue-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-700 focus-visible:ring-offset-2"
+                    >
+                      Track shipment
+                      <ExternalLink className="h-4 w-4" />
+                    </a>
+                  </div>
                 </div>
               )}
 

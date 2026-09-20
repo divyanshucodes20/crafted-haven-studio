@@ -43,9 +43,10 @@ export const orderApi = createApi({
       invalidatesTags: ["orders"],
     }),
     deleteOrder: builder.mutation<MessageResponse, UpdateOrderRequest>({
-      query: ({ orderId }) => ({
+      query: ({ orderId, cancellationReason }) => ({
         url: `${orderId}`,
         method: "DELETE",
+        body: { cancellationReason },
       }),
       invalidatesTags: ["orders"],
     }),
