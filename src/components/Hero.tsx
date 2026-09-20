@@ -33,7 +33,7 @@ const Hero = () => {
         <div className="flex flex-col md:flex-row items-center gap-12 md:gap-8">
           <div className="md:w-1/2 space-y-6">
             <h1 className="text-4xl md:text-6xl font-serif font-medium leading-tight hero-animate fade-in-left">
-              <span className="text-gradient italic">Flora</span> — Clothing that grows with you
+              <span className="text-gradient italic">We Flora</span> — Clothing that grows with you
             </h1>
             <p className="text-lg md:text-xl text-navy/80 max-w-lg hero-animate fade-in-left">
               Kurtis, co-ords, shirts and dresses — each piece added to the collection as it blooms. Slow, considered clothing rooted in botanical calm.
@@ -57,7 +57,7 @@ const Hero = () => {
               <div className="absolute inset-0 rounded-full overflow-hidden border-4 border-paper shadow-xl hero-image">
                 <img 
                   src="https://images.unsplash.com/photo-1558769132-cb1aea458c5e?auto=format&fit=crop&q=80&w=1000"
-                  alt="Woman in a hand-block printed cotton suit set from Flora" 
+                  alt="Woman in a hand-block printed cotton suit set from We Flora" 
                   className="w-full h-full object-cover"
                 />
 

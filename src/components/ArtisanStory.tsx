@@ -10,11 +10,11 @@ const ArtisanStory = () => {
       <div className="container mx-auto px-6 relative">
         <div className="flex flex-col lg:flex-row items-center gap-12">
           <div className="lg:w-1/2 order-2 lg:order-1">
-            <h2 className="text-3xl md:text-4xl font-serif font-semibold mb-6">The Story Behind Flora</h2>
+            <h2 className="text-3xl md:text-4xl font-serif font-semibold mb-6">The Story Behind We Flora</h2>
             
             <div className="space-y-5 text-navy/80">
               <p>
-                Hello — I'm Sakshi, the founder and designer behind Flora. What began as sketches of vines and 
+                Hello — I'm Sakshi, the founder and designer behind We Flora. What began as sketches of vines and 
                 pressed flowers has grown into a small, slow clothing label rooted in botanical calm.
               </p>
               
@@ -25,7 +25,7 @@ const ArtisanStory = () => {
               </p>
               
               <p>
-                Flora isn't a factory. It's a wardrobe that grows with the seasons — a few new pieces at a time, 
+                We Flora isn't a factory. It's a wardrobe that grows with the seasons — a few new pieces at a time, 
                 made to be worn softly, layered, and loved for years.
               </p>
             </div>
@@ -72,7 +72,7 @@ const ArtisanStory = () => {
               <div className="absolute inset-0 rotate-3 bg-coral/10 rounded-lg"></div>
               <img 
                 src="https://images.unsplash.com/photo-1618375569909-3c8616cf7733?auto=format&fit=crop&q=80&w=1000"
-                alt="Flora — woman in a soft hand-block printed kurti" 
+                alt="We Flora — woman in a soft hand-block printed kurti" 
                 className="relative z-10 w-full h-auto rounded-lg shadow-lg border-4 border-paper"
               />
 

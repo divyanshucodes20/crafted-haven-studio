@@ -199,7 +199,7 @@ const [sizeDialogProduct, setSizeDialogProduct] = useState<Product | null>(null)
           Shop the Collection
         </h1>
         <p className="text-navy/70 max-w-2xl mx-auto text-sm md:text-base">
-          Browse Flora's kurtis, co-ords, shirts and dresses — added to the collection as each piece blooms.
+          Browse We Flora's kurtis, co-ords, shirts and dresses — added to the collection as each piece blooms.
         </p>
       </div>
 

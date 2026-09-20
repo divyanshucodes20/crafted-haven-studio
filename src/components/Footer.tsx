@@ -19,13 +19,13 @@ const Footer = () => {
           <div className="space-y-6">
             <h2 className="text-3xl italic font-serif flex items-center gap-2">
               <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><path d="M12 2C9 6 6 9 6 13a6 6 0 0 0 12 0c0-4-3-7-6-11z" fill="#B9718A"/></svg>
-              Flora
+              We Flora
             </h2>
-            <p className="text-white/70">
+              <p className="text-white/70">
               Clothing that grows with you. Kurtis, co-ords, shirts and dresses — added to the collection as they bloom.
             </p>
             <div className="flex space-x-4">
-              <a href="https://www.instagram.com/wear.flora_" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-terracotta transition-colors">
+              <a href="https://www.instagram.com/we.flora_" target="_blank" rel="noopener noreferrer" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-terracotta transition-colors">
                 <Instagram size={18} />
               </a>
               {/* <a href="https://www.instagram.com/flora.clothing" className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-terracotta transition-colors">
@@ -69,7 +69,7 @@ const Footer = () => {
               </li>
               <li className="flex items-center gap-3 text-white/70">
                 <Mail size={18} className="flex-shrink-0" />
-                <span>patel1302sakshi@gmail.com</span>
+                <span>contact@weflora.in</span>
               </li>
             </ul>
           </div>
@@ -96,7 +96,7 @@ const Footer = () => {
         </div>
         
         <div className="mt-12 pt-6 border-t border-white/10 text-white/50 text-sm text-center">
-          <p>© {new Date().getFullYear()} Flora. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} We Flora. All rights reserved.</p>
         </div>
       </div>
     </footer>

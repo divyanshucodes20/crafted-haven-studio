@@ -36,7 +36,7 @@ const AboutUs = () => {
               Clothing that grows with you
             </h1>
             <p className="text-lg md:text-xl mb-8 text-navy/80">
-              Flora is a slow, small-batch clothing label. Kurtis, co-ords, shirts and dresses cut in natural fabrics
+              We Flora is a slow, small-batch clothing label. Kurtis, co-ords, shirts and dresses cut in natural fabrics
               — added to the collection as each piece blooms.
             </p>
             <Link to="/products">
@@ -55,12 +55,12 @@ const AboutUs = () => {
           <div className="lg:w-1/2 animate-on-scroll opacity-0">
             <h2 className="text-3xl md:text-4xl font-serif font-bold text-terracotta mb-6">Our Journey</h2>
             <p className="text-lg mb-6 text-navy/80">
-              Flora began in early 2026 as a small studio full of fabric swatches and pressed flowers.
+              We Flora began in early 2026 as a small studio full of fabric swatches and pressed flowers.
               Sakshi started stitching kurtis for friends — botanical prints, easy silhouettes, the kind of clothes
               you actually reach for on a Sunday morning.
             </p>
             <p className="text-lg mb-6 text-navy/80">
-              Today Flora is a tiny team of tailors and one very opinionated designer, working in small batches out
+              Today We Flora is a tiny team of tailors and one very opinionated designer, working in small batches out
               of a studio filled with light and plants. Everything is cut, stitched and finished by hand.
             </p>
             <p className="text-lg mb-8 text-navy/80">
@@ -91,7 +91,7 @@ const AboutUs = () => {
               <div className="absolute inset-0 rotate-3 bg-coral/10 rounded-lg"></div>
               <img 
                 src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&q=80&w=1000"
-                alt="Flora studio — kurtis, suits and hand-block printed fabrics" 
+                alt="We Flora studio — kurtis, suits and hand-block printed fabrics" 
                 className="relative z-10 rounded-lg shadow-lg border-4 border-paper w-full object-cover h-[500px]"
               />
 
@@ -125,7 +125,7 @@ const AboutUs = () => {
               {
                 icon: <Star className="text-terracotta" size={32} />,
                 title: "A Community That Grows",
-                description: "Flora is for the people who plant, potter, read on balconies and reach for the same soft kurti on repeat. That's the whole crowd."
+                description: "We Flora is for the people who plant, potter, read on balconies and reach for the same soft kurti on repeat. That's the whole crowd."
               }
             ].map((value, index) => (
               <div key={index} className="bg-white p-6 rounded-lg shadow-md card-hover animate-on-scroll opacity-0">
@@ -161,7 +161,7 @@ const AboutUs = () => {
             <h3 className="text-2xl font-serif font-medium text-terracotta">Sakshi Patel</h3>
             <p className="text-navy/70 mb-4">Founder & Creative Director</p>
             <p className="text-navy/80 max-w-sm mx-auto">
-              Sakshi designs every Flora collection — from the first sketch to the final button.
+              Sakshi designs every We Flora collection — from the first sketch to the final button.
               Her love of gardens, textiles and quiet, wearable clothes runs through every piece.
             </p>
           </div>
@@ -188,7 +188,7 @@ const AboutUs = () => {
       <section className="py-16 bg-gradient-to-b from-white to-cream/50">
         <div className="container mx-auto px-4">
           <div className="text-center max-w-2xl mx-auto animate-on-scroll opacity-0">
-            <h2 className="text-3xl md:text-4xl font-serif font-bold text-terracotta mb-6">Join the Flora Wardrobe</h2>
+            <h2 className="text-3xl md:text-4xl font-serif font-bold text-terracotta mb-6">Join the We Flora Wardrobe</h2>
             <p className="text-lg text-navy/80 mb-8">
               Explore the collection and find your next everyday favourite — a soft kurti, a linen shirt,
               a co-ord you'll pack on every trip.

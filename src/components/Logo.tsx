@@ -38,7 +38,7 @@ const Logo: React.FC<LogoProps> = ({ size = "medium", link = true }) => {
           <path d="M12 2C9 6 6 9 6 13a6 6 0 0 0 12 0c0-4-3-7-6-11z" fill="#6B8068" />
         </svg>
       </span>
-      <span className="text-terracotta">Flora</span>
+      <span className="text-terracotta">We Flora</span>
     </div>
   );
 

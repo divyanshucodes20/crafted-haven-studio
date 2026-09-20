@@ -67,7 +67,7 @@ export default {
           border: 'hsl(var(--sidebar-border))',
           ring: 'hsl(var(--sidebar-ring))'
         },
-        // Flora palette (mapped to existing token names to keep components untouched)
+        // We Flora palette (mapped to existing token names to keep components untouched)
         terracotta: "#3F5443", // moss
         sage: "#6B8068",       // moss-light
         cream: "#F2EEE3",      // linen
