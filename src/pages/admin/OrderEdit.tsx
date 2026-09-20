@@ -314,7 +314,7 @@ const OrderEdit = () => {
                 )}
 
                 <div className="flex flex-col gap-2 pt-4">
-                  {order.status !== "Delivered" && (
+                  {order.status !== "Delivered" && order.status !== "Cancelled" && (
                     <Button 
                       onClick={() => order.status === "Processing" ? setIsShippingDialogOpen(true) : handleProcessOrder()} 
                       disabled={isUpdating}

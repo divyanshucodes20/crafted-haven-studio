@@ -13,7 +13,7 @@ import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Loader, Package, ShoppingBag, Truck, Clock, CheckCircle, AlertCircle, Search, X, SlidersHorizontal } from "lucide-react";
+import { Loader, Package, ShoppingBag, Truck, Clock, CheckCircle, AlertCircle, AlertTriangle, Search, X, SlidersHorizontal } from "lucide-react";
 import { TablePagination } from "@/components/admin/TablePagination";
 import { fmtDate, orderMilestoneLabel } from "@/utils/formatDate";
 import { cn } from "@/lib/utils";
@@ -22,6 +22,7 @@ const statusIcons = {
   "Processing": <Clock className="text-amber-500" />,
   "Shipped": <Truck className="text-blue-500" />,
   "Delivered": <CheckCircle className="text-green-500" />,
+  "Cancelled": <AlertTriangle className="text-red-500" />,
 };
 
 const ORDERS_PER_PAGE = 7;

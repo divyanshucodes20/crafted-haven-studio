@@ -31,7 +31,26 @@ const statusIcons = {
   "Processing": <Clock className="text-amber-500" />,
   "Shipped": <Truck className="text-blue-500" />,
   "Delivered": <CheckCircle className="text-green-500" />,
+  "Cancelled": <AlertTriangle className="text-red-500" />,
 };
+
+const getTrackingUrl = (
+  deliveryPartner: "shiprocket" | "indiapost" | "delhivery",
+  trackingId: string
+) => {
+  const encodedTrackingId = encodeURIComponent(trackingId);
+  switch (deliveryPartner) {
+    case "shiprocket": return `https://shiprocket.co/tracking/${encodedTrackingId}`;
+    case "indiapost": return `https://www.indiapost.gov.in/_layouts/15/dop.portal.tracking/trackconsignment.aspx?consignment=${encodedTrackingId}`;
+    case "delhivery": return `https://www.delhivery.com/track/package/${encodedTrackingId}`;
+  }
+};
+
+const deliveryPartnerLabels = {
+  shiprocket: "Shiprocket",
+  indiapost: "India Post",
+  delhivery: "Delhivery",
+} as const;
 
 const OrderDetails = () => {
   const { id } = useParams<{ id: string }>();
@@ -182,6 +201,33 @@ const OrderDetails = () => {
                   {order.shippingInfo.pinCode}
                 </p>
               </div>
+
+              {(order.trackingId && order.deliveryPartner) && (
+                <div>
+                  <h3 className="font-medium mb-3">Shipment Tracking</h3>
+                  <p className="text-navy/70">
+                    <span className="font-medium">Partner:</span> {deliveryPartnerLabels[order.deliveryPartner]}
+                  </p>
+                  <p className="text-navy/70 break-all">
+                    <span className="font-medium">Tracking ID:</span> {order.trackingId}
+                  </p>
+                  <a
+                    href={getTrackingUrl(order.deliveryPartner, order.trackingId)}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="mt-2 inline-flex items-center text-sm font-medium text-terracotta hover:underline"
+                  >
+                    Track shipment <Truck className="ml-1 h-4 w-4" />
+                  </a>
+                </div>
+              )}
+
+              {order.status === "Cancelled" && order.cancellationReason && (
+                <div className="rounded-md bg-red-50 p-3 text-sm text-red-800 sm:col-span-2">
+                  <p className="font-medium">Cancellation reason</p>
+                  <p className="mt-1">{order.cancellationReason}</p>
+                </div>
+              )}
               
               {/* {order.paymentRefId && (
                 <div>
