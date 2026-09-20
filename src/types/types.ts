@@ -98,7 +98,10 @@ export type Order = {
   shippingCharges: number;
   discount: number;
   total: number;
-  status: string;
+  status: "Processing" | "Shipped" | "Delivered" | "Cancelled" | string;
+  cancellationReason?: string;
+  trackingId?: string;
+  deliveryPartner?: "shiprocket" | "indiapost" | "delhivery";
   user: {
     name: string;
     _id: string;

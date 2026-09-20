@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { useLocation } from "react-router-dom";
 import { useSelector } from "react-redux";
 import { RootState } from "@/redux/store";
 import { 
@@ -32,6 +33,7 @@ import { fmtDate } from "@/utils/formatDate";
 const ITEMS_PER_PAGE = 7;
 
 const UserReviews = () => {
+  const location = useLocation();
   const { user } = useSelector((state: RootState) => state.userReducer);
   const { data: uploadedData, isLoading: isLoadingUploaded } = useGetUploadedReviewsQuery();
   const { data: nonUploadedData, isLoading: isLoadingNonUploaded } = useGetNonUploadedReviewsQuery();
@@ -41,7 +43,9 @@ const UserReviews = () => {
   
   const [selectedReview, setSelectedReview] = useState<any>(null);
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
-  const [activeTab, setActiveTab] = useState("uploaded");
+  const [activeTab, setActiveTab] = useState(() =>
+    new URLSearchParams(location.search).has("pending") ? "non-uploaded" : "uploaded"
+  );
   const [currentPage, setCurrentPage] = useState(1);
 
   const handleDeleteClick = (review: any) => {

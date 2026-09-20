@@ -12,11 +12,32 @@ import {
   CardTitle
 } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Loader } from "lucide-react";
+import { ExternalLink, Loader, Truck } from "lucide-react";
 import { toast } from "sonner";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle } from "@/components/ui/alert-dialog";
 import { Badge } from "@/components/ui/badge";
 import { orderTimelineEntries } from "@/utils/formatDate";
+import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+
+type DeliveryPartner = "shiprocket" | "indiapost" | "delhivery";
+
+const deliveryPartners: { value: DeliveryPartner; label: string }[] = [
+  { value: "shiprocket", label: "Shiprocket" },
+  { value: "indiapost", label: "India Post" },
+  { value: "delhivery", label: "Delhivery" },
+];
+
+const getTrackingUrl = (deliveryPartner: DeliveryPartner, trackingId: string) => {
+  const encodedTrackingId = encodeURIComponent(trackingId);
+  switch (deliveryPartner) {
+    case "shiprocket": return `https://shiprocket.co/tracking/${encodedTrackingId}`;
+    case "indiapost": return `https://www.indiapost.gov.in/_layouts/15/dop.portal.tracking/trackconsignment.aspx?consignment=${encodedTrackingId}`;
+    case "delhivery": return `https://www.delhivery.com/track/package/${encodedTrackingId}`;
+  }
+};
 
 const OrderEdit = () => {
   const { id } = useParams<{ id: string }>();
@@ -30,13 +51,20 @@ const OrderEdit = () => {
   const [confirmPayment, { isLoading: isConfirming }] = useConfirmPaymentMutation();
   
   const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
+  const [isShippingDialogOpen, setIsShippingDialogOpen] = useState(false);
+  const [trackingId, setTrackingId] = useState("");
+  const [deliveryPartner, setDeliveryPartner] = useState<DeliveryPartner>("shiprocket");
 
   const handleProcessOrder = async () => {
     if (!id || !userId) return;
     
     try {
-      const res=await updateOrder({ orderId: id }).unwrap();
+      const res=await updateOrder({
+        orderId: id,
+        ...(order.status === "Processing" ? { trackingId: trackingId.trim(), deliveryPartner } : {}),
+      }).unwrap();
       toast.success(res.message||"Order status updated successfully");
+      setIsShippingDialogOpen(false);
     } catch (error) {
       toast.error(error.data.message||"Failed to update order status");
     }
@@ -82,6 +110,9 @@ const OrderEdit = () => {
   }
 
   const { order } = data;
+  const trackingUrl = order.trackingId && order.deliveryPartner
+    ? getTrackingUrl(order.deliveryPartner, order.trackingId)
+    : undefined;
 
   return (
     <div className="space-y-6">
@@ -241,7 +272,9 @@ const OrderEdit = () => {
                           ? "bg-yellow-100 text-yellow-800" 
                           : order.status === "Shipped" 
                             ? "bg-blue-100 text-blue-800" 
-                            : "bg-green-100 text-green-800"
+                              : order.status === "Cancelled"
+                                ? "bg-red-100 text-red-800"
+                                : "bg-green-100 text-green-800"
                       }
                     >
                       {order.status}
@@ -261,10 +294,29 @@ const OrderEdit = () => {
                   </div>
                 </div>
 
+                {order.status === "Cancelled" && order.cancellationReason && (
+                  <div className="rounded-md bg-red-50 p-3 text-sm text-red-800">
+                    <p className="font-medium">Cancellation reason</p>
+                    <p className="mt-1">{order.cancellationReason}</p>
+                  </div>
+                )}
+
+                {order.trackingId && order.deliveryPartner && (
+                  <div className="rounded-md bg-blue-50 p-3 text-sm text-blue-900">
+                    <p className="font-medium">Shipment tracking</p>
+                    <p className="mt-1">{order.deliveryPartner} · {order.trackingId}</p>
+                    {trackingUrl && (
+                      <a href={trackingUrl} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 font-medium underline">
+                        Track shipment <ExternalLink className="h-3.5 w-3.5" />
+                      </a>
+                    )}
+                  </div>
+                )}
+
                 <div className="flex flex-col gap-2 pt-4">
                   {order.status !== "Delivered" && (
                     <Button 
-                      onClick={handleProcessOrder} 
+                      onClick={() => order.status === "Processing" ? setIsShippingDialogOpen(true) : handleProcessOrder()} 
                       disabled={isUpdating}
                     >
                       {isUpdating && <Loader className="h-4 w-4 animate-spin mr-2" />}
@@ -314,6 +366,39 @@ const OrderEdit = () => {
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+
+      <Dialog open={isShippingDialogOpen} onOpenChange={setIsShippingDialogOpen}>
+        <DialogContent className="w-[calc(100%-2rem)] max-w-md">
+          <DialogHeader>
+            <DialogTitle>Ship this order</DialogTitle>
+            <DialogDescription>Enter the tracking details so the customer can follow the shipment.</DialogDescription>
+          </DialogHeader>
+          <div className="space-y-4 py-2">
+            <div className="space-y-2">
+              <Label htmlFor="tracking-id">Tracking ID</Label>
+              <Input id="tracking-id" value={trackingId} onChange={(event) => setTrackingId(event.target.value)} placeholder="Enter tracking ID" autoFocus />
+            </div>
+            <div className="space-y-2">
+              <Label>Delivery partner</Label>
+              <Select value={deliveryPartner} onValueChange={(value) => setDeliveryPartner(value as DeliveryPartner)}>
+                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  {deliveryPartners.map((partner) => (
+                    <SelectItem key={partner.value} value={partner.value}>{partner.label}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+          <DialogFooter className="flex-col-reverse gap-2 sm:flex-row">
+            <Button variant="outline" onClick={() => setIsShippingDialogOpen(false)}>Cancel</Button>
+            <Button onClick={handleProcessOrder} disabled={isUpdating || !trackingId.trim()}>
+              {isUpdating ? <Loader className="mr-2 h-4 w-4 animate-spin" /> : <Truck className="mr-2 h-4 w-4" />}
+              Confirm shipment
+            </Button>
+          </DialogFooter>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 };
