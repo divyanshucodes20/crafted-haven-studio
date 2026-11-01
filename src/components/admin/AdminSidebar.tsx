@@ -11,6 +11,7 @@ import {
   BarChart,
   LineChart,
   PieChart,
+  Megaphone,
   Menu,
   X
 } from "lucide-react";
@@ -49,6 +50,11 @@ const AdminSidebar = () => {
       title: "Coupons",
       href: "/admin/coupons",
       icon: Gift,
+    },
+    {
+      title: "Marketing",
+      href: "/admin/marketing",
+      icon: Megaphone,
     },
     {
       title: "User Reviews",

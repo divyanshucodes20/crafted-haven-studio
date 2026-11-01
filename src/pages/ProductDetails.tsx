@@ -5,7 +5,8 @@ import { useProductDetailsQuery } from "@/redux/api/productAPI";
 import { toast } from "sonner";
 import { addToCart, calculatePrice } from "@/redux/reducer/cartReducer";
 import { RootState } from "@/redux/store";
-import { ProductSize, SIZE_OPTIONS } from "@/types/types";
+import { getProductPayablePrice, ProductSize, SIZE_OPTIONS } from "@/types/types";
+import ProductPrice from "@/components/ProductPrice";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -97,7 +98,7 @@ const ProductDetails = () => {
       addToCart({
         productId: product._id,
         name: product.name,
-        price: product.price,
+        price: getProductPayablePrice(product),
         quantity,
         photo: product.photos[0].url,
         isCustomized: product.isCustomized,
@@ -196,7 +197,7 @@ const ProductDetails = () => {
             </p>
 
             <p className="text-2xl font-serif font-semibold text-terracotta mt-4">
-            ₹{product.price}
+            <ProductPrice price={product.price} offerPrice={product.offerPrice} />
             </p>
           </div>
 

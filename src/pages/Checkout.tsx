@@ -19,7 +19,7 @@ import { useGetMyAddressesQuery } from "@/redux/api/userAPI";
 import { toast } from "sonner";
 import { MapPin, Loader, Plus, MapPinPlus } from "lucide-react";
 import { FetchBaseQueryError } from "@reduxjs/toolkit/query";
-import { MessageResponse, OrderItemWithCustomization } from "@/types/api-types";
+import { MessageResponse } from "@/types/api-types";
 import { Badge } from "@/components/ui/badge";
 import { ShippingAddress } from "@/types/types";
 import AddressFormDialog from "@/components/AddressFormDialog";
@@ -37,7 +37,7 @@ const Checkout = () => {
   const [successOpen, setSuccessOpen] = useState(false);
   const [placedOrderId, setPlacedOrderId] = useState<string | undefined>();
 
-  const { cartItems, subtotal, discount, total } = useSelector(
+  const { cartItems, subtotal, discount, total, coupon } = useSelector(
     (state: RootState) => state.cartReducer
   );
   const { user } = useSelector((state: RootState) => state.userReducer);
@@ -123,26 +123,32 @@ const Checkout = () => {
     if (hasCustomizedItems && !validateCustomizedItems()) return;
 
     try {
-      const enhancedOrderItems: OrderItemWithCustomization[] = cartItems.map((item) => {
+      const enhancedOrderItems = cartItems.map((item) => {
+        const orderItem = {
+          productId: item.productId,
+          quantity: item.quantity,
+          size: item.size,
+        };
         if (item.isCustomized && customizedItems[item.productId]) {
           return {
-            ...item,
+            ...orderItem,
+            isCustomized: true,
             customizedUserName: customizedItems[item.productId].name,
             customizedUserDescription: customizedItems[item.productId].description || undefined,
           };
         }
-        return item;
+        return orderItem;
       });
 
       const shippingInfo = toLegacyShippingInfo(selected);
-      dispatch(saveShippingInfo(shippingInfo as any));
+      dispatch(saveShippingInfo({ ...shippingInfo, pinCode: Number(shippingInfo.pinCode) }));
 
       const formData = new FormData();
       formData.append("shippingInfo", JSON.stringify(shippingInfo));
       formData.append("orderItems", JSON.stringify(enhancedOrderItems));
+      formData.append("couponCode", coupon || "");
       // formData.append("subtotal", String(subtotal));
       // formData.append("shippingCharges", "0");
-      // formData.append("discount", String(discount));
       // formData.append("total", String(total));
       // formData.append("user", user!._id);
 

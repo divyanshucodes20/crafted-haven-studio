@@ -22,6 +22,7 @@ import { addToCart, calculatePrice } from "@/redux/reducer/cartReducer";
 import { toast } from "sonner";
 import { Product } from "@/types/types";
 import SizeSelectDialog from "@/components/SizeSelectDialog";
+import ProductPrice from "@/components/ProductPrice";
 
 const Shop = () => {
   const navigate = useNavigate();
@@ -294,7 +295,7 @@ const [sizeDialogProduct, setSizeDialogProduct] = useState<Product | null>(null)
         </div>
 
         <span className="font-serif font-semibold text-terracotta text-sm sm:text-base whitespace-nowrap">
-          ₹{product.price}
+          <ProductPrice price={product.price} offerPrice={product.offerPrice} />
         </span>
       </div>
     </CardContent>

@@ -134,6 +134,36 @@ export type NewOrderRequest = {
   formData: FormData;
 };
 
+export type OfferType = "percentage" | "fixed";
+export type OfferScope = "product" | "category" | "all";
+
+export type Offer = {
+  _id: string;
+  name: string;
+  type: OfferType;
+  amount: number;
+  scope: OfferScope;
+  product?: string;
+  category?: string;
+  startsAt?: string;
+  endsAt?: string;
+  createdAt?: string;
+  updatedAt?: string;
+};
+
+export type OfferInput = Omit<Offer, "_id" | "createdAt" | "updatedAt">;
+
+export type Headline = {
+  key: "homepage" | string;
+  text: string;
+  color: string;
+};
+
+export type HeadlineResponse = {
+  success: boolean;
+  headline?: Headline | null;
+};
+
 export type UpdateOrderRequest = {
   orderId: string;
   trackingId?: string;

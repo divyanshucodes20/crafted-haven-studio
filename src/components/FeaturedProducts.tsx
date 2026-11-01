@@ -19,6 +19,7 @@ import {
   type CarouselApi,
 } from "@/components/ui/carousel";
 import { Product } from "@/types/types";
+import ProductPrice from "@/components/ProductPrice";
 
 const FeaturedProducts = () => {
   const [activeCategory, setActiveCategory] = useState("All");
@@ -119,7 +120,7 @@ const FeaturedProducts = () => {
                                 <h3 className="font-serif font-medium text-lg mb-1">{product.name}</h3>
                                 <p className="text-sm text-navy/60">{product.categories.join(", ")}</p>
                               </div>
-                              <span className="font-serif font-semibold text-terracotta">₹{product.price}</span>
+                              <ProductPrice price={product.price} offerPrice={product.offerPrice} className="font-serif" />
                             </div>
                             <Button 
                               className="w-full mt-4 gap-2 bg-sage hover:bg-sage/90 text-white"
@@ -165,7 +166,7 @@ const FeaturedProducts = () => {
                           <h3 className="font-serif font-medium text-lg mb-1">{product.name}</h3>
                           <p className="text-sm text-navy/60">{product.categories.join(", ")}</p>
                         </div>
-                        <span className="font-serif font-semibold text-terracotta">₹{product.price}</span>
+                        <ProductPrice price={product.price} offerPrice={product.offerPrice} className="font-serif" />
                       </div>
                       <Button 
                         className="w-full mt-4 gap-2 bg-sage hover:bg-sage/90 text-white"

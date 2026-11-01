@@ -39,6 +39,7 @@ export type UserLoginReq = {
 export type Product = {
   name: string;
   price: number;
+  offerPrice?: number;
   categories: string[];
   // weight: number;
   description: string;
@@ -51,6 +52,9 @@ export type Product = {
   createdAt?: string;
   updatedAt?: string;
 };
+
+export const getProductPayablePrice = (product: Pick<Product, "price" | "offerPrice">) =>
+  product.offerPrice ?? product.price;
 
 export type Review = {
   rating: number;

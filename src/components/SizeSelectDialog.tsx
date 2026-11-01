@@ -5,7 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Minus, Plus, ShoppingBag } from "lucide-react";
 import { toast } from "sonner";
 import { addToCart, calculatePrice } from "@/redux/reducer/cartReducer";
-import { Product, ProductSize, SIZE_OPTIONS } from "@/types/types";
+import { getProductPayablePrice, Product, ProductSize, SIZE_OPTIONS } from "@/types/types";
+import ProductPrice from "@/components/ProductPrice";
 
 interface Props {
   product: Product | null;
@@ -36,7 +37,7 @@ const SizeSelectDialog = ({ product, open, onOpenChange }: Props) => {
       addToCart({
         productId: product._id,
         name: product.name,
-        price: product.price,
+        price: getProductPayablePrice(product),
         quantity,
         photo: product.photos[0]?.url || "/placeholder.jpg",
         isCustomized: product.isCustomized,
@@ -67,7 +68,7 @@ const SizeSelectDialog = ({ product, open, onOpenChange }: Props) => {
               {product.categories.join(", ")}
             </p>
             <p className="text-lg font-serif font-semibold text-terracotta mt-1">
-              ₹{product.price}
+              <ProductPrice price={product.price} offerPrice={product.offerPrice} />
             </p>
           </div>
         </div>

@@ -40,6 +40,7 @@ const AdminOrders = lazy(() => import("./pages/admin/Orders"));
 const OrderEdit = lazy(() => import("./pages/admin/OrderEdit"));
 const Customers = lazy(() => import("./pages/admin/Customers"));
 const Coupons = lazy(() => import("./pages/admin/Coupons"));
+const Marketing = lazy(() => import("./pages/admin/Marketing"));
 const UserReviews = lazy(() => import("./pages/admin/UserReviews"));
 const BarChartPage = lazy(() => import("./pages/admin/BarChartPage"));
 const PieChartPage = lazy(() => import("./pages/admin/PieChartPage"));
@@ -196,6 +197,7 @@ const App = () => {
             <Route path="orders" element={<AdminOrders />} />
             <Route path="orders/:id" element={<OrderEdit />} />
             <Route path="coupons" element={<Coupons />} />
+            <Route path="marketing" element={<Marketing />} />
             <Route path="user-reviews" element={<UserReviews />} />
             <Route path="charts/bar" element={<BarChartPage />} />
             <Route path="charts/pie" element={<PieChartPage />} />
