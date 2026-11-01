@@ -32,8 +32,9 @@ const Navbar: React.FC<NavbarProps> = ({ user }) => {
   };
 
   return (
-    <nav className="sticky top-0 z-50 bg-cream/90 backdrop-blur-md px-4 py-3 border-b border-terracotta/10">
-      <div className="container mx-auto">
+    <div className="sticky top-0 z-50">
+      <nav className="bg-cream/90 backdrop-blur-md px-4 py-3 border-b border-terracotta/10">
+        <div className="container mx-auto">
         {/* MOBILE HEADER - Updated layout with logo on left and no search */}
         <div className="flex items-center justify-between md:hidden">
           <Link to="/" className="text-2xl italic font-serif text-terracotta flex-shrink-0 flex items-center gap-2">
@@ -178,16 +179,19 @@ const Navbar: React.FC<NavbarProps> = ({ user }) => {
             )}
           </div>
         </div>
-      </div>
+        </div>
+      </nav>
       {headline?.text && (
         <div
-          className="w-full bg-terracotta py-2 text-center text-sm font-medium text-white"
-          style={{ backgroundColor: headline.color }}
+          className="w-full border-b border-sage/30 bg-sage/20 px-4 py-2 text-center text-sm font-medium text-navy"
+          style={{
+            backgroundColor: `color-mix(in srgb, ${headline.color} 18%, white)`,
+          }}
         >
           {headline.text}
         </div>
       )}
-    </nav>
+    </div>
   );
 };
 
