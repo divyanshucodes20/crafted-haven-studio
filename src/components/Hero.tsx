@@ -2,11 +2,8 @@
 import React, { useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
-import { useGetHeadlineQuery } from "@/redux/api/marketingAPI";
 
 const Hero = () => {
-  const { data: headlineData, isLoading: isHeadlineLoading } = useGetHeadlineQuery();
-  const headline = headlineData?.headline;
   useEffect(() => {
     // Add animation classes after component mounts
     const animateElements = () => {
@@ -33,14 +30,6 @@ const Hero = () => {
     <section className="relative overflow-hidden bg-gradient-to-b from-cream to-sage/10 pt-16 pb-24">
       <div className="absolute inset-0 bg-texture opacity-30"></div>
       <div className="container mx-auto px-6 relative z-10">
-        {!isHeadlineLoading && headline?.text && (
-          <div
-            className="mb-8 rounded-full bg-white/70 px-4 py-2 text-center text-sm font-medium shadow-sm"
-            style={{ color: headline.color }}
-          >
-            {headline.text}
-          </div>
-        )}
         <div className="flex flex-col md:flex-row items-center gap-12 md:gap-8">
           <div className="md:w-1/2 space-y-6">
             <h1 className="text-4xl md:text-6xl font-serif font-medium leading-tight hero-animate fade-in-left">

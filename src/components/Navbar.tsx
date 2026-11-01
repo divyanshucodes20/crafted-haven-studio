@@ -8,6 +8,7 @@ import { signOut } from "firebase/auth";
 import { User as AppUser } from "@/types/types";
 import { auth } from "../../firebase";
 import { toast } from "sonner";
+import { useGetHeadlineQuery } from "@/redux/api/marketingAPI";
 
 interface NavbarProps {
   user: AppUser | null;
@@ -17,6 +18,8 @@ const Navbar: React.FC<NavbarProps> = ({ user }) => {
   const cartItems = useSelector((state: RootState) => state.cartReducer.cartItems);
   const cartCount = cartItems.reduce((acc, item) => acc + item.quantity, 0);
   const [dropdownOpen, setDropdownOpen] = useState(false);
+  const { data: headlineData } = useGetHeadlineQuery();
+  const headline = headlineData?.headline;
 
   const logoutHandler = async () => {
     try {
@@ -176,6 +179,14 @@ const Navbar: React.FC<NavbarProps> = ({ user }) => {
           </div>
         </div>
       </div>
+      {headline?.text && (
+        <div
+          className="w-full py-2 text-center text-sm font-medium"
+          style={{ color: headline.color }}
+        >
+          {headline.text}
+        </div>
+      )}
     </nav>
   );
 };
