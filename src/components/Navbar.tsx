@@ -181,8 +181,8 @@ const Navbar: React.FC<NavbarProps> = ({ user }) => {
       </div>
       {headline?.text && (
         <div
-          className="w-full py-2 text-center text-sm font-medium"
-          style={{ color: headline.color }}
+          className="w-full bg-terracotta py-2 text-center text-sm font-medium text-white"
+          style={{ backgroundColor: headline.color }}
         >
           {headline.text}
         </div>
